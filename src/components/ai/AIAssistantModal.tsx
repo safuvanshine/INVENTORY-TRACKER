@@ -135,12 +135,12 @@ function InventoryResultCard({ result }: { result: StructuredResult }) {
           {result.totalFound} {result.totalFound === 1 ? 'item' : 'items'} found
         </span>
         {result.totalCarats != null && result.totalCarats > 0 && (
-          <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#007aff]/10 border border-[#007aff]/30 text-[#0a84ff] text-[11px] font-bold font-mono">
+          <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#fed65b]/10 border border-[#fed65b]/30 text-[#fed65b] text-[11px] font-bold font-mono">
             💎 {formatNumber(result.totalCarats, 2)} ct
           </span>
         )}
         {result.totalGrams != null && result.totalGrams > 0 && (
-          <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#007aff]/10 border border-[#007aff]/30 text-[#0a84ff] text-[11px] font-bold font-mono">
+          <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#fed65b]/10 border border-[#fed65b]/30 text-[#fed65b] text-[11px] font-bold font-mono">
             🟡 {formatNumber(result.totalGrams, 3)} g
           </span>
         )}
@@ -198,7 +198,7 @@ function InventoryResultCard({ result }: { result: StructuredResult }) {
               <tbody>
                 {displayItems.map((item, i) => (
                   <tr key={i} className="border-b border-slate-800/60 hover:bg-slate-800/30 transition-colors">
-                    <td className="px-3 py-2 text-[#0a84ff] font-bold">{item.tagNo}</td>
+                    <td className="px-3 py-2 text-[#fed65b] font-bold">{item.tagNo}</td>
                     {isDiamond ? (
                       <>
                         <td className="px-3 py-2 text-slate-300">{item.shape || '—'}</td>
@@ -246,7 +246,7 @@ function InventoryResultCard({ result }: { result: StructuredResult }) {
         <div className="flex items-center gap-2 pt-1">
           <button
             onClick={() => window.dispatchEvent(new CustomEvent('ruby-highlight-items', { detail: result.items.map(i => i.tagNo) }))}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#007aff]/10 border border-[#007aff]/30 text-[#0a84ff] text-[11px] font-semibold hover:bg-[#007aff]/20 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#fed65b]/10 border border-[#fed65b]/30 text-[#fed65b] text-[11px] font-semibold hover:bg-[#fed65b]/20 transition-colors"
           >
             <TableProperties className="w-3.5 h-3.5" />
             Highlight in Table
@@ -1089,7 +1089,7 @@ export function AIAssistantModal() {
                 )}
                 <button
                   onClick={() => setShowSettings(!showSettings)}
-                  className={`p-1.5 rounded-lg transition-colors cursor-pointer ${showSettings ? 'text-[#0a84ff] bg-slate-800' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'}`}
+                  className={`p-1.5 rounded-lg transition-colors cursor-pointer ${showSettings ? 'text-[#fed65b] bg-slate-800' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'}`}
                   title="Optional Gemini API Key"
                 >
                   <Key className="w-4 h-4" />
@@ -1099,7 +1099,7 @@ export function AIAssistantModal() {
                     if (ttsEnabled) stopSpeaking();
                     setTtsEnabled(!ttsEnabled);
                   }}
-                  className={`p-1.5 rounded-lg transition-colors cursor-pointer ${ttsEnabled ? 'text-[#0a84ff] bg-slate-800' : 'text-slate-500 hover:text-slate-300 hover:bg-slate-800'}`}
+                  className={`p-1.5 rounded-lg transition-colors cursor-pointer ${ttsEnabled ? 'text-[#fed65b] bg-slate-800' : 'text-slate-500 hover:text-slate-300 hover:bg-slate-800'}`}
                   title={ttsEnabled ? 'Voice Readout ON (Click to Mute)' : 'Voice Readout OFF (Click to Enable)'}
                 >
                   {ttsEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
@@ -1123,7 +1123,7 @@ export function AIAssistantModal() {
             {/* ── API KEY SETTINGS ───────────────────────────────────────── */}
             {showSettings && (
               <div className="bg-[#0d1220] border-b border-slate-800 px-4 py-3 shrink-0">
-                <p className="text-[11px] font-bold text-[#0a84ff] font-mono mb-2 flex items-center gap-1.5">
+                <p className="text-[11px] font-bold text-[#fed65b] font-mono mb-2 flex items-center gap-1.5">
                   <Key className="w-3.5 h-3.5" /> Google Gemini API Key (Optional)
                 </p>
                 <div className="flex gap-2">
@@ -1132,9 +1132,9 @@ export function AIAssistantModal() {
                     value={geminiApiKey}
                     onChange={e => setGeminiApiKey(e.target.value)}
                     placeholder="AIzaSy... (Paste Gemini API Key)"
-                    className="flex-1 px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs font-mono text-white placeholder:text-slate-500 focus:outline-none focus:border-[#007aff]"
+                    className="flex-1 px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs font-mono text-white placeholder:text-slate-500 focus:outline-none focus:border-[#fed65b]"
                   />
-                  <button onClick={handleSaveApiKey} className="px-3 py-1.5 rounded-lg bg-[#007aff] text-white text-xs font-bold hover:bg-[#0062cc] transition-colors cursor-pointer">
+                  <button onClick={handleSaveApiKey} className="px-3 py-1.5 rounded-lg bg-[#fed65b] text-[#0f172a] text-xs font-bold hover:bg-[#ffe28a] transition-colors cursor-pointer">
                     Save
                   </button>
                 </div>
@@ -1194,7 +1194,7 @@ export function AIAssistantModal() {
                       disabled={isListening}
                       className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold transition-all cursor-pointer ${
                         voiceLang === lang.code
-                          ? 'bg-[#007aff] text-white'
+                          ? 'bg-[#fed65b] text-slate-950'
                           : 'text-slate-400 hover:text-white'
                       }`}
                       title={`Voice recognition language: ${lang.code}`}
@@ -1242,7 +1242,7 @@ export function AIAssistantModal() {
                             <button
                               type="button"
                               onClick={() => speakText(msg.text, true)}
-                              className="text-slate-400 hover:text-[#0a84ff] transition-colors cursor-pointer"
+                              className="text-slate-400 hover:text-[#fed65b] transition-colors cursor-pointer"
                               title="Play voice readout"
                             >
                               <Volume2 className="w-3 h-3" />
@@ -1273,7 +1273,7 @@ export function AIAssistantModal() {
                   <div className="bg-[#111827] border border-slate-800/60 rounded-2xl rounded-tl-none px-4 py-3 flex items-center gap-2 text-xs text-slate-400">
                     <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-bounce" />
                     <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-bounce [animation-delay:0.2s]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#007aff] animate-bounce [animation-delay:0.4s]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#fed65b] animate-bounce [animation-delay:0.4s]" />
                     <span className="font-mono text-[11px] text-slate-400 ml-1">RUBY searching live stock...</span>
                   </div>
                 </div>
@@ -1309,7 +1309,7 @@ export function AIAssistantModal() {
                     value={isListening ? voiceTranscript : inputText}
                     onChange={e => setInputText(e.target.value)}
                     placeholder={isListening ? 'Speak now...' : 'Ask Ruby (e.g. S1 gold stock, Tag No, Held)...'}
-                    className="w-full pl-4 pr-4 py-2.5 bg-slate-900/80 border border-slate-700/80 rounded-xl text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-[#007aff]/60 focus:bg-slate-900 font-mono transition-all"
+                    className="w-full pl-4 pr-4 py-2.5 bg-slate-900/80 border border-slate-700/80 rounded-xl text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-[#fed65b]/60 focus:bg-slate-900 font-mono transition-all"
                     disabled={isListening}
                   />
                 </div>
@@ -1318,7 +1318,7 @@ export function AIAssistantModal() {
                 <button
                   type="submit"
                   disabled={!inputText.trim() || isThinking || isListening}
-                  className="w-9 h-9 rounded-xl bg-[#007aff] text-white hover:bg-[#0062cc] disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center shadow-md transition-all active:scale-95 shrink-0 cursor-pointer"
+                  className="w-9 h-9 rounded-xl bg-[#fed65b] text-slate-950 hover:bg-[#ffe28a] disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center shadow-md transition-all active:scale-95 shrink-0 cursor-pointer"
                   title="Send"
                 >
                   <Send className="w-4 h-4" />

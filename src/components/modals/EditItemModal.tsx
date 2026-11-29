@@ -105,9 +105,9 @@ export function EditItemModal({ isOpen, onClose, item, itemCategory }: EditItemM
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-slate-200 bg-[#f2f2f7] flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-slate-200 bg-[#f7f9fb] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#007aff] text-white flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-[#0f172a] text-[#fed65b] flex items-center justify-center">
               <Edit className="w-4 h-4" />
             </div>
             <div>
@@ -299,7 +299,7 @@ export function EditItemModal({ isOpen, onClose, item, itemCategory }: EditItemM
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-lg text-xs font-bold bg-[#007aff] text-white hover:bg-[#0062cc] shadow-md flex items-center gap-1.5"
+                className="px-5 py-2 rounded-lg text-xs font-bold bg-[#0f172a] text-[#fed65b] hover:bg-slate-800 shadow-md flex items-center gap-1.5"
               >
                 <Save className="w-3.5 h-3.5" />
                 Save Changes

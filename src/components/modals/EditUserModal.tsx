@@ -52,9 +52,9 @@ export function EditUserModal({ isOpen, onClose, user }: EditUserModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
-        <div className="px-6 py-4 border-b border-slate-200 bg-[#f2f2f7] flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-slate-200 bg-[#f7f9fb] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#007aff] text-white flex items-center justify-center shadow-xs">
+            <div className="w-8 h-8 rounded-lg bg-[#0f172a] text-[#fed65b] flex items-center justify-center shadow-xs">
               <Pencil className="w-4 h-4" />
             </div>
             <div>
@@ -93,7 +93,7 @@ export function EditUserModal({ isOpen, onClose, user }: EditUserModalProps) {
                 onClick={() => setRole('Vault Manager')}
                 className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-2 border transition-all cursor-pointer ${
                   role !== 'Master Admin'
-                    ? 'border-[#007aff] bg-[#007aff] text-white shadow-xs'
+                    ? 'border-[#0f172a] bg-[#0f172a] text-white shadow-xs'
                     : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
                 }`}
               >
@@ -105,11 +105,11 @@ export function EditUserModal({ isOpen, onClose, user }: EditUserModalProps) {
                 onClick={() => setRole('Master Admin')}
                 className={`py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-2 border transition-all cursor-pointer ${
                   role === 'Master Admin'
-                    ? 'border-[#007aff] bg-[#007aff] text-white shadow-xs'
+                    ? 'border-[#0f172a] bg-[#0f172a] text-[#fed65b] shadow-xs'
                     : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
                 }`}
               >
-                <Shield className="w-3.5 h-3.5 text-[#007aff]" />
+                <Shield className="w-3.5 h-3.5 text-[#d4af37]" />
                 Admin (Full Control)
               </button>
             </div>
@@ -186,9 +186,9 @@ export function EditUserModal({ isOpen, onClose, user }: EditUserModalProps) {
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-lg text-xs font-bold bg-[#007aff] text-white hover:bg-[#0062cc] shadow-md flex items-center gap-1.5 transition-all"
+              className="px-5 py-2 rounded-lg text-xs font-bold bg-[#0f172a] text-[#fed65b] hover:bg-slate-800 shadow-md flex items-center gap-1.5 transition-all"
             >
-              <UserCheck className="w-3.5 h-3.5 text-[#007aff]" />
+              <UserCheck className="w-3.5 h-3.5 text-[#d4af37]" />
               Save Changes
             </button>
           </div>

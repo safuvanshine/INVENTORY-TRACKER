@@ -11,12 +11,12 @@ interface BadgeProps {
 
 export function Badge({ variant = 'neutral', children, icon, className, size = 'md' }: BadgeProps) {
   const variantStyles = {
-    gold: 'bg-[#007aff]/20 text-[#0062cc] border border-[#007aff]/50',
+    gold: 'bg-[#fed65b]/20 text-[#735c00] border border-[#fed65b]/50',
     emerald: 'bg-[#002116] text-[#a6f2d1] border border-[#479175]/30',
     navy: 'bg-[#131b2e] text-[#dae2fd] border border-[#3f465c]/40',
     crimson: 'bg-[#ffdad6] text-[#93000a] border border-[#ba1a1a]/30',
     neutral: 'bg-[#eceef0] text-[#45464d] border border-[#c6c6cd]/50',
-    'in-transit': 'bg-[#ffe088]/30 text-[#574500] border border-[#007aff]/40'
+    'in-transit': 'bg-[#ffe088]/30 text-[#574500] border border-[#d4af37]/40'
   };
 
   const sizeStyles = {

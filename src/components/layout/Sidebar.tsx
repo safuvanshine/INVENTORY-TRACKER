@@ -81,7 +81,7 @@ export function Sidebar() {
   }, [goldItems, diamondItems, currentUser, isAdmin]);
 
   return (
-    <aside className="hidden md:flex flex-col h-screen w-[240px] fixed left-0 top-0 bg-[#f2f2f7] border-r border-slate-200/80 z-50 select-none">
+    <aside className="hidden md:flex flex-col h-screen w-[240px] fixed left-0 top-0 bg-[#f7f9fb] border-r border-slate-200/80 z-50 select-none">
       {/* Brand Header with Official Logo */}
       <div className="px-5 py-4 border-b border-slate-200/60 bg-white">
         <Link href="/gold" className="flex flex-col items-center group">
@@ -117,7 +117,7 @@ export function Sidebar() {
                 isBranchAlert
                   ? 'moving-red-light-inner bg-white text-slate-900 font-bold'
                   : isActive
-                  ? 'bg-white text-[#0062cc] font-bold border-l-4 border-[#007aff] shadow-sm'
+                  ? 'bg-white text-[#735c00] font-bold border-l-4 border-[#d4af37] shadow-sm'
                   : 'text-slate-600 hover:bg-slate-200/60 hover:text-slate-900'
               )}
             >
@@ -125,14 +125,14 @@ export function Sidebar() {
                 <Icon
                   className={cn(
                     'w-4 h-4 transition-colors',
-                    isActive ? 'text-[#007aff]' : 'text-slate-600 group-hover:text-slate-900'
+                    isActive ? 'text-[#d4af37]' : 'text-slate-600 group-hover:text-slate-900'
                   )}
                 />
                 <span className="text-[13px]">{item.name}</span>
               </div>
 
               {isBranchAlert ? (
-                <span className="text-[10px] px-2 py-0.5 rounded-full font-mono font-bold tracking-wider uppercase bg-[#007aff] text-white">
+                <span className="text-[10px] px-2 py-0.5 rounded-full font-mono font-bold tracking-wider uppercase bg-slate-900 text-[#fed65b]">
                   {incomingTransfersCount} NEW
                 </span>
               ) : (
@@ -141,7 +141,7 @@ export function Sidebar() {
                     className={cn(
                       'text-[10px] px-2 py-0.5 rounded-full font-mono font-semibold tracking-wider uppercase',
                       isActive
-                        ? 'bg-[#007aff]/20 text-[#0062cc]'
+                        ? 'bg-[#fed65b]/20 text-[#735c00]'
                         : 'bg-slate-200/80 text-slate-500 group-hover:bg-slate-300/80'
                     )}
                   >
@@ -172,9 +172,9 @@ export function Sidebar() {
                 window.dispatchEvent(new CustomEvent('open-ai-assistant'));
               }
             }}
-            className="w-full p-3 rounded-xl bg-gradient-to-br from-[#1c1c1e] to-[#1e293b] text-white border border-rose-500/40 hover:border-rose-400 shadow-md flex items-center gap-2.5 text-left group transition-all hover:scale-[1.02] active:scale-[0.98]"
+            className="w-full p-3 rounded-xl bg-gradient-to-br from-[#0f172a] to-[#1e293b] text-white border border-rose-500/40 hover:border-rose-400 shadow-md flex items-center gap-2.5 text-left group transition-all hover:scale-[1.02] active:scale-[0.98]"
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-rose-600 via-red-600 to-[#007aff] flex items-center justify-center text-white shrink-0 shadow-sm">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-rose-600 via-red-600 to-[#fed65b] flex items-center justify-center text-white shrink-0 shadow-sm">
               <Gem className="w-4 h-4 text-white" />
             </div>
             <div className="flex-1 min-w-0">
@@ -202,7 +202,7 @@ export function Sidebar() {
               </span>
             </div>
             <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
-              <div className="bg-[#007aff] h-full rounded-full" style={{ width: '74%' }}></div>
+              <div className="bg-[#d4af37] h-full rounded-full" style={{ width: '74%' }}></div>
             </div>
 
             <div className="flex justify-between items-center text-xs pt-1">
@@ -212,7 +212,7 @@ export function Sidebar() {
               </span>
             </div>
             <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
-              <div className="bg-[#248a3d] h-full rounded-full" style={{ width: '82%' }}></div>
+              <div className="bg-[#065f46] h-full rounded-full" style={{ width: '82%' }}></div>
             </div>
           </div>
         </div>

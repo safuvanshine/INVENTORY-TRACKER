@@ -155,7 +155,7 @@ export default function GoldInventoryPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#f2f2f7]">
+    <div className="flex flex-col min-h-screen bg-[#f7f9fb]">
       {/* Live Movement Ticker */}
       <LiveTicker mode="gold" />
 
@@ -165,7 +165,7 @@ export default function GoldInventoryPage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="px-2.5 py-0.5 rounded-full bg-[#007aff]/20 text-[#0062cc] text-[10px] font-mono font-bold uppercase tracking-wider border border-[#007aff]/50">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#fed65b]/20 text-[#735c00] text-[10px] font-mono font-bold uppercase tracking-wider border border-[#fed65b]/50">
                 Gold Bullion & Vault Specimen
               </span>
             </div>
@@ -181,9 +181,9 @@ export default function GoldInventoryPage() {
             {isAdmin && (
               <button
                 onClick={() => setIsBulkUploadOpen(true)}
-                className="px-3.5 py-2 rounded-xl bg-[#007aff] text-white text-xs font-bold hover:bg-[#0062cc] shadow-md flex items-center gap-1.5 transition-all"
+                className="px-3.5 py-2 rounded-xl bg-[#0f172a] text-[#fed65b] text-xs font-bold hover:bg-slate-800 shadow-md flex items-center gap-1.5 transition-all"
               >
-                <UploadCloud className="w-3.5 h-3.5 text-[#007aff]" />
+                <UploadCloud className="w-3.5 h-3.5 text-[#d4af37]" />
                 Bulk Intake (Excel / CSV)
               </button>
             )}
@@ -340,7 +340,7 @@ export default function GoldInventoryPage() {
               {selectedBrand !== 'ALL' && (
                 <button
                   onClick={() => { setSelectedBrand('ALL'); setCurrentPage(1); }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#007aff]/15 text-[#0062cc] text-[11px] font-bold border border-[#007aff]/40 hover:bg-[#007aff]/30 transition-all"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#fed65b]/15 text-[#735c00] text-[11px] font-bold border border-[#fed65b]/40 hover:bg-[#fed65b]/30 transition-all"
                 >
                   Brand: {selectedBrand}
                   <X className="w-3 h-3" />
@@ -369,7 +369,7 @@ export default function GoldInventoryPage() {
                     setMaxWeight('');
                     setCurrentPage(1);
                   }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#007aff]/20 text-[#0062cc] text-[11px] font-bold border border-[#007aff]/50 hover:bg-[#007aff]/30 transition-all"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#fed65b]/20 text-[#735c00] text-[11px] font-bold border border-[#fed65b]/50 hover:bg-[#fed65b]/30 transition-all"
                 >
                   Weight Range: {minWeight || '0'} – {maxWeight || '∞'} g
                   <X className="w-3 h-3" />
@@ -429,9 +429,9 @@ export default function GoldInventoryPage() {
                       }`}
                     >
                       {/* 1. Tag Number */}
-                      <td className="px-6 py-3.5 font-mono font-bold text-[#1c1c1e]">
+                      <td className="px-6 py-3.5 font-mono font-bold text-[#0f172a]">
                         <div className="flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#007aff]"></span>
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#d4af37]"></span>
                           {item.tagNo}
                         </div>
                       </td>
@@ -439,7 +439,7 @@ export default function GoldInventoryPage() {
                       {/* 2. Item */}
                       <td className="px-6 py-3.5">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-7 h-7 rounded-lg bg-[#007aff]/20 flex items-center justify-center text-[#0062cc] shrink-0">
+                          <div className="w-7 h-7 rounded-lg bg-[#fed65b]/20 flex items-center justify-center text-[#735c00] shrink-0">
                             {item.item.toLowerCase().includes('coin') ? (
                               <Coins className="w-3.5 h-3.5" />
                             ) : (
@@ -472,7 +472,7 @@ export default function GoldInventoryPage() {
 
                       {/* 7. Branch Location */}
                       <td className="px-6 py-3.5">
-                        <Badge variant="gold" icon={<span className="w-1.5 h-1.5 rounded-full bg-[#007aff]" />}>
+                        <Badge variant="gold" icon={<span className="w-1.5 h-1.5 rounded-full bg-[#d4af37]" />}>
                           {item.branch}
                         </Badge>
                       </td>
@@ -525,7 +525,7 @@ export default function GoldInventoryPage() {
                                   category: 'gold'
                                 })
                               }
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#007aff] hover:bg-[#0062cc] text-white text-[11px] font-mono font-bold shadow-xs transition-all cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-[#fed65b] text-[11px] font-mono font-bold shadow-xs transition-all cursor-pointer"
                             >
                               <Lock className="w-3 h-3" />
                               Hold
@@ -576,7 +576,7 @@ export default function GoldInventoryPage() {
                   onClick={() => setCurrentPage(idx + 1)}
                   className={`w-7 h-7 rounded-lg text-xs font-mono font-bold transition-all ${
                     currentPage === idx + 1
-                      ? 'bg-[#007aff] text-white'
+                      ? 'bg-[#0f172a] text-[#fed65b]'
                       : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
                   }`}
                 >

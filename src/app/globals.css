@@ -1,9 +1,10 @@
-﻿@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
 
-/* ===== iOS-style design system (SF Pro, iOS blue, grouped grey, frosted glass) ===== */
+/* ===== iOS / iPhone UI Feel with Original Navy & Gold Color Palette ===== */
 @theme {
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', 'Inter', system-ui, sans-serif;
-  --font-mono: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Mono', 'Helvetica Neue', system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', system-ui, sans-serif;
+  --font-mono: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Mono', 'Inter', system-ui, sans-serif;
   --radius-sm: 0.5rem;
   --radius-md: 0.625rem;
   --radius-lg: 0.875rem;
@@ -13,32 +14,30 @@
 }
 
 :root {
-  --font-inter: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', 'Inter', system-ui, sans-serif;
-  --font-montserrat: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Inter', system-ui, sans-serif;
-  --ios-blue: #007aff;
-  --ios-blue-dark: #0062cc;
-  --ios-green: #34c759;
-  --ios-red: #ff3b30;
-  --ios-orange: #ff9500;
-  --ios-bg: #f2f2f7;
-  --ios-card: #ffffff;
-  --ios-separator: rgba(60, 60, 67, 0.18);
-  --primary-navy: #1c1c1e;
-  --primary-container: #2c2c2e;
-  --gold-accent: #007aff;
-  --gold-light: #007aff;
-  --gold-dim: #5ac8fa;
-  --gold-dark: #0062cc;
-  --emerald-green: #248a3d;
-  --canvas-bg: #f2f2f7;
+  --font-inter: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', system-ui, sans-serif;
+  --font-montserrat: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Montserrat', system-ui, sans-serif;
+  --primary-navy: #0f172a;
+  --primary-container: #131b2e;
+  --gold-accent: #d4af37;
+  --gold-light: #fed65b;
+  --gold-dim: #e9c349;
+  --gold-dark: #735c00;
+  --emerald-green: #065f46;
+  --emerald-container: #002116;
+  --emerald-tint: #479175;
+  --emerald-light: #a6f2d1;
+  --crimson-red: #ba1a1a;
+  --crimson-bg: #ffdad6;
+  --crimson-text: #93000a;
+  --canvas-bg: #f7f9fb;
   --surface-white: #ffffff;
-  --surface-low: #f2f2f7;
-  --surface-container: #e5e5ea;
-  --surface-high: #d1d1d6;
-  --border-slate: rgba(60, 60, 67, 0.18);
-  --text-dark: #1c1c1e;
-  --text-muted: #48484a;
-  --text-subtle: #8e8e93;
+  --surface-low: #f2f4f6;
+  --surface-container: #eceef0;
+  --surface-high: #e6e8ea;
+  --border-slate: #e2e8f0;
+  --text-dark: #191c1e;
+  --text-muted: #45464d;
+  --text-subtle: #76777d;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -49,20 +48,21 @@ html {
 }
 
 body {
-  background-color: var(--ios-bg);
+  background-color: var(--canvas-bg);
   color: var(--text-dark);
-  font-family: var(--font-inter);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   letter-spacing: -0.01em;
 }
 
 h1, h2, h3, h4, .font-headline {
-  font-family: var(--font-montserrat);
-  letter-spacing: -0.022em;
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  letter-spacing: -0.02em;
 }
 
 .font-tabular {
+  font-family: var(--font-inter), monospace;
   font-variant-numeric: tabular-nums;
 }
 
@@ -72,12 +72,12 @@ button, a, [role="button"] {
 }
 button:not(:disabled):active {
   transform: scale(0.96);
-  opacity: 0.85;
+  opacity: 0.88;
 }
 
 /* iOS frosted glass */
 .ios-glass {
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.78);
   -webkit-backdrop-filter: saturate(180%) blur(22px);
   backdrop-filter: saturate(180%) blur(22px);
 }
@@ -92,6 +92,7 @@ button:not(:disabled):active {
   main { padding-left: 14px !important; padding-right: 14px !important; }
   table { font-size: 12px; }
 }
+
 /* Luxury Soft Bloom Shadow */
 .soft-bloom {
   box-shadow: 0px 4px 24px rgba(15, 23, 42, 0.04);
@@ -268,5 +269,3 @@ button:not(:disabled):active {
   z-index: 1;
   border-radius: calc(0.375rem - 2px);
 }
-
-

@@ -27,7 +27,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#f2f2f7'
+  themeColor: '#f7f9fb'
 };
 
 export default function RootLayout({
@@ -37,7 +37,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="bg-[#f2f2f7] text-slate-900 min-h-screen antialiased flex selection:bg-[#007aff] selection:text-white">
+      <body className="bg-[#f7f9fb] text-slate-900 min-h-screen antialiased flex selection:bg-[#fed65b] selection:text-[#0f172a]">
         <InventoryProvider>
           <AuthProvider>
             <LoginGate>

@@ -34,7 +34,7 @@ export function BottomTabBar() {
 
   return (
     <nav
-      className="md:hidden fixed bottom-0 inset-x-0 z-50 ios-glass border-t border-[rgba(60,60,67,0.18)] pb-safe"
+      className="md:hidden fixed bottom-0 inset-x-0 z-50 ios-glass border-t border-slate-200/80 pb-safe"
       aria-label="Main navigation"
     >
       <div className="flex items-stretch justify-around px-1 pt-1.5 pb-1">
@@ -48,24 +48,29 @@ export function BottomTabBar() {
               href={tab.href}
               className="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 min-w-0 relative"
             >
-              <span className="relative">
+              <span
+                className={cn(
+                  'relative px-3 py-0.5 rounded-full transition-colors',
+                  active ? 'bg-[#0f172a] text-[#fed65b] shadow-sm' : 'text-slate-500'
+                )}
+              >
                 <Icon
                   className={cn(
-                    'w-[26px] h-[26px] transition-colors',
-                    active ? 'text-[#007aff]' : 'text-[#8e8e93]'
+                    'w-[22px] h-[22px] transition-colors',
+                    active ? 'text-[#fed65b]' : 'text-slate-500'
                   )}
                   strokeWidth={active ? 2.3 : 1.8}
                 />
                 {alert && (
-                  <span className="absolute -top-1 -right-2 min-w-[17px] h-[17px] px-1 rounded-full bg-[#ff3b30] text-white text-[10px] font-bold flex items-center justify-center animate-pulse">
+                  <span className="absolute -top-1 -right-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center animate-pulse">
                     {incoming}
                   </span>
                 )}
               </span>
               <span
                 className={cn(
-                  'text-[10px] font-medium leading-tight',
-                  active ? 'text-[#007aff]' : 'text-[#8e8e93]'
+                  'text-[10px] font-semibold leading-tight',
+                  active ? 'text-[#0f172a] font-bold' : 'text-slate-500'
                 )}
               >
                 {tab.name}

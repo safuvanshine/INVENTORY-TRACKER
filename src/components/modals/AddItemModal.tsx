@@ -83,9 +83,9 @@ export function AddItemModal({ isOpen, onClose, defaultType = 'gold' }: AddItemM
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="bg-white rounded-2xl max-w-xl w-full border border-slate-200 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col">
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-slate-200 bg-[#f2f2f7] flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-slate-200 bg-[#f7f9fb] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#007aff] text-white flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-[#0f172a] text-[#fed65b] flex items-center justify-center">
               <Plus className="w-4 h-4" />
             </div>
             <div>
@@ -108,7 +108,7 @@ export function AddItemModal({ isOpen, onClose, defaultType = 'gold' }: AddItemM
             onClick={() => setActiveTab('gold')}
             className={`flex items-center gap-2 py-3 px-4 text-xs font-bold font-headline border-b-2 transition-all ${
               activeTab === 'gold'
-                ? 'border-[#007aff] text-[#0062cc] bg-white'
+                ? 'border-[#d4af37] text-[#735c00] bg-white'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -120,7 +120,7 @@ export function AddItemModal({ isOpen, onClose, defaultType = 'gold' }: AddItemM
             onClick={() => setActiveTab('diamond')}
             className={`flex items-center gap-2 py-3 px-4 text-xs font-bold font-headline border-b-2 transition-all ${
               activeTab === 'diamond'
-                ? 'border-[#248a3d] text-[#248a3d] bg-white'
+                ? 'border-[#065f46] text-[#065f46] bg-white'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -242,9 +242,9 @@ export function AddItemModal({ isOpen, onClose, defaultType = 'gold' }: AddItemM
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-lg text-xs font-bold bg-[#007aff] text-white hover:bg-[#0062cc] shadow-md flex items-center gap-1.5"
+                  className="px-5 py-2 rounded-lg text-xs font-bold bg-[#0f172a] text-[#fed65b] hover:bg-slate-800 shadow-md flex items-center gap-1.5"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#007aff]" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#d4af37]" />
                   Save Gold Record
                 </button>
               </div>
@@ -391,7 +391,7 @@ export function AddItemModal({ isOpen, onClose, defaultType = 'gold' }: AddItemM
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-lg text-xs font-bold bg-[#248a3d] text-white hover:bg-[#002116] shadow-md flex items-center gap-1.5"
+                  className="px-5 py-2 rounded-lg text-xs font-bold bg-[#065f46] text-white hover:bg-[#002116] shadow-md flex items-center gap-1.5"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-[#a6f2d1]" />
                   Save Diamond Record

@@ -445,10 +445,10 @@ export function BulkUploadModal({ isOpen, onClose, targetCategory = 'gold' }: Bu
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="bg-white rounded-2xl max-w-3xl w-full border border-slate-200 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-200 bg-[#f2f2f7] flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-slate-200 bg-[#f7f9fb] flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#007aff] text-white flex items-center justify-center shadow-sm">
-              <FileSpreadsheet className="w-5 h-5 text-[#007aff]" />
+            <div className="w-9 h-9 rounded-xl bg-[#0f172a] text-[#fed65b] flex items-center justify-center shadow-sm">
+              <FileSpreadsheet className="w-5 h-5 text-[#d4af37]" />
             </div>
             <div>
               <h3 className="text-base font-bold text-slate-900 font-headline">Excel & CSV Bulk Intake</h3>
@@ -475,11 +475,11 @@ export function BulkUploadModal({ isOpen, onClose, targetCategory = 'gold' }: Bu
               }}
               className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl border text-xs font-bold font-headline transition-all ${
                 category === 'gold'
-                  ? 'border-[#007aff] bg-[#007aff]/10 text-[#0062cc] ring-2 ring-[#007aff]/30'
+                  ? 'border-[#d4af37] bg-[#fed65b]/10 text-[#735c00] ring-2 ring-[#fed65b]/30'
                   : 'border-slate-200 text-slate-600 hover:bg-slate-50'
               }`}
             >
-              <Layers className="w-4 h-4 text-[#007aff]" />
+              <Layers className="w-4 h-4 text-[#d4af37]" />
               Gold Manifest (7 Columns)
             </button>
 
@@ -493,11 +493,11 @@ export function BulkUploadModal({ isOpen, onClose, targetCategory = 'gold' }: Bu
               }}
               className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl border text-xs font-bold font-headline transition-all ${
                 category === 'diamond'
-                  ? 'border-[#248a3d] bg-emerald-50 text-[#248a3d] ring-2 ring-[#248a3d]/20'
+                  ? 'border-[#065f46] bg-emerald-50 text-[#065f46] ring-2 ring-[#065f46]/20'
                   : 'border-slate-200 text-slate-600 hover:bg-slate-50'
               }`}
             >
-              <Gem className="w-4 h-4 text-[#248a3d]" />
+              <Gem className="w-4 h-4 text-[#065f46]" />
               Diamond Manifest (10 Columns)
             </button>
           </div>
@@ -525,7 +525,7 @@ export function BulkUploadModal({ isOpen, onClose, targetCategory = 'gold' }: Bu
               onClick={handleDownloadTemplate}
               className="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-800 hover:bg-slate-50 shadow-sm flex items-center gap-1.5 shrink-0 transition-all"
             >
-              <Download className="w-3.5 h-3.5 text-[#1c1c1e]" />
+              <Download className="w-3.5 h-3.5 text-[#0f172a]" />
               Download .XLSX
             </button>
           </div>
@@ -538,8 +538,8 @@ export function BulkUploadModal({ isOpen, onClose, targetCategory = 'gold' }: Bu
             onClick={() => fileInputRef.current?.click()}
             className={`border-2 border-dashed rounded-2xl p-8 flex flex-col items-center justify-center text-center cursor-pointer transition-all ${
               isDragging
-                ? 'border-[#007aff] bg-[#007aff]/10 scale-[0.99]'
-                : 'border-slate-300 hover:border-[#007aff] hover:bg-slate-50/80 bg-white'
+                ? 'border-[#d4af37] bg-[#fed65b]/10 scale-[0.99]'
+                : 'border-slate-300 hover:border-[#0f172a] hover:bg-slate-50/80 bg-white'
             }`}
           >
             <input
@@ -550,7 +550,7 @@ export function BulkUploadModal({ isOpen, onClose, targetCategory = 'gold' }: Bu
               className="hidden"
             />
             <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-600 mb-3 shadow-inner">
-              <UploadCloud className="w-6 h-6 text-[#1c1c1e]" />
+              <UploadCloud className="w-6 h-6 text-[#0f172a]" />
             </div>
             <p className="text-xs font-bold text-slate-900">
               {fileName ? fileName : 'Choose Excel spreadsheet (.xlsx) or drag and drop here'}
@@ -724,7 +724,7 @@ export function BulkUploadModal({ isOpen, onClose, targetCategory = 'gold' }: Bu
                       {category === 'gold'
                         ? parsedGoldRows.slice(0, 5).map((r, i) => (
                             <tr key={i} className="hover:bg-slate-50">
-                              <td className="px-3 py-2 font-bold text-[#1c1c1e]">{r.tagNo}</td>
+                              <td className="px-3 py-2 font-bold text-[#0f172a]">{r.tagNo}</td>
                               <td className="px-3 py-2 text-slate-900 font-sans">{r.item}</td>
                               <td className="px-3 py-2 text-slate-500">{r.certificateNo}</td>
                               <td className="px-3 py-2 text-slate-700">{r.brand}</td>
@@ -734,7 +734,7 @@ export function BulkUploadModal({ isOpen, onClose, targetCategory = 'gold' }: Bu
                           ))
                         : parsedDiamondRows.slice(0, 5).map((r, i) => (
                             <tr key={i} className="hover:bg-slate-50">
-                              <td className="px-3 py-2 font-bold text-[#1c1c1e]">{r.tagNo}</td>
+                              <td className="px-3 py-2 font-bold text-[#0f172a]">{r.tagNo}</td>
                               <td className="px-3 py-2 text-slate-900 font-sans max-w-[150px] truncate">{r.item}</td>
                               <td className="px-3 py-2 text-slate-500">{r.certificateNo}</td>
                               <td className="px-3 py-2 text-slate-700">{r.shape}</td>
@@ -769,9 +769,9 @@ export function BulkUploadModal({ isOpen, onClose, targetCategory = 'gold' }: Bu
               type="button"
               disabled={totalParsedCount === 0}
               onClick={handleImport}
-              className="px-5 py-2 rounded-xl text-xs font-bold bg-[#007aff] text-white hover:bg-[#0062cc] disabled:opacity-40 disabled:cursor-not-allowed shadow-md flex items-center gap-1.5 transition-all"
+              className="px-5 py-2 rounded-xl text-xs font-bold bg-[#0f172a] text-[#fed65b] hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed shadow-md flex items-center gap-1.5 transition-all"
             >
-              <FileCheck className="w-4 h-4 text-[#007aff]" />
+              <FileCheck className="w-4 h-4 text-[#d4af37]" />
               {importMode === 'upsert' ? 'Sync' : importMode === 'replace' ? 'Replace with' : 'Ingest'}{' '}
               {totalParsedCount > 0 ? `${totalParsedCount} Records` : 'Excel Data'}
             </button>

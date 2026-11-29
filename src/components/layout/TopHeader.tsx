@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import {
@@ -52,7 +52,7 @@ export function TopHeader() {
   }, [goldItems, diamondItems, currentUser, isAdmin]);
 
   return (
-    <header className="min-h-16 w-full sticky top-0 z-40 ios-glass border-b border-[rgba(60,60,67,0.18)] pt-[env(safe-area-inset-top)] flex items-center justify-between px-3 sm:px-6">
+    <header className="min-h-16 w-full sticky top-0 z-40 ios-glass border-b border-slate-200/80 pt-[env(safe-area-inset-top)] shadow-sm flex items-center justify-between px-3 sm:px-6">
       {/* Mobile Hamburger toggle */}
       <div className="flex items-center gap-3 md:hidden">
         <button
@@ -81,7 +81,7 @@ export function TopHeader() {
       {/* Global Search Bar (on left) */}
       <div className="hidden md:flex flex-1 items-center max-w-md">
         <div className="relative w-full group">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#1c1c1e] transition-colors" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#0f172a] transition-colors" />
           <input
             type="text"
             value={globalSearch}
@@ -110,15 +110,15 @@ export function TopHeader() {
               window.dispatchEvent(new CustomEvent('open-ai-assistant'));
             }
           }}
-          className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#007aff] hover:bg-[#0062cc] text-white border border-rose-500/40 hover:border-rose-400 shadow-sm text-xs font-bold font-headline transition-all hover:scale-105"
+          className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0f172a] hover:bg-slate-800 text-[#fed65b] border border-rose-500/40 hover:border-rose-400 shadow-sm text-xs font-bold font-headline transition-all hover:scale-105"
         >
           <Gem className="w-3.5 h-3.5 text-rose-400" />
           <span className="text-white">Ask <span className="text-rose-400">RUBY</span></span>
         </button>
 
         {/* Spot Gold Badge */}
-        <div className="hidden lg:flex items-center gap-2 px-3 py-1 rounded-full bg-[#007aff]/20 border border-[#007aff]/50 text-[#0062cc] text-xs font-mono font-medium">
-          <Sparkles className="w-3.5 h-3.5 text-[#007aff]" />
+        <div className="hidden lg:flex items-center gap-2 px-3 py-1 rounded-full bg-[#fed65b]/20 border border-[#fed65b]/50 text-[#735c00] text-xs font-mono font-medium">
+          <Sparkles className="w-3.5 h-3.5 text-[#d4af37]" />
           <span>Spot AU:</span>
           <span className="font-bold font-mono">${goldSpotPrice.toFixed(2)}/g</span>
         </div>
@@ -205,9 +205,9 @@ export function TopHeader() {
                           <Link
                             href="/admin"
                             onClick={() => setShowAlertMenu(false)}
-                            className="text-[11px] font-semibold text-[#0062cc] hover:underline"
+                            className="text-[11px] font-semibold text-[#735c00] hover:underline"
                           >
-                            {alert.actionLabel || 'Investigate â†’'}
+                            {alert.actionLabel || 'Investigate →'}
                           </Link>
                         ) : (
                           <span className="text-[10px] text-slate-400 font-mono">System Notice</span>
@@ -229,9 +229,9 @@ export function TopHeader() {
                   <Link
                     href="/admin"
                     onClick={() => setShowAlertMenu(false)}
-                    className="text-xs font-bold text-[#1c1c1e] hover:text-[#0062cc] transition-colors"
+                    className="text-xs font-bold text-[#0f172a] hover:text-[#735c00] transition-colors"
                   >
-                    View All in Admin Control Center â†’
+                    View All in Admin Control Center →
                   </Link>
                 </div>
               )}
@@ -242,14 +242,14 @@ export function TopHeader() {
         {/* User Profile pill with Logout */}
         {currentUser && (
           <div className="flex items-center gap-2 pl-3 border-l border-slate-200">
-            <div className="w-8 h-8 rounded-full bg-[#007aff] text-white flex items-center justify-center text-xs font-bold shadow-sm ring-1 ring-slate-300">
+            <div className="w-8 h-8 rounded-full bg-[#0f172a] text-[#fed65b] flex items-center justify-center text-xs font-bold shadow-sm ring-1 ring-slate-300">
               {currentUser.initials || currentUser.name.slice(0, 2).toUpperCase()}
             </div>
             <div className="hidden xl:block text-left">
               <p className="text-xs font-bold text-slate-900 leading-tight flex items-center gap-1.5">
                 <span>{currentUser.name}</span>
                 {isAdmin ? (
-                  <span className="text-[9px] text-white bg-[#007aff] px-1.5 py-0.5 rounded font-mono font-bold uppercase tracking-wider">
+                  <span className="text-[9px] text-[#fed65b] bg-[#0f172a] px-1.5 py-0.5 rounded font-mono font-bold uppercase tracking-wider">
                     Admin
                   </span>
                 ) : (
@@ -313,7 +313,7 @@ export function TopHeader() {
                 className="moving-red-light-inner bg-white px-3 py-3 flex items-center justify-between text-sm font-bold text-slate-900"
               >
                 <span>Branch Status</span>
-                <span className="px-2 py-0.5 rounded-full bg-[#007aff] text-white text-[10px] font-mono font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-slate-900 text-[#fed65b] text-[10px] font-mono font-bold">
                   {incomingTransfersCount} NEW
                 </span>
               </Link>
@@ -341,5 +341,3 @@ export function TopHeader() {
     </header>
   );
 }
-
-
