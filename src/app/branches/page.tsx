@@ -493,7 +493,7 @@ export default function BranchesPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#f7f9fb]">
+    <div className="flex flex-col min-h-screen bg-[#f2f2f7]">
       <LiveTicker mode="all" />
 
       <main className="p-4 sm:p-6 md:p-8 max-w-[1600px] mx-auto w-full flex-1 flex flex-col gap-6">
@@ -542,7 +542,7 @@ export default function BranchesPage() {
                     >
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-slate-900 text-[#fed65b]">
+                          <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-[#007aff] text-white">
                             {trItem.category}
                           </span>
                           <span className="text-sm font-mono font-extrabold text-slate-900">
@@ -594,8 +594,8 @@ export default function BranchesPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="px-2.5 py-0.5 rounded-full bg-[#0f172a] text-[#fed65b] text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5">
-                  <ShieldCheck className="w-3 h-3 text-[#d4af37]" />
+                <span className="px-2.5 py-0.5 rounded-full bg-[#007aff] text-white text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5">
+                  <ShieldCheck className="w-3 h-3 text-[#007aff]" />
                   Physical Stock Audit
                 </span>
                 <span className="text-xs text-slate-400 font-mono">
@@ -637,7 +637,7 @@ export default function BranchesPage() {
           {/* Active Filter Chips Bar */}
           <div className="flex items-center gap-2 flex-wrap pt-2 border-t border-slate-100">
             {/* Active Branch Chip */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#0f172a] text-white rounded-md text-xs font-mono font-bold shadow-sm">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#007aff] text-white rounded-md text-xs font-mono font-bold shadow-sm">
               <span>Branch: {activeBranchCode}</span>
               {isAdmin && (
                 <button
@@ -659,7 +659,7 @@ export default function BranchesPage() {
             </div>
 
             {/* Category Chip */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-50 text-[#735c00] border border-amber-200 rounded-md text-xs font-mono font-bold">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-50 text-[#0062cc] border border-amber-200 rounded-md text-xs font-mono font-bold">
               <span>CATEGORY: {activeCategory.toUpperCase()}</span>
             </div>
 
@@ -684,7 +684,7 @@ export default function BranchesPage() {
                         hasIncomingForCode
                           ? 'moving-red-light-chip-inner bg-white text-slate-900'
                           : activeBranchCode === code || (code === 'ALL' && selectedBranchKey === 'ALL')
-                          ? 'bg-[#d4af37] text-slate-950 shadow-sm'
+                          ? 'bg-[#007aff] text-white shadow-sm'
                           : 'bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200/60'
                       }`}
                     >
@@ -717,8 +717,8 @@ export default function BranchesPage() {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-6">
             <div>
               <h2 className="text-2xl font-bold text-slate-900 font-headline">Verify My Stock</h2>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#fed65b]/20 text-[#735c00] rounded-full font-mono text-[11px] font-bold mt-2 border border-[#fed65b]/50">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#d4af37]" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#007aff]/20 text-[#0062cc] rounded-full font-mono text-[11px] font-bold mt-2 border border-[#007aff]/50">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#007aff]" />
                 <span>Showing {activeBranchLabel}</span>
               </div>
               <p className="text-xs text-slate-500 mt-1.5 font-sans">
@@ -772,7 +772,7 @@ export default function BranchesPage() {
                 ) : (
                   <div className="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-xs font-bold font-mono text-slate-900 flex items-center justify-between shadow-xs">
                     <span>Branch ({activeBranchCode})</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-slate-900 text-[#fed65b] uppercase">
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-[#007aff] text-white uppercase">
                       Active
                     </span>
                   </div>
@@ -781,9 +781,9 @@ export default function BranchesPage() {
 
               <button
                 onClick={handleApplySelection}
-                className="w-full bg-[#0f172a] hover:bg-slate-800 text-[#fed65b] py-2.5 rounded-lg text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-2 active:scale-[0.99]"
+                className="w-full bg-[#007aff] hover:bg-[#0062cc] text-white py-2.5 rounded-lg text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-2 active:scale-[0.99]"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#d4af37]" />
+                <Sparkles className="w-3.5 h-3.5 text-[#007aff]" />
                 Apply Selection
               </button>
             </div>
@@ -796,19 +796,19 @@ export default function BranchesPage() {
               onClick={() => setActiveCategory('gold')}
               className={`bg-white rounded-xl p-5 sm:p-6 flex items-center justify-between cursor-pointer transition-all duration-200 border-2 shadow-sm ${
                 activeCategory === 'gold'
-                  ? 'border-[#d4af37] border-l-8 ring-4 ring-[#fed65b]/20 shadow-md bg-amber-50/20'
+                  ? 'border-[#007aff] border-l-8 ring-4 ring-[#007aff]/20 shadow-md bg-amber-50/20'
                   : 'border-slate-200 hover:border-slate-300 opacity-85 hover:opacity-100'
               }`}
             >
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-xl bg-[#fed65b] text-[#735c00] flex items-center justify-center shadow-sm">
+                <div className="w-14 h-14 rounded-xl bg-[#007aff] text-white flex items-center justify-center shadow-sm">
                   <Layers className="w-7 h-7" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <h4 className="font-headline font-bold text-xl text-slate-900">GOLD</h4>
                     {activeCategory === 'gold' && (
-                      <span className="px-2 py-0.5 rounded-full bg-[#d4af37] text-slate-950 text-[10px] font-mono font-bold">
+                      <span className="px-2 py-0.5 rounded-full bg-[#007aff] text-white text-[10px] font-mono font-bold">
                         SELECTED
                       </span>
                     )}
@@ -820,7 +820,7 @@ export default function BranchesPage() {
               </div>
 
               <div className="text-right">
-                <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#735c00]">
+                <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#0062cc]">
                   Total Gold Stock
                 </p>
                 <p className="text-2xl sm:text-3xl font-bold font-headline text-slate-900">
@@ -843,7 +843,7 @@ export default function BranchesPage() {
               }`}
             >
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-xl bg-[#065f46] text-white flex items-center justify-center shadow-sm">
+                <div className="w-14 h-14 rounded-xl bg-[#248a3d] text-white flex items-center justify-center shadow-sm">
                   <Gem className="w-7 h-7" />
                 </div>
                 <div>
@@ -882,12 +882,12 @@ export default function BranchesPage() {
               {/* RECONCILIATION SUMMARY BAR & BALANCE REMAINING */}
               <div className="bg-slate-900 text-white rounded-xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#fed65b] text-[#0f172a] flex items-center justify-center font-bold font-mono text-lg shadow-sm">
+                  <div className="w-12 h-12 rounded-xl bg-[#007aff] text-white flex items-center justify-center font-bold font-mono text-lg shadow-sm">
                     {progressPercent}%
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono font-bold text-[#fed65b] uppercase tracking-wider">
+                      <span className="text-xs font-mono font-bold text-[#0a84ff] uppercase tracking-wider">
                         Live Stock Audit Status
                       </span>
                       <span className="text-[11px] text-slate-400 font-mono">
@@ -980,7 +980,7 @@ export default function BranchesPage() {
                     <table className="w-full text-left border-collapse text-xs whitespace-nowrap">
                       <thead className="sticky top-0 z-10 bg-slate-100/95 backdrop-blur-sm shadow-sm">
                         {appliedCriteria.category === 'gold' ? (
-                          <tr className="border-b border-slate-200 font-mono font-bold text-[10px] uppercase tracking-wider text-[#735c00]">
+                          <tr className="border-b border-slate-200 font-mono font-bold text-[10px] uppercase tracking-wider text-[#0062cc]">
                             <th className="px-3.5 py-2.5">TAG NUMBER</th>
                             <th className="px-3.5 py-2.5">ITEM</th>
                             <th className="px-3.5 py-2.5">CERTIFICATE</th>
@@ -991,7 +991,7 @@ export default function BranchesPage() {
                             <th className="px-3 py-2.5 text-center">ACTION</th>
                           </tr>
                         ) : (
-                          <tr className="border-b border-slate-200 font-mono font-bold text-[10px] uppercase tracking-wider text-[#065f46]">
+                          <tr className="border-b border-slate-200 font-mono font-bold text-[10px] uppercase tracking-wider text-[#248a3d]">
                             <th className="px-3.5 py-2.5">TAG NUMBER</th>
                             <th className="px-3.5 py-2.5">ITEM</th>
                             <th className="px-3.5 py-2.5">CERTIFICATE</th>
@@ -1032,9 +1032,9 @@ export default function BranchesPage() {
                               key={item.id}
                               className="hover:bg-amber-50/40 transition-colors group"
                             >
-                              <td className="px-3.5 py-2.5 font-bold text-[#0f172a]">
+                              <td className="px-3.5 py-2.5 font-bold text-[#1c1c1e]">
                                 <div className="flex items-center gap-1.5">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[#d4af37]"></span>
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#007aff]"></span>
                                   <span className="font-mono text-xs">{item.tagNo}</span>
                                 </div>
                               </td>
@@ -1089,7 +1089,7 @@ export default function BranchesPage() {
                               <td className="px-3 py-2.5 text-center">
                                 <button
                                   onClick={() => processTagVerification(item.tagNo)}
-                                  className="px-2 py-1 rounded bg-slate-900 hover:bg-[#d4af37] hover:text-slate-950 text-white text-[10px] font-mono font-bold transition-all shadow-sm flex items-center gap-1 mx-auto"
+                                  className="px-2 py-1 rounded bg-slate-900 hover:bg-[#007aff] hover:text-white text-white text-[10px] font-mono font-bold transition-all shadow-sm flex items-center gap-1 mx-auto"
                                   title="Verify and transfer to Scanned Stock"
                                 >
                                   <span>Verify</span>
@@ -1137,7 +1137,7 @@ export default function BranchesPage() {
 
                     {/* AUDITOR / VERIFIER NAME INPUT */}
                     <div className="flex items-center gap-2.5 mt-2.5 pt-2.5 border-t border-slate-200">
-                      <div className="w-6 h-6 rounded-full bg-[#0f172a] text-[#fed65b] flex items-center justify-center text-[10px] font-bold flex-shrink-0">
+                      <div className="w-6 h-6 rounded-full bg-[#007aff] text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0">
                         <User className="w-3.5 h-3.5" />
                       </div>
                       <span className="text-[11px] font-mono font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap">
@@ -1162,12 +1162,12 @@ export default function BranchesPage() {
                           value={scanInput}
                           onChange={e => setScanInput(e.target.value)}
                           placeholder="Scan Barcode or Type Tag No (e.g. SWGBR000082)..."
-                          className="w-full bg-white border-2 border-slate-900 rounded-lg pl-10 pr-24 py-2.5 text-xs font-mono font-bold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#d4af37] shadow-inner"
+                          className="w-full bg-white border-2 border-slate-900 rounded-lg pl-10 pr-24 py-2.5 text-xs font-mono font-bold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#007aff] shadow-inner"
                           autoFocus
                         />
                         <button
                           type="submit"
-                          className="absolute right-1.5 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-[#0f172a] hover:bg-slate-800 text-[#fed65b] rounded-md text-[11px] font-mono font-bold transition-all shadow-sm flex items-center gap-1"
+                          className="absolute right-1.5 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-[#007aff] hover:bg-[#0062cc] text-white rounded-md text-[11px] font-mono font-bold transition-all shadow-sm flex items-center gap-1"
                         >
                           <ScanLine className="w-3.5 h-3.5" />
                           <span>Scan</span>

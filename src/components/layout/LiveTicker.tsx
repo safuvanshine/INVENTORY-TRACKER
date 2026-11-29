@@ -19,9 +19,9 @@ export function LiveTicker({ mode = 'all' }: LiveTickerProps) {
     <div className="w-full bg-[#131b2e] text-white border-b border-[#3f465c]/30 h-10 flex items-center overflow-hidden select-none relative z-20">
       {/* Static Label on Left */}
       <div className="flex items-center gap-2 px-4 shrink-0 bg-[#131b2e] z-20 border-r border-[#3f465c]/40 h-full shadow-[4px_0_12px_rgba(19,27,46,0.8)]">
-        <span className="w-2 h-2 rounded-full bg-[#fed65b] animate-pulse"></span>
-        <span className="text-[11px] font-mono font-bold text-[#fed65b] uppercase tracking-wider flex items-center gap-1.5">
-          <Activity className="w-3.5 h-3.5 text-[#d4af37]" />
+        <span className="w-2 h-2 rounded-full bg-[#007aff] animate-pulse"></span>
+        <span className="text-[11px] font-mono font-bold text-[#0a84ff] uppercase tracking-wider flex items-center gap-1.5">
+          <Activity className="w-3.5 h-3.5 text-[#007aff]" />
           Live Ticker
         </span>
       </div>
@@ -45,12 +45,12 @@ export function LiveTicker({ mode = 'all' }: LiveTickerProps) {
                 </span>
               )}
               {item.type === 'TR' && (
-                <span className="flex items-center text-[#fed65b] font-bold text-[11px]">
+                <span className="flex items-center text-[#0a84ff] font-bold text-[11px]">
                   <ArrowRight className="w-3.5 h-3.5 mr-0.5" /> TRANSIT
                 </span>
               )}
               {item.type === 'PRICE' && (
-                <span className="flex items-center text-[#fed65b] font-bold text-[11px]">
+                <span className="flex items-center text-[#0a84ff] font-bold text-[11px]">
                   <Activity className="w-3.5 h-3.5 mr-0.5" /> SPOT
                 </span>
               )}

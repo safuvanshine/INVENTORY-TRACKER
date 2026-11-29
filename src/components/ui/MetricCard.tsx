@@ -28,16 +28,16 @@ export function MetricCard({
   className
 }: MetricCardProps) {
   const accentBgs = {
-    gold: 'bg-[#fed65b]/10 group-hover:scale-110 text-[#d4af37]',
-    navy: 'bg-[#131b2e]/10 group-hover:scale-110 text-[#0f172a]',
-    emerald: 'bg-[#065f46]/10 group-hover:scale-110 text-[#065f46]',
+    gold: 'bg-[#007aff]/10 group-hover:scale-110 text-[#007aff]',
+    navy: 'bg-[#131b2e]/10 group-hover:scale-110 text-[#1c1c1e]',
+    emerald: 'bg-[#248a3d]/10 group-hover:scale-110 text-[#248a3d]',
     crimson: 'bg-[#ba1a1a]/10 group-hover:scale-110 text-[#ba1a1a]'
   };
 
   const iconColors = {
-    gold: 'text-[#d4af37]',
-    navy: 'text-[#0f172a]',
-    emerald: 'text-[#065f46]',
+    gold: 'text-[#007aff]',
+    navy: 'text-[#1c1c1e]',
+    emerald: 'text-[#248a3d]',
     crimson: 'text-[#ba1a1a]'
   };
 

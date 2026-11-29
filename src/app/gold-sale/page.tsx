@@ -145,7 +145,7 @@ export default function GoldSalePage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#f7f9fb]">
+    <div className="flex flex-col min-h-screen bg-[#f2f2f7]">
       <LiveTicker mode="gold" />
 
       <main className="p-5 md:p-8 max-w-7xl mx-auto w-full flex-1 flex flex-col gap-6">
@@ -157,7 +157,7 @@ export default function GoldSalePage() {
                 <ShoppingBag className="w-3 h-3" />
                 Branch Gold Sales Counter
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#0f172a] text-[#fed65b] text-[10px] font-mono font-bold uppercase">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#007aff] text-white text-[10px] font-mono font-bold uppercase">
                 Branch: {activeBranch}
               </span>
             </div>
@@ -191,7 +191,7 @@ export default function GoldSalePage() {
                 </select>
               </div>
             ) : (
-              <div className="flex items-center gap-2 bg-slate-900 text-[#fed65b] rounded-xl px-4 py-2.5 text-xs font-mono font-bold shadow-xs">
+              <div className="flex items-center gap-2 bg-[#007aff] text-white rounded-xl px-4 py-2.5 text-xs font-mono font-bold shadow-xs">
                 <Lock className="w-3.5 h-3.5" />
                 <span>Locked to Branch: {activeBranch}</span>
               </div>
@@ -200,7 +200,7 @@ export default function GoldSalePage() {
         </div>
 
         {/* Top Quick Barcode / Tag Number Scanner Box */}
-        <section className="bg-[#0f172a] text-white rounded-2xl p-5 sm:p-6 shadow-lg border border-slate-800 space-y-4">
+        <section className="bg-[#1c1c1e] text-white rounded-2xl p-5 sm:p-6 shadow-lg border border-slate-800 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-400 flex items-center justify-center shrink-0">
@@ -211,7 +211,7 @@ export default function GoldSalePage() {
                   Quick Sell — Scan Barcode or Type Tag Number
                 </h2>
                 <p className="text-xs text-slate-400 font-mono">
-                  Only Gold items in <span className="text-[#fed65b] font-bold">{activeBranch}</span> can be marked SOLD here
+                  Only Gold items in <span className="text-[#0a84ff] font-bold">{activeBranch}</span> can be marked SOLD here
                 </p>
               </div>
             </div>
@@ -219,7 +219,7 @@ export default function GoldSalePage() {
             <div className="flex items-center gap-3 text-xs font-mono">
               <div className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700">
                 <span className="text-slate-400">Available ({activeBranch}): </span>
-                <span className="font-bold text-[#fed65b]">
+                <span className="font-bold text-[#0a84ff]">
                   {branchGoldItems.length} pcs ({formatNumber(totalBranchWeight, 3)} g)
                 </span>
               </div>
@@ -271,7 +271,7 @@ export default function GoldSalePage() {
           <section className="lg:col-span-8 bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden flex flex-col">
             <div className="p-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <Layers className="w-4 h-4 text-[#d4af37]" />
+                <Layers className="w-4 h-4 text-[#007aff]" />
                 <h3 className="text-sm font-bold text-slate-900 font-headline">
                   {activeBranch} Available Gold Stock ({filteredBranchItems.length})
                 </h3>
@@ -321,7 +321,7 @@ export default function GoldSalePage() {
                       >
                         <td className="px-4 py-3 font-bold text-slate-900">
                           <div className="flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#d4af37]" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#007aff]" />
                             <span>{item.tagNo}</span>
                             {item.holdInfo && (
                               <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-200 text-amber-900 font-bold">

@@ -1,49 +1,97 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap');
-@import "tailwindcss";
+﻿@import "tailwindcss";
+
+/* ===== iOS-style design system (SF Pro, iOS blue, grouped grey, frosted glass) ===== */
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', 'Inter', system-ui, sans-serif;
+  --font-mono: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Mono', 'Helvetica Neue', system-ui, sans-serif;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 1.875rem;
+}
 
 :root {
-  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-montserrat: 'Montserrat', system-ui, sans-serif;
-  --primary-navy: #0f172a;
-  --primary-container: #131b2e;
-  --gold-accent: #d4af37;
-  --gold-light: #fed65b;
-  --gold-dim: #e9c349;
-  --gold-dark: #735c00;
-  --emerald-green: #065f46;
-  --emerald-container: #002116;
-  --emerald-tint: #479175;
-  --emerald-light: #a6f2d1;
-  --crimson-red: #ba1a1a;
-  --crimson-bg: #ffdad6;
-  --crimson-text: #93000a;
-  --canvas-bg: #f7f9fb;
+  --font-inter: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', 'Inter', system-ui, sans-serif;
+  --font-montserrat: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Inter', system-ui, sans-serif;
+  --ios-blue: #007aff;
+  --ios-blue-dark: #0062cc;
+  --ios-green: #34c759;
+  --ios-red: #ff3b30;
+  --ios-orange: #ff9500;
+  --ios-bg: #f2f2f7;
+  --ios-card: #ffffff;
+  --ios-separator: rgba(60, 60, 67, 0.18);
+  --primary-navy: #1c1c1e;
+  --primary-container: #2c2c2e;
+  --gold-accent: #007aff;
+  --gold-light: #007aff;
+  --gold-dim: #5ac8fa;
+  --gold-dark: #0062cc;
+  --emerald-green: #248a3d;
+  --canvas-bg: #f2f2f7;
   --surface-white: #ffffff;
-  --surface-low: #f2f4f6;
-  --surface-container: #eceef0;
-  --surface-high: #e6e8ea;
-  --border-slate: #e2e8f0;
-  --text-dark: #191c1e;
-  --text-muted: #45464d;
-  --text-subtle: #76777d;
+  --surface-low: #f2f2f7;
+  --surface-container: #e5e5ea;
+  --surface-high: #d1d1d6;
+  --border-slate: rgba(60, 60, 67, 0.18);
+  --text-dark: #1c1c1e;
+  --text-muted: #48484a;
+  --text-subtle: #8e8e93;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background-color: var(--canvas-bg);
+  background-color: var(--ios-bg);
   color: var(--text-dark);
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-inter);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
 }
 
 h1, h2, h3, h4, .font-headline {
-  font-family: var(--font-montserrat), system-ui, sans-serif;
+  font-family: var(--font-montserrat);
+  letter-spacing: -0.022em;
 }
 
 .font-tabular {
-  font-family: var(--font-inter), monospace;
   font-variant-numeric: tabular-nums;
 }
 
+/* iOS press feedback */
+button, a, [role="button"] {
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.2s ease;
+}
+button:not(:disabled):active {
+  transform: scale(0.96);
+  opacity: 0.85;
+}
+
+/* iOS frosted glass */
+.ios-glass {
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  backdrop-filter: saturate(180%) blur(22px);
+}
+
+/* Bottom safe area for iPhone home indicator */
+.pb-safe { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.25rem); }
+
+/* iPhone: prevent input zoom, comfortable tap targets, room for tab bar */
+@media (max-width: 767px) {
+  input, select, textarea { font-size: 16px !important; }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  main { padding-left: 14px !important; padding-right: 14px !important; }
+  table { font-size: 12px; }
+}
 /* Luxury Soft Bloom Shadow */
 .soft-bloom {
   box-shadow: 0px 4px 24px rgba(15, 23, 42, 0.04);
@@ -220,4 +268,5 @@ h1, h2, h3, h4, .font-headline {
   z-index: 1;
   border-radius: calc(0.375rem - 2px);
 }
+
 

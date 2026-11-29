@@ -1,4 +1,5 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import { BottomTabBar } from '@/components/layout/BottomTabBar';
 import './globals.css';
 import { InventoryProvider } from '@/context/InventoryContext';
 import { AuthProvider } from '@/context/AuthContext';
@@ -12,8 +13,21 @@ export const metadata: Metadata = {
   title: 'SHINE GOLD & DIAMONDS — Preserving Purity',
   description: 'Enterprise High-Security Gold Bullion & Diamond Vault Inventory Tracking System',
   icons: {
-    icon: '/logo.png'
+    icon: '/logo.png',
+    apple: '/logo.png'
+  },
+  appleWebApp: {
+    capable: true,
+    title: 'SHINE',
+    statusBarStyle: 'default'
   }
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#f2f2f7'
 };
 
 export default function RootLayout({
@@ -23,7 +37,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="bg-[#f7f9fb] text-slate-900 min-h-screen antialiased flex selection:bg-[#fed65b] selection:text-[#0f172a]">
+      <body className="bg-[#f2f2f7] text-slate-900 min-h-screen antialiased flex selection:bg-[#007aff] selection:text-white">
         <InventoryProvider>
           <AuthProvider>
             <LoginGate>
@@ -35,6 +49,9 @@ export default function RootLayout({
                 <TopHeader />
                 <div className="flex-1 flex flex-col">{children}</div>
               </div>
+
+              {/* iPhone-style bottom tab bar (mobile only) */}
+              <BottomTabBar />
 
               {/* Built-in SHINE AI Copilot & Assistant */}
               <AIAssistantModal />

@@ -397,7 +397,7 @@ export default function AdminPage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#0d121c]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-10 h-10 border-2 border-[#d4af37] border-t-transparent rounded-full animate-spin" />
+          <div className="w-10 h-10 border-2 border-[#007aff] border-t-transparent rounded-full animate-spin" />
           <p className="text-xs font-mono text-slate-400 tracking-wider">VERIFYING MASTER VAULT CREDENTIALS...</p>
         </div>
       </div>
@@ -422,7 +422,7 @@ export default function AdminPage() {
             </p>
             <a
               href="/gold"
-              className="inline-flex items-center justify-center py-2.5 px-6 bg-[#fed65b] text-slate-950 font-bold text-xs rounded-xl shadow-md hover:brightness-105 transition-all"
+              className="inline-flex items-center justify-center py-2.5 px-6 bg-[#007aff] text-white font-bold text-xs rounded-xl shadow-md hover:brightness-105 transition-all"
             >
               Return to Inventory
             </a>
@@ -433,7 +433,7 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#f7f9fb]">
+    <div className="flex flex-col min-h-screen bg-[#f2f2f7]">
       <LiveTicker mode="all" />
 
       <main className="p-6 md:p-8 max-w-7xl mx-auto w-full flex-1 flex flex-col gap-8">
@@ -444,8 +444,8 @@ export default function AdminPage() {
               <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight font-headline">
                 Admin Control Center
               </h1>
-              <span className="bg-[#fed65b]/20 text-[#735c00] text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border border-[#fed65b]/50 flex items-center gap-1 uppercase tracking-wider">
-                <ShieldCheck className="w-3 h-3 text-[#d4af37]" /> Master Editor
+              <span className="bg-[#007aff]/20 text-[#0062cc] text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border border-[#007aff]/50 flex items-center gap-1 uppercase tracking-wider">
+                <ShieldCheck className="w-3 h-3 text-[#007aff]" /> Master Editor
               </span>
             </div>
             <p className="text-xs text-slate-500 font-mono">
@@ -459,7 +459,7 @@ export default function AdminPage() {
               className="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5 shadow-sm transition-all"
               title="Change Master Admin password"
             >
-              <Key className="w-3.5 h-3.5 text-[#d4af37]" />
+              <Key className="w-3.5 h-3.5 text-[#007aff]" />
               Change Password
             </button>
 
@@ -496,7 +496,7 @@ export default function AdminPage() {
             onClick={() => setAdminSectionTab('inventory')}
             className={`py-3 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               adminSectionTab === 'inventory'
-                ? 'bg-[#0f172a] text-[#fed65b] shadow-sm'
+                ? 'bg-[#007aff] text-white shadow-sm'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
             }`}
           >
@@ -516,7 +516,7 @@ export default function AdminPage() {
             onClick={() => setAdminSectionTab('sold')}
             className={`py-3 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               adminSectionTab === 'sold'
-                ? 'bg-[#0f172a] text-[#fed65b] shadow-sm'
+                ? 'bg-[#007aff] text-white shadow-sm'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
             }`}
           >
@@ -540,7 +540,7 @@ export default function AdminPage() {
             onClick={() => setAdminSectionTab('holds')}
             className={`py-3 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               adminSectionTab === 'holds'
-                ? 'bg-[#0f172a] text-[#fed65b] shadow-sm'
+                ? 'bg-[#007aff] text-white shadow-sm'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
             }`}
           >
@@ -564,7 +564,7 @@ export default function AdminPage() {
             onClick={() => setAdminSectionTab('verifications')}
             className={`py-3 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               adminSectionTab === 'verifications'
-                ? 'bg-[#0f172a] text-[#fed65b] shadow-sm'
+                ? 'bg-[#007aff] text-white shadow-sm'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
             }`}
           >
@@ -588,7 +588,7 @@ export default function AdminPage() {
             onClick={() => setAdminSectionTab('users')}
             className={`py-3 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               adminSectionTab === 'users'
-                ? 'bg-[#0f172a] text-[#fed65b] shadow-sm'
+                ? 'bg-[#007aff] text-white shadow-sm'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
             }`}
           >
@@ -608,7 +608,7 @@ export default function AdminPage() {
             onClick={() => setAdminSectionTab('alerts')}
             className={`py-3 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               adminSectionTab === 'alerts'
-                ? 'bg-[#0f172a] text-[#fed65b] shadow-sm'
+                ? 'bg-[#007aff] text-white shadow-sm'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
             }`}
           >
@@ -748,8 +748,8 @@ export default function AdminPage() {
                         {/* Date Group Header */}
                         <div className="px-4 py-3 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                           <div className="flex items-center gap-2.5 flex-wrap">
-                            <Calendar className="w-4 h-4 text-[#fed65b]" />
-                            <span className="text-sm font-mono font-extrabold text-[#fed65b]">{dateLabel}</span>
+                            <Calendar className="w-4 h-4 text-[#0a84ff]" />
+                            <span className="text-sm font-mono font-extrabold text-[#0a84ff]">{dateLabel}</span>
                             <span className="px-2 py-0.5 rounded-full bg-white/15 text-white text-[11px] font-mono font-bold">
                               {dayItems.length} {dayItems.length === 1 ? 'Item' : 'Items'} Sold
                             </span>
@@ -887,13 +887,13 @@ export default function AdminPage() {
                       <div className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div className="space-y-1.5">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="px-2.5 py-0.5 rounded-md bg-[#0f172a] text-[#fed65b] text-xs font-mono font-extrabold">
+                            <span className="px-2.5 py-0.5 rounded-md bg-[#007aff] text-white text-xs font-mono font-extrabold">
                               Branch: {report.branch}
                             </span>
                             <span
                               className={`px-2 py-0.5 rounded text-[11px] font-mono font-bold uppercase ${
                                 report.category === 'Gold'
-                                  ? 'bg-[#fed65b]/30 text-[#735c00]'
+                                  ? 'bg-[#007aff]/30 text-[#0062cc]'
                                   : 'bg-emerald-100 text-emerald-800'
                               }`}
                             >
@@ -1007,7 +1007,7 @@ export default function AdminPage() {
             <section>
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-sm font-bold text-slate-900 font-headline flex items-center gap-2">
-                  <ShieldAlert className="w-4 h-4 text-[#d4af37]" />
+                  <ShieldAlert className="w-4 h-4 text-[#007aff]" />
                   Live Operational Alerts ({alerts.length})
                 </h3>
               </div>
@@ -1060,7 +1060,7 @@ export default function AdminPage() {
                               showToast('Audit Triggered', `Processing: ${alert.title}`);
                             }
                           }}
-                          className="text-[11px] font-bold text-[#735c00] hover:underline"
+                          className="text-[11px] font-bold text-[#0062cc] hover:underline"
                         >
                           {alert.actionLabel || 'Investigate →'}
                         </button>
@@ -1120,7 +1120,7 @@ export default function AdminPage() {
               <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col gap-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#735c00] block">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0062cc] block">
                       Gold Manifest Ingestion
                     </span>
                     <span className="text-[10px] text-slate-400 font-mono mt-0.5 block">
@@ -1141,9 +1141,9 @@ export default function AdminPage() {
                     setBulkCategory('gold');
                     setIsBulkOpen(true);
                   }}
-                  className="border-2 border-dashed border-slate-200 bg-slate-50/50 hover:bg-white hover:border-[#d4af37] rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer transition-all min-h-[110px] group"
+                  className="border-2 border-dashed border-slate-200 bg-slate-50/50 hover:bg-white hover:border-[#007aff] rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer transition-all min-h-[110px] group"
                 >
-                  <div className="w-10 h-10 rounded-full bg-[#fed65b]/20 text-[#735c00] flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                  <div className="w-10 h-10 rounded-full bg-[#007aff]/20 text-[#0062cc] flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                     <Upload className="w-5 h-5" />
                   </div>
                   <p className="text-xs font-bold text-slate-800">Upload Gold Excel</p>
@@ -1155,7 +1155,7 @@ export default function AdminPage() {
               <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col gap-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#065f46] block">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#248a3d] block">
                       Diamond Manifest Ingestion
                     </span>
                     <span className="text-[10px] text-slate-400 font-mono mt-0.5 block">
@@ -1176,9 +1176,9 @@ export default function AdminPage() {
                     setBulkCategory('diamond');
                     setIsBulkOpen(true);
                   }}
-                  className="border-2 border-dashed border-slate-200 bg-slate-50/50 hover:bg-white hover:border-[#065f46] rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer transition-all min-h-[110px] group"
+                  className="border-2 border-dashed border-slate-200 bg-slate-50/50 hover:bg-white hover:border-[#248a3d] rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer transition-all min-h-[110px] group"
                 >
-                  <div className="w-10 h-10 rounded-full bg-emerald-50 text-[#065f46] flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                  <div className="w-10 h-10 rounded-full bg-emerald-50 text-[#248a3d] flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
                     <Upload className="w-5 h-5" />
                   </div>
                   <p className="text-xs font-bold text-slate-800">Upload Diamond Excel</p>
@@ -1209,7 +1209,7 @@ export default function AdminPage() {
                   />
                   <button
                     onClick={handleUpdateSpotPrice}
-                    className="px-3 py-1.5 rounded-lg bg-[#0f172a] text-[#fed65b] text-xs font-bold shadow-sm"
+                    className="px-3 py-1.5 rounded-lg bg-[#007aff] text-white text-xs font-bold shadow-sm"
                   >
                     Save
                   </button>
@@ -1250,7 +1250,7 @@ export default function AdminPage() {
               </div>
               <button
                 onClick={() => setIsUserModalOpen(true)}
-                className="px-4 py-2.5 rounded-xl bg-[#0f172a] text-[#fed65b] hover:bg-slate-800 text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-[#007aff] text-white hover:bg-[#0062cc] text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
               >
                 <UserPlus className="w-4 h-4" />
                 Add New User
@@ -1275,7 +1275,7 @@ export default function AdminPage() {
                       className="p-3 flex items-center justify-between hover:bg-slate-50 rounded-lg transition-colors group"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-9 h-9 rounded-full bg-[#0f172a] text-[#fed65b] flex items-center justify-center text-xs font-bold font-mono shrink-0 shadow-xs">
+                        <div className="w-9 h-9 rounded-full bg-[#007aff] text-white flex items-center justify-center text-xs font-bold font-mono shrink-0 shadow-xs">
                           {user.initials}
                         </div>
                         <div className="min-w-0">
@@ -1296,7 +1296,7 @@ export default function AdminPage() {
                             <span
                               className={`px-1.5 py-0.2 rounded font-bold uppercase ${
                                 user.role === 'Master Admin'
-                                  ? 'bg-[#0f172a] text-[#fed65b]'
+                                  ? 'bg-[#007aff] text-white'
                                   : 'bg-slate-100 text-slate-700'
                               }`}
                             >
@@ -1311,7 +1311,7 @@ export default function AdminPage() {
                         {/* Edit Name / Role / Details Button */}
                         <button
                           onClick={() => setEditingUser(user)}
-                          className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#0f172a] bg-slate-100 hover:bg-slate-200 flex items-center gap-1 transition-colors"
+                          className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#1c1c1e] bg-slate-100 hover:bg-slate-200 flex items-center gap-1 transition-colors"
                           title={`Edit ${user.name}`}
                         >
                           <Pencil className="w-3.5 h-3.5" />
@@ -1396,7 +1396,7 @@ export default function AdminPage() {
                           <span
                             className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded ${
                               held.category === 'gold'
-                                ? 'bg-[#fed65b]/30 text-[#735c00]'
+                                ? 'bg-[#007aff]/30 text-[#0062cc]'
                                 : 'bg-emerald-100 text-emerald-800'
                             }`}
                           >
@@ -1405,7 +1405,7 @@ export default function AdminPage() {
                           <span className="text-sm font-mono font-extrabold text-slate-900">
                             Tag: {held.tagNo}
                           </span>
-                          <span className="text-xs font-bold font-mono px-2 py-0.5 rounded bg-slate-900 text-[#fed65b]">
+                          <span className="text-xs font-bold font-mono px-2 py-0.5 rounded bg-[#007aff] text-white">
                             Branch: {info.branch}
                           </span>
                         </div>
@@ -1445,7 +1445,7 @@ export default function AdminPage() {
                       </span>
                       <button
                         onClick={() => releaseHold(held.category, held.id)}
-                        className="px-3.5 py-1.5 rounded-lg bg-[#0f172a] hover:bg-emerald-800 text-[#fed65b] hover:text-white text-xs font-mono font-bold flex items-center gap-1.5 shadow-xs transition-all cursor-pointer shrink-0"
+                        className="px-3.5 py-1.5 rounded-lg bg-[#007aff] hover:bg-emerald-800 text-white hover:text-white text-xs font-mono font-bold flex items-center gap-1.5 shadow-xs transition-all cursor-pointer shrink-0"
                       >
                         <Unlock className="w-3.5 h-3.5" />
                         Release Hold
@@ -1551,7 +1551,7 @@ export default function AdminPage() {
               onClick={() => setActiveTab('gold')}
               className={`rounded-2xl p-6 cursor-pointer transition-all duration-200 relative border-2 flex items-center justify-between shadow-sm ${
                 activeTab === 'gold'
-                  ? 'bg-white border-[#d4af37] ring-4 ring-[#fed65b]/20 shadow-md'
+                  ? 'bg-white border-[#007aff] ring-4 ring-[#007aff]/20 shadow-md'
                   : 'bg-white/80 border-slate-200 hover:border-slate-300 hover:bg-white opacity-85'
               }`}
             >
@@ -1559,7 +1559,7 @@ export default function AdminPage() {
                 <div
                   className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all ${
                     activeTab === 'gold'
-                      ? 'bg-[#fed65b] text-[#735c00] shadow-sm'
+                      ? 'bg-[#007aff] text-white shadow-sm'
                       : 'bg-slate-100 text-slate-600'
                   }`}
                 >
@@ -1571,7 +1571,7 @@ export default function AdminPage() {
                       GOLD INVENTORY
                     </h3>
                     {activeTab === 'gold' && (
-                      <span className="px-2 py-0.5 rounded-full bg-[#fed65b]/20 text-[#735c00] text-[10px] font-mono font-bold uppercase border border-[#fed65b]/50">
+                      <span className="px-2 py-0.5 rounded-full bg-[#007aff]/20 text-[#0062cc] text-[10px] font-mono font-bold uppercase border border-[#007aff]/50">
                         Active View
                       </span>
                     )}
@@ -1606,7 +1606,7 @@ export default function AdminPage() {
               onClick={() => setActiveTab('diamond')}
               className={`rounded-2xl p-6 cursor-pointer transition-all duration-200 relative border-2 flex items-center justify-between shadow-sm ${
                 activeTab === 'diamond'
-                  ? 'bg-white border-[#065f46] ring-4 ring-emerald-500/20 shadow-md'
+                  ? 'bg-white border-[#248a3d] ring-4 ring-emerald-500/20 shadow-md'
                   : 'bg-white/80 border-slate-200 hover:border-slate-300 hover:bg-white opacity-85'
               }`}
             >
@@ -1614,7 +1614,7 @@ export default function AdminPage() {
                 <div
                   className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all ${
                     activeTab === 'diamond'
-                      ? 'bg-[#065f46] text-white shadow-sm'
+                      ? 'bg-[#248a3d] text-white shadow-sm'
                       : 'bg-slate-100 text-slate-600'
                   }`}
                 >
@@ -1626,7 +1626,7 @@ export default function AdminPage() {
                       DIAMOND INVENTORY
                     </h3>
                     {activeTab === 'diamond' && (
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-[#065f46] text-[10px] font-mono font-bold uppercase border border-emerald-200">
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-[#248a3d] text-[10px] font-mono font-bold uppercase border border-emerald-200">
                         Active View
                       </span>
                     )}
@@ -1682,7 +1682,7 @@ export default function AdminPage() {
                     className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 flex items-center gap-1.5"
                   >
                     {isAllGoldSelected ? (
-                      <CheckSquare className="w-3.5 h-3.5 text-[#735c00]" />
+                      <CheckSquare className="w-3.5 h-3.5 text-[#0062cc]" />
                     ) : (
                       <Square className="w-3.5 h-3.5 text-slate-400" />
                     )}
@@ -1694,7 +1694,7 @@ export default function AdminPage() {
                     className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 flex items-center gap-1.5"
                   >
                     {isAllDiamondSelected ? (
-                      <CheckSquare className="w-3.5 h-3.5 text-[#065f46]" />
+                      <CheckSquare className="w-3.5 h-3.5 text-[#248a3d]" />
                     ) : (
                       <Square className="w-3.5 h-3.5 text-slate-400" />
                     )}
@@ -1724,8 +1724,8 @@ export default function AdminPage() {
                   onClick={() => setIsAddModalOpen(true)}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-bold text-white flex items-center gap-1.5 shadow-sm transition-all ${
                     activeTab === 'gold'
-                      ? 'bg-[#0f172a] hover:bg-slate-800 text-[#fed65b]'
-                      : 'bg-[#065f46] hover:bg-[#002116]'
+                      ? 'bg-[#007aff] hover:bg-[#0062cc] text-white'
+                      : 'bg-[#248a3d] hover:bg-[#002116]'
                   }`}
                 >
                   <Plus className="w-3.5 h-3.5" />
@@ -1737,9 +1737,9 @@ export default function AdminPage() {
             {/* Multi-Select Floating Action Bar */}
             {((activeTab === 'gold' && selectedGoldIds.length > 0) ||
               (activeTab === 'diamond' && selectedDiamondIds.length > 0)) && (
-              <div className="bg-[#0f172a] text-white px-5 py-3 flex items-center justify-between text-xs font-mono animate-in fade-in slide-in-from-top duration-200">
+              <div className="bg-[#007aff] text-white px-5 py-3 flex items-center justify-between text-xs font-mono animate-in fade-in slide-in-from-top duration-200">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#fed65b]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#0a84ff]" />
                   <span className="font-bold">
                     {activeTab === 'gold' ? selectedGoldIds.length : selectedDiamondIds.length} item(s) selected
                   </span>
@@ -1778,13 +1778,13 @@ export default function AdminPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs whitespace-nowrap">
                   <thead>
-                    <tr className="border-b border-slate-200 bg-[#fed65b]/10 font-mono font-bold text-[11px] uppercase tracking-wider text-[#735c00]">
+                    <tr className="border-b border-slate-200 bg-[#007aff]/10 font-mono font-bold text-[11px] uppercase tracking-wider text-[#0062cc]">
                       <th className="px-4 py-3.5 w-10 text-center">
                         <button onClick={toggleSelectAllGold} className="flex items-center justify-center">
                           {isAllGoldSelected ? (
-                            <CheckSquare className="w-4 h-4 text-[#735c00]" />
+                            <CheckSquare className="w-4 h-4 text-[#0062cc]" />
                           ) : isSomeGoldSelected ? (
-                            <MinusSquare className="w-4 h-4 text-[#735c00]" />
+                            <MinusSquare className="w-4 h-4 text-[#0062cc]" />
                           ) : (
                             <Square className="w-4 h-4 text-slate-400 hover:text-slate-700" />
                           )}
@@ -1814,7 +1814,7 @@ export default function AdminPage() {
                           <tr
                             key={item.id}
                             className={`transition-colors group ${
-                              isSelected ? 'bg-amber-50/70 hover:bg-amber-50' : 'hover:bg-[#fed65b]/5'
+                              isSelected ? 'bg-amber-50/70 hover:bg-amber-50' : 'hover:bg-[#007aff]/5'
                             }`}
                           >
                             <td className="px-4 py-3 text-center">
@@ -1823,15 +1823,15 @@ export default function AdminPage() {
                                 className="flex items-center justify-center"
                               >
                                 {isSelected ? (
-                                  <CheckSquare className="w-4 h-4 text-[#735c00]" />
+                                  <CheckSquare className="w-4 h-4 text-[#0062cc]" />
                                 ) : (
                                   <Square className="w-4 h-4 text-slate-300 group-hover:text-slate-500" />
                                 )}
                               </button>
                             </td>
-                            <td className="px-4 py-3 font-bold text-[#0f172a]">
+                            <td className="px-4 py-3 font-bold text-[#1c1c1e]">
                               <div className="flex items-center gap-1.5">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#d4af37]"></span>
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#007aff]"></span>
                                 {item.tagNo}
                               </div>
                             </td>
@@ -1892,13 +1892,13 @@ export default function AdminPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs whitespace-nowrap">
                   <thead>
-                    <tr className="border-b border-slate-200 bg-emerald-50 font-mono font-bold text-[11px] uppercase tracking-wider text-[#065f46]">
+                    <tr className="border-b border-slate-200 bg-emerald-50 font-mono font-bold text-[11px] uppercase tracking-wider text-[#248a3d]">
                       <th className="px-4 py-3.5 w-10 text-center">
                         <button onClick={toggleSelectAllDiamonds} className="flex items-center justify-center">
                           {isAllDiamondSelected ? (
-                            <CheckSquare className="w-4 h-4 text-[#065f46]" />
+                            <CheckSquare className="w-4 h-4 text-[#248a3d]" />
                           ) : isSomeDiamondSelected ? (
-                            <MinusSquare className="w-4 h-4 text-[#065f46]" />
+                            <MinusSquare className="w-4 h-4 text-[#248a3d]" />
                           ) : (
                             <Square className="w-4 h-4 text-slate-400 hover:text-slate-700" />
                           )}
@@ -1940,13 +1940,13 @@ export default function AdminPage() {
                                 className="flex items-center justify-center"
                               >
                                 {isSelected ? (
-                                  <CheckSquare className="w-4 h-4 text-[#065f46]" />
+                                  <CheckSquare className="w-4 h-4 text-[#248a3d]" />
                                 ) : (
                                   <Square className="w-4 h-4 text-slate-300 group-hover:text-slate-500" />
                                 )}
                               </button>
                             </td>
-                            <td className="px-4 py-3 font-bold text-[#0f172a]">
+                            <td className="px-4 py-3 font-bold text-[#1c1c1e]">
                               <div className="flex items-center gap-1.5">
                                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                 {item.tagNo}
@@ -2029,7 +2029,7 @@ export default function AdminPage() {
                     setIsBulkOpen(true);
                   }}
                   className={`font-bold hover:underline flex items-center gap-1 ${
-                    activeTab === 'gold' ? 'text-[#735c00]' : 'text-[#065f46]'
+                    activeTab === 'gold' ? 'text-[#0062cc]' : 'text-[#248a3d]'
                   }`}
                 >
                   <Upload className="w-3.5 h-3.5" />
@@ -2166,8 +2166,8 @@ export default function AdminPage() {
             </button>
 
             <div className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-10 rounded-xl bg-[#fed65b]/20 border border-[#fed65b]/50 flex items-center justify-center text-[#735c00]">
-                <Key className="w-5 h-5 text-[#d4af37]" />
+              <div className="w-10 h-10 rounded-xl bg-[#007aff]/20 border border-[#007aff]/50 flex items-center justify-center text-[#0062cc]">
+                <Key className="w-5 h-5 text-[#007aff]" />
               </div>
               <div>
                 <h3 className="text-base font-bold text-slate-900 font-headline">Change Master Password</h3>
@@ -2186,7 +2186,7 @@ export default function AdminPage() {
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   placeholder="Enter current password..."
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] font-mono tracking-wider text-slate-900"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#007aff] focus:ring-1 focus:ring-[#007aff] font-mono tracking-wider text-slate-900"
                 />
               </div>
 
@@ -2200,7 +2200,7 @@ export default function AdminPage() {
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Enter new password (min 4 chars)..."
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] font-mono tracking-wider text-slate-900"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#007aff] focus:ring-1 focus:ring-[#007aff] font-mono tracking-wider text-slate-900"
                 />
               </div>
 
@@ -2214,7 +2214,7 @@ export default function AdminPage() {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-type new password..."
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] font-mono tracking-wider text-slate-900"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#007aff] focus:ring-1 focus:ring-[#007aff] font-mono tracking-wider text-slate-900"
                 />
               </div>
 
@@ -2256,7 +2256,7 @@ export default function AdminPage() {
                   <button
                     type="submit"
                     disabled={isChangingPass}
-                    className="px-5 py-2 rounded-xl text-xs font-bold bg-[#d4af37] hover:bg-[#c49f2e] text-slate-950 shadow-sm flex items-center gap-1.5 transition-all disabled:opacity-50"
+                    className="px-5 py-2 rounded-xl text-xs font-bold bg-[#007aff] hover:bg-[#0062cc] text-white shadow-sm flex items-center gap-1.5 transition-all disabled:opacity-50"
                   >
                     {isChangingPass ? (
                       <>
