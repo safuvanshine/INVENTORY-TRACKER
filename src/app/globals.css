@@ -1,14 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
-/* ===== iOS / iPhone UI Feel with Original Navy & Gold Color Palette ===== */
+/* ===== Apple iOS Liquid Glass UI — Exact Original SHINE Navy & Gold Color Pattern ===== */
 @theme {
   --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', system-ui, sans-serif;
   --font-mono: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Mono', 'Inter', system-ui, sans-serif;
   --radius-sm: 0.5rem;
-  --radius-md: 0.625rem;
-  --radius-lg: 0.875rem;
-  --radius-xl: 1.125rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
   --radius-2xl: 1.5rem;
   --radius-3xl: 1.875rem;
 }
@@ -47,8 +47,15 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Exact #f7f9fb base with pure neutral pearl-white light contours so Liquid Glass refracts cleanly without changing colors */
 body {
-  background-color: var(--canvas-bg);
+  background-color: #f7f9fb;
+  background-image:
+    radial-gradient(circle at 15% 12%, rgba(255, 255, 255, 0.95) 0%, transparent 42%),
+    radial-gradient(circle at 85% 18%, rgba(226, 232, 240, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 75% 84%, rgba(255, 255, 255, 0.9) 0%, transparent 46%),
+    radial-gradient(circle at 20% 82%, rgba(226, 232, 240, 0.45) 0%, transparent 44%);
+  background-attachment: fixed;
   color: var(--text-dark);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
@@ -66,29 +73,157 @@ h1, h2, h3, h4, .font-headline {
   font-variant-numeric: tabular-nums;
 }
 
-/* iOS press feedback */
+/* iOS Liquid Glass Tactile Press & Fluid Motion */
 button, a, [role="button"] {
-  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.2s ease;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    opacity 0.15s ease,
+    background-color 0.2s ease;
 }
 button:not(:disabled):active {
   transform: scale(0.96);
-  opacity: 0.88;
+  opacity: 0.9;
 }
 
-/* iOS frosted glass */
+/* ===== APPLE iOS 26 CRYSTAL LIQUID GLASS SURFACES (Neutral White / Clear Refraction) ===== */
+.ios-liquid-glass,
 .ios-glass {
-  background: rgba(255, 255, 255, 0.78);
-  -webkit-backdrop-filter: saturate(180%) blur(22px);
-  backdrop-filter: saturate(180%) blur(22px);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.56) 52%,
+    rgba(255, 255, 255, 0.72) 100%
+  );
+  -webkit-backdrop-filter: saturate(190%) blur(28px);
+  backdrop-filter: saturate(190%) blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 1),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.82),
+    inset 0 -1px 2px 0 rgba(15, 23, 42, 0.035),
+    0 10px 30px -8px rgba(15, 23, 42, 0.07),
+    0 2px 6px rgba(15, 23, 42, 0.03),
+    0 0 0 0.5px rgba(148, 163, 184, 0.26);
+}
+
+.ios-liquid-hover {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+.ios-liquid-hover:hover {
+  transform: translateY(-2px);
+  border-color: #ffffff;
+  box-shadow:
+    inset 0 2px 0 0 rgba(255, 255, 255, 1),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.9),
+    0 16px 36px -8px rgba(15, 23, 42, 0.10),
+    0 3px 10px rgba(15, 23, 42, 0.04),
+    0 0 0 0.5px rgba(148, 163, 184, 0.32);
+}
+
+/* Raised iOS Liquid Glass Pill / Input Capsule */
+.ios-liquid-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(248, 250, 252, 0.66) 100%
+  );
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  backdrop-filter: saturate(180%) blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 1),
+    0 2px 8px rgba(15, 23, 42, 0.04),
+    0 0 0 0.5px rgba(148, 163, 184, 0.28);
+}
+.ios-liquid-pill:focus-within {
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow:
+    inset 0 1px 0 0 #ffffff,
+    0 0 0 2.5px rgba(15, 23, 42, 0.10);
+}
+
+/* High-Clarity iOS Liquid Glass Modal Sheet */
+.ios-liquid-modal {
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.74) 55%,
+    rgba(248, 250, 252, 0.86) 100%
+  );
+  -webkit-backdrop-filter: saturate(200%) blur(36px);
+  backdrop-filter: saturate(200%) blur(36px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1.5px 0 0 #ffffff,
+    0 26px 60px -12px rgba(15, 23, 42, 0.24),
+    0 0 0 0.5px rgba(148, 163, 184, 0.3);
+}
+
+/* ===== PAGE-WIDE iOS LIQUID GLASS INTERFACE ENHANCEMENT (Preserving Exact Colors!) ===== */
+.ios-glass-interface > div.bg-\[\#f7f9fb\],
+.ios-glass-interface .min-h-screen.bg-\[\#f7f9fb\] {
+  background-color: transparent !important;
+}
+
+/* White cards, filter bars, and table wrappers become iOS Liquid Glass with rounded squircle edges */
+.ios-glass-interface :is(.rounded-xl, .rounded-2xl, .rounded-3xl).bg-white:not(.moving-red-light-inner) {
+  border-radius: 1.375rem;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.58) 55%,
+    rgba(255, 255, 255, 0.74) 100%
+  ) !important;
+  -webkit-backdrop-filter: saturate(190%) blur(26px);
+  backdrop-filter: saturate(190%) blur(26px);
+  border-color: rgba(255, 255, 255, 0.92) !important;
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 1),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.8),
+    0 10px 28px -8px rgba(15, 23, 42, 0.065),
+    0 2px 6px rgba(15, 23, 42, 0.025),
+    0 0 0 0.5px rgba(148, 163, 184, 0.25) !important;
+}
+
+/* Primary Navy (#0f172a) buttons & scanner panels get Liquid Glass specular rim while keeping exact #0f172a color */
+.ios-glass-interface button.bg-\[\#0f172a\],
+.ios-glass-interface section.bg-\[\#0f172a\] {
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.24),
+    0 8px 20px -6px rgba(15, 23, 42, 0.30);
+}
+
+/* Secondary white buttons get iOS Liquid Glass pill gloss */
+.ios-glass-interface button.bg-white {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 252, 0.70) 100%) !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-color: rgba(255, 255, 255, 0.95) !important;
+  box-shadow:
+    inset 0 1px 0 0 #ffffff,
+    0 3px 10px rgba(15, 23, 42, 0.05),
+    0 0 0 0.5px rgba(148, 163, 184, 0.3) !important;
+}
+
+/* Frosted glass table headers */
+.ios-glass-interface thead,
+.ios-glass-interface thead tr {
+  background-color: rgba(248, 250, 252, 0.58) !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 /* Bottom safe area for iPhone home indicator */
 .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.25rem); }
 
-/* iPhone: prevent input zoom, comfortable tap targets, room for tab bar */
+/* iPhone: prevent input zoom, comfortable tap targets, room for floating tab bar */
 @media (max-width: 767px) {
   input, select, textarea { font-size: 16px !important; }
-  body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  body { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
   main { padding-left: 14px !important; padding-right: 14px !important; }
   table { font-size: 12px; }
 }
@@ -133,7 +268,7 @@ button:not(:disabled):active {
 }
 
 .luxury-row:hover {
-  background-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.82) !important;
   border-left-color: #d4af37;
   transform: translateY(-1px);
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
@@ -147,7 +282,7 @@ button:not(:disabled):active {
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: rgba(241, 245, 249, 0.6);
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
@@ -202,7 +337,7 @@ button:not(:disabled):active {
 .moving-red-light-box {
   position: relative;
   overflow: hidden;
-  border-radius: 0.75rem;
+  border-radius: 1rem;
   padding: 3px;
   background: rgba(239, 68, 68, 0.15);
   box-shadow: 0 0 14px rgba(239, 68, 68, 0.45);
@@ -233,7 +368,7 @@ button:not(:disabled):active {
   position: relative;
   z-index: 1;
   background-color: #ffffff;
-  border-radius: calc(0.75rem - 3px);
+  border-radius: calc(1rem - 3px);
 }
 
 .moving-red-light-chip {
@@ -270,7 +405,7 @@ button:not(:disabled):active {
   border-radius: calc(0.375rem - 2px);
 }
 
-/* ===== Opening & Page Transition Loading Animations (from OPENING.mp4) ===== */
+/* ===== Opening & Page Transition Loading Animations (iOS Liquid Glass + OPENING.mp4) ===== */
 @keyframes shimmer-sweep {
   0% {
     transform: translateX(-120%) skewX(-16deg);
@@ -283,9 +418,19 @@ button:not(:disabled):active {
 .skeleton-shimmer-card {
   position: relative;
   overflow: hidden;
-  background-color: #ffffff;
-  border: 1px solid rgba(226, 232, 240, 0.85);
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.54) 55%,
+    rgba(255, 255, 255, 0.72) 100%
+  );
+  -webkit-backdrop-filter: saturate(185%) blur(24px);
+  backdrop-filter: saturate(185%) blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1.5px 0 0 #ffffff,
+    0 10px 26px -8px rgba(15, 23, 42, 0.06),
+    0 0 0 0.5px rgba(148, 163, 184, 0.24);
 }
 
 .skeleton-shimmer-card::after {
@@ -296,7 +441,7 @@ button:not(:disabled):active {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(241, 245, 249, 0.9) 50%,
+    rgba(255, 255, 255, 0.92) 50%,
     transparent 100%
   );
   animation: shimmer-sweep 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
@@ -321,16 +466,18 @@ button:not(:disabled):active {
 @keyframes section-reveal-up {
   0% {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(14px) scale(0.99);
+    filter: blur(5px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
   }
 }
 
 .page-reveal-ready main > * {
-  animation: section-reveal-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: section-reveal-up 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .page-reveal-ready main > *:nth-child(1) { animation-delay: 0ms; }
 .page-reveal-ready main > *:nth-child(2) { animation-delay: 55ms; }

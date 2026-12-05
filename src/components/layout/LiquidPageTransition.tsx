@@ -69,7 +69,7 @@ function RouteLoadingStage({ pathname, durationMs, children }: RouteStageProps) 
 
   if (phase === 'loading') {
     return (
-      <div className="flex flex-col min-h-screen bg-[#f7f9fb] select-none">
+      <div className="flex flex-col min-h-screen bg-transparent select-none">
         <LiveTicker mode="all" />
 
         <div className="p-6 md:p-8 max-w-7xl mx-auto w-full flex-1 flex flex-col gap-6">
@@ -89,41 +89,41 @@ function RouteLoadingStage({ pathname, durationMs, children }: RouteStageProps) 
             </div>
 
             <div className="hidden sm:flex items-center gap-2.5">
-              <div className="h-9 w-36 rounded-xl skeleton-shimmer-card" />
-              <div className="h-9 w-32 rounded-xl skeleton-shimmer-card" />
+              <div className="h-9 w-36 rounded-2xl skeleton-shimmer-card" />
+              <div className="h-9 w-32 rounded-2xl skeleton-shimmer-card" />
             </div>
           </div>
 
-          {/* Row of 4 Skeleton Stat Cards (exact OPENING.mp4 layout) */}
+          {/* Row of 4 iOS Liquid Glass Skeleton Stat Cards (exact OPENING.mp4 layout) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[0, 1, 2, 3].map(idx => (
               <div
                 key={idx}
                 style={{ animationDelay: `${idx * 60}ms` }}
-                className="h-32 rounded-xl skeleton-shimmer-card p-6 flex flex-col justify-between animate-skeleton-pop"
+                className="h-32 rounded-[22px] skeleton-shimmer-card p-6 flex flex-col justify-between animate-skeleton-pop"
               >
                 <div className="flex items-center justify-between">
-                  <div className="h-2.5 w-24 rounded-full bg-slate-200" />
-                  <div className="w-8 h-8 rounded-lg bg-slate-100" />
+                  <div className="h-2.5 w-24 rounded-full bg-slate-200/80" />
+                  <div className="w-9 h-9 rounded-xl bg-white/80 border border-white" />
                 </div>
                 <div className="space-y-2">
-                  <div className="h-7 w-24 rounded-lg bg-slate-200/90" />
+                  <div className="h-7 w-24 rounded-lg bg-slate-200/80" />
                   <div className="h-2.5 w-20 rounded-full bg-slate-100" />
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Filter Bar Skeleton */}
+          {/* iOS Liquid Glass Filter Bar Skeleton */}
           <div
             style={{ animationDelay: '160ms' }}
-            className="h-16 rounded-xl skeleton-shimmer-card px-4 flex items-center justify-between gap-4 animate-skeleton-pop"
+            className="h-16 rounded-[22px] skeleton-shimmer-card px-4 flex items-center justify-between gap-4 animate-skeleton-pop"
           >
-            <div className="h-9 w-64 rounded-lg bg-slate-100" />
+            <div className="h-9 w-64 rounded-full bg-white/75 border border-white" />
             <div className="hidden md:flex items-center gap-3">
-              <div className="h-8 w-28 rounded-lg bg-slate-100" />
-              <div className="h-8 w-28 rounded-lg bg-slate-100" />
-              <div className="h-8 w-24 rounded-lg bg-slate-100" />
+              <div className="h-8 w-28 rounded-full bg-white/75 border border-white" />
+              <div className="h-8 w-28 rounded-full bg-white/75 border border-white" />
+              <div className="h-8 w-24 rounded-full bg-white/75 border border-white" />
             </div>
           </div>
 
@@ -135,16 +135,16 @@ function RouteLoadingStage({ pathname, durationMs, children }: RouteStageProps) 
             {[0, 1, 2].map(card => (
               <div
                 key={card}
-                className="h-44 rounded-xl skeleton-shimmer-card p-5 flex flex-col justify-between"
+                className="h-44 rounded-[22px] skeleton-shimmer-card p-5 flex flex-col justify-between"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <div className="h-3 w-28 rounded-full bg-slate-200" />
+                    <div className="h-3 w-28 rounded-full bg-slate-200/80" />
                     <div className="h-5 w-14 rounded-full bg-[#fed65b]/25" />
                   </div>
                   <div className="h-2.5 w-40 rounded-full bg-slate-100" />
                 </div>
-                <div className="space-y-2 pt-4 border-t border-slate-100">
+                <div className="space-y-2 pt-4 border-t border-white/80">
                   <div className="h-2.5 w-full rounded-full bg-slate-100" />
                   <div className="h-2.5 w-3/4 rounded-full bg-slate-100" />
                 </div>
@@ -156,7 +156,7 @@ function RouteLoadingStage({ pathname, durationMs, children }: RouteStageProps) 
     );
   }
 
-  return <div className="page-reveal-ready flex-1 flex flex-col">{children}</div>;
+  return <div className="ios-glass-interface page-reveal-ready flex-1 flex flex-col">{children}</div>;
 }
 
 export function LiquidPageTransition({ children }: { children: React.ReactNode }) {

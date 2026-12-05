@@ -34,10 +34,10 @@ export function BottomTabBar() {
 
   return (
     <nav
-      className="md:hidden fixed bottom-0 inset-x-0 z-50 ios-glass border-t border-slate-200/80 pb-safe"
+      className="md:hidden fixed bottom-3 inset-x-3.5 z-50 rounded-[30px] ios-liquid-glass pb-safe shadow-[0_14px_36px_rgba(15,23,42,0.14)]"
       aria-label="Main navigation"
     >
-      <div className="flex items-stretch justify-around px-1 pt-1.5 pb-1">
+      <div className="flex items-stretch justify-around px-1.5 pt-1.5 pb-1">
         {tabs.map(tab => {
           const Icon = tab.icon;
           const active = pathname === tab.href || (pathname === '/' && tab.href === '/gold');
@@ -50,13 +50,15 @@ export function BottomTabBar() {
             >
               <span
                 className={cn(
-                  'relative px-3 py-0.5 rounded-full transition-colors',
-                  active ? 'bg-[#0f172a] text-[#fed65b] shadow-sm' : 'text-slate-500'
+                  'relative px-3.5 py-1 rounded-full transition-all duration-200',
+                  active
+                    ? 'bg-[#0f172a] text-[#fed65b] shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_4px_10px_rgba(15,23,42,0.22)] scale-105'
+                    : 'text-slate-500'
                 )}
               >
                 <Icon
                   className={cn(
-                    'w-[22px] h-[22px] transition-colors',
+                    'w-[21px] h-[21px] transition-colors',
                     active ? 'text-[#fed65b]' : 'text-slate-500'
                   )}
                   strokeWidth={active ? 2.3 : 1.8}

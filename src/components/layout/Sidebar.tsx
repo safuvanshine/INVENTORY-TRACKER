@@ -9,15 +9,12 @@ import {
   MapPin,
   ShieldCheck,
   Lock,
-  ChevronRight,
   TrendingUp,
-  Sparkles,
   ShoppingBag
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useInventory } from '@/context/InventoryContext';
 import { useAuth } from '@/context/AuthContext';
-
 import Image from 'next/image';
 
 interface NavItem {
@@ -81,11 +78,14 @@ export function Sidebar() {
   }, [goldItems, diamondItems, currentUser, isAdmin]);
 
   return (
-    <aside className="hidden md:flex flex-col h-screen w-[240px] fixed left-0 top-0 bg-[#f7f9fb] border-r border-slate-200/80 z-50 select-none">
-      {/* Brand Header with Official Logo */}
-      <div className="px-5 py-4 border-b border-slate-200/60 bg-white">
-        <Link href="/gold" className="flex flex-col items-center group">
-          <div className="relative w-full h-16 flex items-center justify-center">
+    <aside className="hidden md:flex flex-col fixed left-3 top-3 bottom-3 w-[238px] rounded-[28px] ios-liquid-glass z-50 select-none overflow-hidden">
+      {/* Brand Header with Official Logo in Raised Glass Capsule */}
+      <div className="p-3.5 pb-2.5 border-b border-white/70">
+        <Link
+          href="/gold"
+          className="flex flex-col items-center group rounded-2xl bg-white/85 backdrop-blur-xl px-4 py-2 border border-white shadow-[inset_0_1px_0_#fff,0_4px_12px_rgba(15,23,42,0.04)]"
+        >
+          <div className="relative w-full h-14 flex items-center justify-center">
             <Image
               src="/logo.png"
               alt="Shine Gold & Diamonds Logo"
@@ -98,8 +98,8 @@ export function Sidebar() {
       </div>
 
       {/* Navigation Links */}
-      <div className="flex flex-col flex-1 py-4 px-3 gap-1 overflow-y-auto custom-scrollbar">
-        <div className="px-3 pb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">
+      <div className="flex flex-col flex-1 py-3 px-3 gap-1 overflow-y-auto custom-scrollbar">
+        <div className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">
           Core Operations
         </div>
 
@@ -113,12 +113,12 @@ export function Sidebar() {
               key={item.href}
               href={item.href}
               className={cn(
-                'flex items-center justify-between px-3.5 py-3 rounded-lg text-sm font-medium transition-all duration-200 group relative',
+                'flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-medium transition-all duration-200 group relative',
                 isBranchAlert
                   ? 'moving-red-light-inner bg-white text-slate-900 font-bold'
                   : isActive
-                  ? 'bg-white text-[#735c00] font-bold border-l-4 border-[#d4af37] shadow-sm'
-                  : 'text-slate-600 hover:bg-slate-200/60 hover:text-slate-900'
+                  ? 'bg-white/90 text-[#735c00] font-bold border border-white border-l-4 border-l-[#d4af37] shadow-[inset_0_1px_0_#fff,0_6px_16px_rgba(15,23,42,0.06)]'
+                  : 'text-slate-600 hover:bg-white/60 hover:text-slate-900'
               )}
             >
               <div className="flex items-center gap-3">
@@ -141,8 +141,8 @@ export function Sidebar() {
                     className={cn(
                       'text-[10px] px-2 py-0.5 rounded-full font-mono font-semibold tracking-wider uppercase',
                       isActive
-                        ? 'bg-[#fed65b]/20 text-[#735c00]'
-                        : 'bg-slate-200/80 text-slate-500 group-hover:bg-slate-300/80'
+                        ? 'bg-[#fed65b]/30 text-[#735c00] border border-[#fed65b]/50'
+                        : 'bg-slate-200/70 text-slate-500 group-hover:bg-slate-200'
                     )}
                   >
                     {item.badge}
@@ -164,7 +164,7 @@ export function Sidebar() {
         })}
 
         {/* Ask RUBY AI Assistant Quick Trigger Banner */}
-        <div className="mt-4 mx-1">
+        <div className="mt-3 mx-0.5">
           <button
             type="button"
             onClick={() => {
@@ -172,23 +172,25 @@ export function Sidebar() {
                 window.dispatchEvent(new CustomEvent('open-ai-assistant'));
               }
             }}
-            className="w-full p-3 rounded-xl bg-gradient-to-br from-[#0f172a] to-[#1e293b] text-white border border-rose-500/40 hover:border-rose-400 shadow-md flex items-center gap-2.5 text-left group transition-all hover:scale-[1.02] active:scale-[0.98]"
+            className="w-full p-3 rounded-2xl bg-gradient-to-br from-[#0f172a] to-[#1e293b] text-white border border-rose-500/40 hover:border-rose-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_8px_20px_rgba(15,23,42,0.18)] flex items-center gap-2.5 text-left group transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-rose-600 via-red-600 to-[#fed65b] flex items-center justify-center text-white shrink-0 shadow-sm">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-rose-600 via-red-600 to-[#fed65b] flex items-center justify-center text-white shrink-0 shadow-sm">
               <Gem className="w-4 h-4 text-white" />
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-xs font-bold font-headline text-white group-hover:text-rose-200 transition-colors flex items-center justify-between">
                 <span>Ask RUBY</span>
-                <span className="text-[9px] font-mono font-normal text-slate-400 bg-slate-800 px-1 rounded">⌘K</span>
+                <span className="text-[9px] font-mono font-normal text-slate-400 bg-slate-800 px-1 rounded">
+                  ⌘K
+                </span>
               </p>
               <p className="text-[10px] text-slate-400 font-mono truncate">AI Copilot • Gemini</p>
             </div>
           </button>
         </div>
 
-        {/* Vault Quick Telemetry Widget */}
-        <div className="mt-4 mx-1 p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-sm">
+        {/* Vault Quick Telemetry Liquid Glass Widget */}
+        <div className="mt-3 mx-0.5 p-3.5 rounded-2xl bg-white/75 backdrop-blur-xl border border-white/95 shadow-[inset_0_1px_0_#fff,0_4px_14px_rgba(15,23,42,0.04)]">
           <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400 font-mono mb-2">
             <span>Vault Holdings</span>
             <TrendingUp className="w-3.5 h-3.5 text-emerald-600" />
@@ -201,8 +203,8 @@ export function Sidebar() {
                 {totalGoldWeightKg.toFixed(2)} <span className="text-[10px] font-normal text-slate-400">g</span>
               </span>
             </div>
-            <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
-              <div className="bg-[#d4af37] h-full rounded-full" style={{ width: '74%' }}></div>
+            <div className="w-full bg-slate-200/70 rounded-full h-1.5 overflow-hidden">
+              <div className="bg-[#d4af37] h-full rounded-full" style={{ width: '74%' }} />
             </div>
 
             <div className="flex justify-between items-center text-xs pt-1">
@@ -211,22 +213,22 @@ export function Sidebar() {
                 {totalDiamondCarats.toFixed(1)} <span className="text-[10px] font-normal text-slate-400">ct</span>
               </span>
             </div>
-            <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
-              <div className="bg-[#065f46] h-full rounded-full" style={{ width: '82%' }}></div>
+            <div className="w-full bg-slate-200/70 rounded-full h-1.5 overflow-hidden">
+              <div className="bg-[#065f46] h-full rounded-full" style={{ width: '82%' }} />
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Vault Status */}
-      <div className="p-4 border-t border-slate-200/70 bg-white">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
+      {/* Bottom Vault Status Capsule */}
+      <div className="p-3 border-t border-white/70 bg-white/55 backdrop-blur-md">
+        <div className="flex items-center gap-3 px-1">
+          <div className="w-8 h-8 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 shadow-xs">
             <Lock className="w-4 h-4" />
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <p className="text-xs font-semibold text-slate-900 truncate">Secured Level 4</p>
             </div>
             <p className="text-[11px] text-slate-500 font-mono">14 Branches Sync</p>

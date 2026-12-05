@@ -16,7 +16,7 @@ export function ToastContainer() {
         <div
           key={toast.id}
           className={cn(
-            'pointer-events-auto p-4 rounded-xl border shadow-xl flex items-start gap-3 transform transition-all duration-300 animate-in slide-in-from-right bg-white',
+            'pointer-events-auto p-4 rounded-2xl ios-liquid-modal flex items-start gap-3 transform transition-all duration-300 animate-in slide-in-from-right',
             toast.type === 'success' && 'border-emerald-200 text-slate-800',
             toast.type === 'error' && 'border-rose-200 text-slate-800',
             toast.type === 'info' && 'border-blue-200 text-slate-800'
@@ -33,7 +33,7 @@ export function ToastContainer() {
 
           <button
             onClick={() => dismissToast(toast.id)}
-            className="text-slate-400 hover:text-slate-600 p-1 rounded-md transition-colors"
+            className="text-slate-400 hover:text-slate-600 p-1 rounded-full hover:bg-white/60 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>

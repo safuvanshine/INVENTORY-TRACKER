@@ -42,16 +42,16 @@ export default function RootLayout({
         <InventoryProvider>
           <AuthProvider>
             <LoginGate>
-              {/* Persistent Sidebar on Desktop */}
+              {/* Floating iOS Liquid Glass Sidebar on Desktop */}
               <Sidebar />
 
-              {/* Main Layout Area offset by Sidebar */}
-              <div className="flex-1 flex flex-col md:ml-[240px] min-w-0">
+              {/* Main Layout Area offset by Floating Sidebar */}
+              <div className="flex-1 flex flex-col md:pl-[256px] min-w-0">
                 <TopHeader />
                 <LiquidPageTransition>{children}</LiquidPageTransition>
               </div>
 
-              {/* iPhone-style bottom tab bar (mobile only) */}
+              {/* iPhone iOS Liquid Glass Bottom Tab Pill (mobile only) */}
               <BottomTabBar />
 
               {/* Built-in SHINE AI Copilot & Assistant */}

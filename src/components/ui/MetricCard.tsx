@@ -76,7 +76,7 @@ export function MetricCard({
   const animatedValue = useAnimatedValue(value);
 
   const accentBgs = {
-    gold: 'bg-[#fed65b]/10 group-hover:scale-110 text-[#d4af37]',
+    gold: 'bg-[#fed65b]/12 group-hover:scale-110 text-[#d4af37]',
     navy: 'bg-[#131b2e]/10 group-hover:scale-110 text-[#0f172a]',
     emerald: 'bg-[#065f46]/10 group-hover:scale-110 text-[#065f46]',
     crimson: 'bg-[#ba1a1a]/10 group-hover:scale-110 text-[#ba1a1a]'
@@ -92,7 +92,7 @@ export function MetricCard({
   return (
     <div
       className={cn(
-        'bg-white rounded-xl p-6 border border-slate-200/80 shadow-[0_4px_24px_rgba(15,23,42,0.03)] relative overflow-hidden group transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(15,23,42,0.06)] hover:border-slate-300',
+        'ios-liquid-glass ios-liquid-hover rounded-[22px] p-6 relative overflow-hidden group',
         className
       )}
     >
@@ -108,7 +108,12 @@ export function MetricCard({
         <h3 className="text-[11px] font-bold text-slate-500 uppercase tracking-wider font-mono">
           {title}
         </h3>
-        <div className={cn('p-2 rounded-lg bg-slate-50 transition-colors', iconColors[accentColor])}>
+        <div
+          className={cn(
+            'p-2.5 rounded-xl bg-white/80 border border-white shadow-[inset_0_1px_0_#fff,0_2px_8px_rgba(15,23,42,0.04)] transition-colors',
+            iconColors[accentColor]
+          )}
+        >
           {icon}
         </div>
       </div>
@@ -132,7 +137,7 @@ export function MetricCard({
       )}
 
       {extraContent && (
-        <div className="mt-3 pt-3 border-t border-slate-100 relative z-10">{extraContent}</div>
+        <div className="mt-3 pt-3 border-t border-slate-200/60 relative z-10">{extraContent}</div>
       )}
     </div>
   );
