@@ -28,7 +28,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#eef2f7'
+  themeColor: '#f7f9fb'
 };
 
 export default function RootLayout({
@@ -38,20 +38,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="text-slate-900 min-h-screen antialiased flex selection:bg-[#fed65b] selection:text-[#0f172a]">
+      <body className="bg-[#f7f9fb] text-slate-900 min-h-screen antialiased flex selection:bg-[#fed65b] selection:text-[#0f172a]">
         <InventoryProvider>
           <AuthProvider>
             <LoginGate>
-              {/* Floating Liquid Glass Sidebar Dock on Desktop */}
+              {/* Persistent Sidebar on Desktop */}
               <Sidebar />
 
-              {/* Main Layout Area offset by Floating Sidebar */}
-              <div className="flex-1 flex flex-col md:pl-[258px] min-w-0">
+              {/* Main Layout Area offset by Sidebar */}
+              <div className="flex-1 flex flex-col md:ml-[240px] min-w-0">
                 <TopHeader />
                 <LiquidPageTransition>{children}</LiquidPageTransition>
               </div>
 
-              {/* iPhone-style Floating Liquid Glass Bottom Tab Bar (mobile only) */}
+              {/* iPhone-style bottom tab bar (mobile only) */}
               <BottomTabBar />
 
               {/* Built-in SHINE AI Copilot & Assistant */}

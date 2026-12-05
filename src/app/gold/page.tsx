@@ -155,7 +155,7 @@ export default function GoldInventoryPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-transparent">
+    <div className="flex flex-col min-h-screen bg-[#f7f9fb]">
       {/* Live Movement Ticker */}
       <LiveTicker mode="gold" />
 

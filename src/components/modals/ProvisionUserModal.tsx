@@ -42,9 +42,9 @@ export function ProvisionUserModal({ isOpen, onClose }: ProvisionUserModalProps)
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/45 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="liquid-glass-modal rounded-3xl  overflow-hidden animate-in zoom-in-95 duration-200">
-        <div className="px-6 py-4 border-b border-white/75 bg-white/45 backdrop-blur-md flex items-center justify-between">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
+        <div className="px-6 py-4 border-b border-slate-200 bg-[#f7f9fb] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-[#0f172a] text-[#fed65b] flex items-center justify-center">
               <UserPlus className="w-4 h-4" />
