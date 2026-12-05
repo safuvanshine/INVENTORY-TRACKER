@@ -145,7 +145,7 @@ export default function GoldSalePage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#f7f9fb]">
+    <div className="flex flex-col min-h-screen bg-transparent">
       <LiveTicker mode="gold" />
 
       <main className="p-5 md:p-8 max-w-7xl mx-auto w-full flex-1 flex flex-col gap-6">
@@ -415,7 +415,7 @@ export default function GoldSalePage() {
 
       {/* Confirm Sold Modal */}
       {sellingItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/45 backdrop-blur-md animate-in fade-in duration-150">
           <div className="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-2xl p-6 space-y-4 animate-in zoom-in-95 duration-150">
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">

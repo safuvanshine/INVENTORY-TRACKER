@@ -11,17 +11,17 @@ interface BadgeProps {
 
 export function Badge({ variant = 'neutral', children, icon, className, size = 'md' }: BadgeProps) {
   const variantStyles = {
-    gold: 'bg-[#fed65b]/20 text-[#735c00] border border-[#fed65b]/50',
-    emerald: 'bg-[#002116] text-[#a6f2d1] border border-[#479175]/30',
-    navy: 'bg-[#131b2e] text-[#dae2fd] border border-[#3f465c]/40',
-    crimson: 'bg-[#ffdad6] text-[#93000a] border border-[#ba1a1a]/30',
-    neutral: 'bg-[#eceef0] text-[#45464d] border border-[#c6c6cd]/50',
-    'in-transit': 'bg-[#ffe088]/30 text-[#574500] border border-[#d4af37]/40'
+    gold: 'bg-[#fed65b]/28 text-[#735c00] border border-[#fed65b]/65 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]',
+    emerald: 'bg-[#065f46]/90 text-[#a6f2d1] border border-emerald-400/35 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]',
+    navy: 'bg-[#0f172a]/90 text-[#dae2fd] border border-white/15 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]',
+    crimson: 'bg-rose-500/15 text-[#93000a] border border-rose-400/40 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]',
+    neutral: 'bg-white/65 text-[#45464d] border border-white/85 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]',
+    'in-transit': 'bg-[#ffe088]/40 text-[#574500] border border-[#d4af37]/50 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]'
   };
 
   const sizeStyles = {
-    sm: 'text-[11px] px-2 py-0.5 font-medium tracking-wide uppercase',
-    md: 'text-xs px-2.5 py-1 font-medium tracking-wide'
+    sm: 'text-[11px] px-2.5 py-0.5 font-semibold tracking-wide uppercase',
+    md: 'text-xs px-3 py-1 font-semibold tracking-wide'
   };
 
   return (

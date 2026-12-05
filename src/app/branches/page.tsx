@@ -493,7 +493,7 @@ export default function BranchesPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#f7f9fb]">
+    <div className="flex flex-col min-h-screen bg-transparent">
       <LiveTicker mode="all" />
 
       <main className="p-4 sm:p-6 md:p-8 max-w-[1600px] mx-auto w-full flex-1 flex flex-col gap-6">

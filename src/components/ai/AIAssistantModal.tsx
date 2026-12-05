@@ -1046,18 +1046,18 @@ export function AIAssistantModal() {
     <>
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-end sm:p-6 bg-slate-950/60 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-end sm:p-6 bg-slate-950/45 backdrop-blur-md"
           onClick={(e) => { if (e.target === e.currentTarget) setIsOpen(false); }}
         >
           <div
-            className={`bg-[#0a0f1c] border border-slate-800 shadow-2xl overflow-hidden flex flex-col transition-all duration-300 rounded-t-3xl sm:rounded-2xl ${
+            className={`liquid-glass-dark overflow-hidden flex flex-col transition-all duration-300 rounded-t-3xl sm:rounded-2xl ${
               isExpanded
                 ? 'w-full h-[95vh] sm:max-w-4xl'
                 : 'w-full h-[88vh] sm:max-w-[460px] sm:h-[710px]'
             }`}
           >
             {/* ── HEADER ─────────────────────────────────────────────────── */}
-            <div className="px-4 py-3.5 bg-[#0d1220] border-b border-slate-800/80 flex items-center justify-between shrink-0">
+            <div className="px-4 py-3.5 bg-white/6 backdrop-blur-xl border-b border-white/12 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-3">
                 <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-rose-600 via-red-500 to-rose-800 flex items-center justify-center shadow-lg shadow-rose-900/40">
                   <Gem className="w-5 h-5 text-white" />

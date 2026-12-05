@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { BottomTabBar } from '@/components/layout/BottomTabBar';
+import { LiquidPageTransition } from '@/components/layout/LiquidPageTransition';
 import './globals.css';
 import { InventoryProvider } from '@/context/InventoryContext';
 import { AuthProvider } from '@/context/AuthContext';
@@ -27,7 +28,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#f7f9fb'
+  themeColor: '#eef2f7'
 };
 
 export default function RootLayout({
@@ -37,20 +38,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="bg-[#f7f9fb] text-slate-900 min-h-screen antialiased flex selection:bg-[#fed65b] selection:text-[#0f172a]">
+      <body className="text-slate-900 min-h-screen antialiased flex selection:bg-[#fed65b] selection:text-[#0f172a]">
         <InventoryProvider>
           <AuthProvider>
             <LoginGate>
-              {/* Persistent Sidebar on Desktop */}
+              {/* Floating Liquid Glass Sidebar Dock on Desktop */}
               <Sidebar />
 
-              {/* Main Layout Area offset by Sidebar */}
-              <div className="flex-1 flex flex-col md:ml-[240px] min-w-0">
+              {/* Main Layout Area offset by Floating Sidebar */}
+              <div className="flex-1 flex flex-col md:pl-[258px] min-w-0">
                 <TopHeader />
-                <div className="flex-1 flex flex-col">{children}</div>
+                <LiquidPageTransition>{children}</LiquidPageTransition>
               </div>
 
-              {/* iPhone-style bottom tab bar (mobile only) */}
+              {/* iPhone-style Floating Liquid Glass Bottom Tab Bar (mobile only) */}
               <BottomTabBar />
 
               {/* Built-in SHINE AI Copilot & Assistant */}
