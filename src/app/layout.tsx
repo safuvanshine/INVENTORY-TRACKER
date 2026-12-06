@@ -40,17 +40,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="bg-[#f6f8ff] text-slate-900 h-[100dvh] overflow-hidden antialiased flex selection:bg-[#fed65b] selection:text-[#0f172a] relative">
-        {/* User's Uploaded Image with Smooth Apple iOS-Level Gaussian Blur */}
+        {/* User's Uploaded Image with Soft, Light Apple iOS Pastel Blur */}
         <div
           aria-hidden="true"
-          className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none bg-[#f6f8ff]"
+          className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none bg-[#f9faff]"
         >
           <div
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-[1.16] blur-[42px] saturate-[1.2] brightness-[1.01] will-change-transform animate-ios-wallpaper"
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-50 scale-[1.12] blur-[56px] saturate-[0.85] brightness-[1.06] will-change-transform animate-ios-wallpaper"
             style={{ backgroundImage: "url('/ios-bg.jpg')" }}
           />
-          {/* Ultra-smooth iOS silk optical diffuser to eliminate any image grain */}
-          <div className="absolute inset-0 bg-white/8 backdrop-blur-[14px]" />
+          {/* Soft white iOS silk veil so colors stay light, airy & pastel */}
+          <div className="absolute inset-0 bg-white/40 backdrop-blur-[18px]" />
         </div>
 
         <div className="relative z-10 flex-1 flex h-[100dvh] w-full min-w-0 overflow-hidden">
