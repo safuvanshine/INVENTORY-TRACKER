@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { motion } from 'framer-motion';
 import { Layers, ShoppingBag, Gem, MapPin, ShieldCheck } from 'lucide-react';
 import { useInventory } from '@/context/InventoryContext';
 import { useAuth } from '@/context/AuthContext';
@@ -33,7 +34,10 @@ export function BottomTabBar() {
   const tabs = TABS.filter(t => t.href !== '/admin' || isAdmin);
 
   return (
-    <nav
+    <motion.nav
+      initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
+      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className="md:hidden fixed bottom-3 inset-x-3.5 z-50 rounded-[30px] ios-liquid-glass pb-safe shadow-[0_14px_36px_rgba(15,23,42,0.14)]"
       aria-label="Main navigation"
     >
@@ -48,30 +52,36 @@ export function BottomTabBar() {
               href={tab.href}
               className="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 min-w-0 relative"
             >
-              <span
-                className={cn(
-                  'relative px-3.5 py-1 rounded-full transition-all duration-200',
-                  active
-                    ? 'bg-[#0f172a] text-[#fed65b] shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_4px_10px_rgba(15,23,42,0.22)] scale-105'
-                    : 'text-slate-500'
+              <span className="relative px-3.5 py-1 rounded-full">
+                {/* Sliding iPhone Liquid Bubble */}
+                {active && (
+                  <motion.span
+                    layoutId="mobile-tab-liquid-bubble"
+                    transition={{
+                      type: 'spring',
+                      stiffness: 420,
+                      damping: 32,
+                      mass: 0.75
+                    }}
+                    className="absolute inset-0 rounded-full bg-[#0f172a] shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_4px_10px_rgba(15,23,42,0.22)] -z-10"
+                  />
                 )}
-              >
                 <Icon
                   className={cn(
-                    'w-[21px] h-[21px] transition-colors',
+                    'w-[21px] h-[21px] transition-colors relative z-10',
                     active ? 'text-[#fed65b]' : 'text-slate-500'
                   )}
                   strokeWidth={active ? 2.3 : 1.8}
                 />
                 {alert && (
-                  <span className="absolute -top-1 -right-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center animate-pulse">
+                  <span className="absolute -top-1 -right-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center animate-pulse z-20">
                     {incoming}
                   </span>
                 )}
               </span>
               <span
                 className={cn(
-                  'text-[10px] font-semibold leading-tight',
+                  'text-[10px] font-semibold leading-tight transition-colors',
                   active ? 'text-[#0f172a] font-bold' : 'text-slate-500'
                 )}
               >
@@ -81,6 +91,6 @@ export function BottomTabBar() {
           );
         })}
       </div>
-    </nav>
+    </motion.nav>
   );
 }

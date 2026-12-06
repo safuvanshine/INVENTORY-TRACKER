@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { useAuth } from '@/context/AuthContext';
-import { Shield, Lock, User, Eye, EyeOff, KeyRound, Sparkles, AlertCircle } from 'lucide-react';
-import Image from 'next/image';
+import { Shield, Lock, User, Eye, EyeOff, KeyRound, AlertCircle } from 'lucide-react';
 
 interface LoginGateProps {
   children: React.ReactNode;
@@ -20,8 +20,10 @@ export function LoginGate({ children }: LoginGateProps) {
   if (isLoading) {
     return (
       <div className="fixed inset-0 bg-[#0b1120] flex flex-col items-center justify-center z-[9999] text-white">
-        <div className="w-16 h-16 border-4 border-[#fed65b]/20 border-t-[#fed65b] rounded-full animate-spin mb-4" />
-        <p className="text-xs font-mono tracking-widest text-[#fed65b] uppercase">Verifying Vault Clearance...</p>
+        <div className="w-12 h-12 border-3 border-[#fed65b]/20 border-t-[#fed65b] rounded-full animate-spin mb-3" />
+        <p className="text-[11px] font-mono tracking-widest text-[#fed65b] uppercase">
+          Opening Vault...
+        </p>
       </div>
     );
   }
@@ -47,19 +49,18 @@ export function LoginGate({ children }: LoginGateProps) {
     }
   };
 
-  const handleQuickFill = (u: string, p: string) => {
-    setUsername(u);
-    setPassword(p);
-    setError(null);
-  };
-
   return (
     <div className="fixed inset-0 z-[9999] bg-[#070b14] flex flex-col items-center justify-center p-4 sm:p-6 overflow-y-auto selection:bg-[#fed65b] selection:text-[#0b1120]">
       {/* Background ambient lighting */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#fed65b]/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-72 h-72 bg-blue-600/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#fed65b]/8 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-10 left-10 w-72 h-72 bg-blue-600/8 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="relative w-full max-w-md mx-auto">
+      <motion.div
+        initial={{ opacity: 0, y: 22, scale: 0.97, filter: 'blur(14px)' }}
+        animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+        transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
+        className="relative w-full max-w-md mx-auto"
+      >
         {/* Brand Header */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#1e293b] to-[#0f172a] border border-[#fed65b]/30 shadow-2xl shadow-[#fed65b]/10 mb-4 ring-1 ring-white/10">
@@ -77,7 +78,7 @@ export function LoginGate({ children }: LoginGateProps) {
         </div>
 
         {/* Card */}
-        <div className="bg-[#0f172a]/95 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-xl ring-1 ring-white/5">
+        <div className="bg-[#0f172a]/92 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-2xl ring-1 ring-white/10">
           {error && (
             <div className="mb-5 p-3.5 rounded-xl bg-red-950/60 border border-red-800/80 text-red-200 text-xs flex items-center gap-2.5 animate-in fade-in duration-200">
               <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
@@ -158,8 +159,7 @@ export function LoginGate({ children }: LoginGateProps) {
             <span>End-to-End Encrypted • Real-time Multi-Device Sync</span>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
-

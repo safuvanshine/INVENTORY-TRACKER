@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { motion } from 'framer-motion';
 import {
   Layers,
   Gem,
@@ -78,7 +79,12 @@ export function Sidebar() {
   }, [goldItems, diamondItems, currentUser, isAdmin]);
 
   return (
-    <aside className="hidden md:flex flex-col fixed left-3 top-3 bottom-3 w-[238px] rounded-[28px] ios-liquid-glass z-50 select-none overflow-hidden">
+    <motion.aside
+      initial={{ opacity: 0, x: -16, filter: 'blur(8px)' }}
+      animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      className="hidden md:flex flex-col fixed left-3 top-3 bottom-3 w-[238px] rounded-[28px] ios-liquid-glass z-50 select-none overflow-hidden"
+    >
       {/* Brand Header with Official Logo in Raised Glass Capsule */}
       <div className="p-3.5 pb-2.5 border-b border-white/70">
         <Link
@@ -97,7 +103,7 @@ export function Sidebar() {
         </Link>
       </div>
 
-      {/* Navigation Links */}
+      {/* Navigation Links with Apple Shared-Layout Sliding Liquid Pill */}
       <div className="flex flex-col flex-1 py-3 px-3 gap-1 overflow-y-auto custom-scrollbar">
         <div className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">
           Core Operations
@@ -113,15 +119,29 @@ export function Sidebar() {
               key={item.href}
               href={item.href}
               className={cn(
-                'flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-medium transition-all duration-200 group relative',
+                'flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-medium transition-colors duration-200 group relative z-10',
                 isBranchAlert
                   ? 'moving-red-light-inner bg-white text-slate-900 font-bold'
                   : isActive
-                  ? 'bg-white/90 text-[#735c00] font-bold border border-white border-l-4 border-l-[#d4af37] shadow-[inset_0_1px_0_#fff,0_6px_16px_rgba(15,23,42,0.06)]'
-                  : 'text-slate-600 hover:bg-white/60 hover:text-slate-900'
+                  ? 'text-[#735c00] font-bold'
+                  : 'text-slate-600 hover:bg-white/50 hover:text-slate-900'
               )}
             >
-              <div className="flex items-center gap-3">
+              {/* Smooth Sliding Apple Spring Liquid Glass Capsule */}
+              {isActive && !isBranchAlert && (
+                <motion.span
+                  layoutId="sidebar-active-liquid-pill"
+                  transition={{
+                    type: 'spring',
+                    stiffness: 380,
+                    damping: 32,
+                    mass: 0.8
+                  }}
+                  className="absolute inset-0 rounded-2xl bg-white/92 border border-white border-l-4 border-l-[#d4af37] shadow-[inset_0_1px_0_#fff,0_6px_16px_rgba(15,23,42,0.06)] -z-10"
+                />
+              )}
+
+              <div className="flex items-center gap-3 relative z-10">
                 <Icon
                   className={cn(
                     'w-4 h-4 transition-colors',
@@ -132,14 +152,14 @@ export function Sidebar() {
               </div>
 
               {isBranchAlert ? (
-                <span className="text-[10px] px-2 py-0.5 rounded-full font-mono font-bold tracking-wider uppercase bg-slate-900 text-[#fed65b]">
+                <span className="relative z-10 text-[10px] px-2 py-0.5 rounded-full font-mono font-bold tracking-wider uppercase bg-slate-900 text-[#fed65b]">
                   {incomingTransfersCount} NEW
                 </span>
               ) : (
                 item.badge && (
                   <span
                     className={cn(
-                      'text-[10px] px-2 py-0.5 rounded-full font-mono font-semibold tracking-wider uppercase',
+                      'relative z-10 text-[10px] px-2 py-0.5 rounded-full font-mono font-semibold tracking-wider uppercase transition-colors',
                       isActive
                         ? 'bg-[#fed65b]/30 text-[#735c00] border border-[#fed65b]/50'
                         : 'bg-slate-200/70 text-slate-500 group-hover:bg-slate-200'
@@ -235,6 +255,6 @@ export function Sidebar() {
           </div>
         </div>
       </div>
-    </aside>
+    </motion.aside>
   );
 }

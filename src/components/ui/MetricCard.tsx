@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 interface MetricCardProps {
@@ -32,14 +33,15 @@ function useAnimatedValue(raw: string | number): string | number {
     const target = parseFloat(cleaned);
     const decimals = cleaned.includes('.') ? cleaned.split('.')[1].length : 0;
     const hasCommas = str.includes(',');
-    const duration = 580;
+    const duration = 780;
     const start = performance.now();
     let rafId = 0;
 
     const tick = (now: number) => {
       const elapsed = now - start;
       const t = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - t, 3);
+      // Apple-style quintic ease-out
+      const eased = 1 - Math.pow(1 - t, 5);
       const current = target * eased;
 
       const formatted = hasCommas
@@ -90,9 +92,12 @@ export function MetricCard({
   };
 
   return (
-    <div
+    <motion.div
+      whileHover={{ y: -3, scale: 1.006 }}
+      whileTap={{ scale: 0.992 }}
+      transition={{ type: 'spring', stiffness: 400, damping: 28, mass: 0.8 }}
       className={cn(
-        'ios-liquid-glass ios-liquid-hover rounded-[22px] p-6 relative overflow-hidden group',
+        'ios-liquid-glass rounded-[22px] p-6 relative overflow-hidden group will-change-transform',
         className
       )}
     >
@@ -139,6 +144,6 @@ export function MetricCard({
       {extraContent && (
         <div className="mt-3 pt-3 border-t border-slate-200/60 relative z-10">{extraContent}</div>
       )}
-    </div>
+    </motion.div>
   );
 }
