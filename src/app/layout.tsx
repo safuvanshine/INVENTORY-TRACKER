@@ -28,7 +28,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#f5f7fb'
+  themeColor: '#e2e8f6'
 };
 
 export default function RootLayout({
@@ -38,17 +38,45 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="bg-[#f5f7fb] text-slate-900 min-h-screen antialiased flex selection:bg-[#fed65b] selection:text-[#0f172a] relative">
-        {/* Soft iOS Multi-Color Pastel Blur Aurora Backdrop (works on both iPhone & Desktop) */}
+      <body className="text-slate-900 min-h-screen antialiased flex selection:bg-[#fed65b] selection:text-[#0f172a] relative">
+        {/* Rich Apple iOS / macOS Silk Aurora Mesh Wallpaper Backdrop */}
         <div
           aria-hidden="true"
-          className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none"
+          className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none apple-silk-wallpaper"
         >
-          <div className="absolute -top-[10%] -left-[6%] w-[48vw] h-[48vw] min-w-[320px] min-h-[320px] rounded-full bg-[#fed65b]/32 blur-[95px] animate-aurora-slow" />
-          <div className="absolute -top-[8%] -right-[6%] w-[45vw] h-[45vw] min-w-[300px] min-h-[300px] rounded-full bg-sky-300/34 blur-[100px] animate-aurora-reverse" />
-          <div className="absolute top-[32%] left-[28%] w-[38vw] h-[38vw] min-w-[260px] min-h-[260px] rounded-full bg-rose-300/22 blur-[110px] animate-aurora-float" />
-          <div className="absolute -bottom-[10%] left-[6%] w-[44vw] h-[44vw] min-w-[300px] min-h-[300px] rounded-full bg-emerald-300/26 blur-[105px] animate-aurora-reverse" />
-          <div className="absolute -bottom-[6%] -right-[4%] w-[42vw] h-[42vw] min-w-[280px] min-h-[280px] rounded-full bg-violet-300/28 blur-[105px] animate-aurora-slow" />
+          {/* Luminous Champagne Gold Silk Ribbon (Top-Left) */}
+          <div className="absolute -top-[14%] -left-[8%] w-[55vw] h-[55vw] min-w-[360px] min-h-[360px] rounded-full bg-gradient-to-br from-amber-300/70 via-[#fed65b]/60 to-orange-200/40 blur-[75px] animate-aurora-slow" />
+
+          {/* Royal Sapphire & Sky Silk Wave (Top-Right) */}
+          <div className="absolute -top-[12%] -right-[8%] w-[52vw] h-[52vw] min-w-[340px] min-h-[340px] rounded-full bg-gradient-to-bl from-sky-400/65 via-indigo-400/50 to-cyan-300/45 blur-[80px] animate-aurora-reverse" />
+
+          {/* Velvet Orchid & Lavender Center Glow */}
+          <div className="absolute top-[26%] left-[24%] w-[46vw] h-[46vw] min-w-[300px] min-h-[300px] rounded-full bg-gradient-to-tr from-violet-400/48 via-fuchsia-300/38 to-pink-200/35 blur-[88px] animate-aurora-float" />
+
+          {/* Jewel Emerald & Aqua Mist (Bottom-Left) */}
+          <div className="absolute -bottom-[14%] left-[2%] w-[50vw] h-[50vw] min-w-[340px] min-h-[340px] rounded-full bg-gradient-to-tr from-teal-400/55 via-emerald-300/48 to-sky-200/40 blur-[82px] animate-aurora-reverse" />
+
+          {/* Rose-Gold & Warm Amber Silk (Bottom-Right) */}
+          <div className="absolute -bottom-[12%] -right-[6%] w-[48vw] h-[48vw] min-w-[320px] min-h-[320px] rounded-full bg-gradient-to-tl from-rose-400/52 via-amber-300/50 to-violet-300/45 blur-[82px] animate-aurora-slow" />
+
+          {/* Subtle Apple Wallpaper Curved Specular Light Contour */}
+          <svg
+            className="absolute inset-0 w-full h-full opacity-45 mix-blend-overlay"
+            viewBox="0 0 1440 900"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <linearGradient id="silkWave1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.85" />
+                <stop offset="50%" stopColor="#ffffff" stopOpacity="0.15" />
+                <stop offset="100%" stopColor="#fed65b" stopOpacity="0.45" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M-100,260 C320,60 620,480 1080,220 C1280,110 1420,180 1560,120 L1560,960 L-100,960 Z"
+              fill="url(#silkWave1)"
+            />
+          </svg>
         </div>
 
         <div className="relative z-10 flex-1 flex min-h-screen w-full min-w-0">
