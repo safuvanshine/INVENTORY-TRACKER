@@ -47,59 +47,22 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Clean soft pearl base — multi-color pastel aurora orbs sit in fixed ambient layer */
-@keyframes aurora-drift-slow {
+/* Smooth Apple iOS blurred wallpaper motion */
+@keyframes ios-wallpaper-breathe {
   0% {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: scale(1.16) translate3d(0, 0, 0);
   }
   100% {
-    transform: translate3d(3%, 4%, 0) scale(1.06);
+    transform: scale(1.21) translate3d(-1.5%, 1.2%, 0);
   }
 }
 
-@keyframes aurora-drift-reverse {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1.03);
-  }
-  100% {
-    transform: translate3d(-3%, -3%, 0) scale(0.97);
-  }
-}
-
-@keyframes aurora-drift-float {
-  0% {
-    transform: translate3d(-2%, 1%, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(2%, -2%, 0) scale(1.05);
-  }
-}
-
-.animate-aurora-slow {
-  animation: aurora-drift-slow 18s ease-in-out infinite alternate;
-}
-
-.animate-aurora-reverse {
-  animation: aurora-drift-reverse 22s ease-in-out infinite alternate;
-}
-
-.animate-aurora-float {
-  animation: aurora-drift-float 20s ease-in-out infinite alternate;
-}
-
-.apple-silk-wallpaper {
-  background: linear-gradient(
-    130deg,
-    #dbeafe 0%,
-    #e0e7ff 28%,
-    #f3e8ff 56%,
-    #fce7f3 78%,
-    #fef3c7 100%
-  );
+.animate-ios-wallpaper {
+  animation: ios-wallpaper-breathe 22s ease-in-out infinite alternate;
 }
 
 body {
-  background-color: #e2e8f6;
+  background-color: #f6f8ff;
   color: var(--text-dark);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
@@ -135,20 +98,20 @@ button:not(:disabled):active {
 .ios-glass {
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.76) 0%,
-    rgba(255, 255, 255, 0.56) 52%,
-    rgba(255, 255, 255, 0.72) 100%
+    rgba(255, 255, 255, 0.70) 0%,
+    rgba(255, 255, 255, 0.48) 52%,
+    rgba(255, 255, 255, 0.64) 100%
   );
   -webkit-backdrop-filter: saturate(210%) blur(32px);
   backdrop-filter: saturate(210%) blur(32px);
-  border: 1px solid rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.92);
   box-shadow:
     inset 0 1.5px 0 0 rgba(255, 255, 255, 1),
     inset 1px 0 0 0 rgba(255, 255, 255, 0.85),
     inset 0 -1px 2px 0 rgba(15, 23, 42, 0.04),
-    0 14px 36px -8px rgba(15, 23, 42, 0.095),
-    0 3px 8px rgba(15, 23, 42, 0.04),
-    0 0 0 0.5px rgba(255, 255, 255, 0.5);
+    0 14px 36px -8px rgba(15, 23, 42, 0.085),
+    0 3px 8px rgba(15, 23, 42, 0.035),
+    0 0 0 0.5px rgba(148, 163, 184, 0.22);
 }
 
 .ios-liquid-hover {
@@ -218,19 +181,19 @@ button:not(:disabled):active {
   border-radius: 1.375rem;
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.78) 0%,
-    rgba(255, 255, 255, 0.58) 55%,
-    rgba(255, 255, 255, 0.74) 100%
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.50) 55%,
+    rgba(255, 255, 255, 0.66) 100%
   ) !important;
   -webkit-backdrop-filter: saturate(210%) blur(30px);
   backdrop-filter: saturate(210%) blur(30px);
-  border-color: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(255, 255, 255, 0.92) !important;
   box-shadow:
     inset 0 1.5px 0 0 rgba(255, 255, 255, 1),
     inset 1px 0 0 0 rgba(255, 255, 255, 0.85),
-    0 14px 34px -8px rgba(15, 23, 42, 0.09),
-    0 3px 8px rgba(15, 23, 42, 0.035),
-    0 0 0 0.5px rgba(255, 255, 255, 0.5) !important;
+    0 14px 34px -8px rgba(15, 23, 42, 0.08),
+    0 3px 8px rgba(15, 23, 42, 0.03),
+    0 0 0 0.5px rgba(148, 163, 184, 0.22) !important;
 }
 
 /* Primary Navy (#0f172a) buttons & scanner panels get Liquid Glass specular rim while keeping exact #0f172a color */
