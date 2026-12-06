@@ -49,7 +49,7 @@ export function TopHeader() {
   }, [goldItems, diamondItems, currentUser, isAdmin]);
 
   return (
-    <div className="sticky top-2.5 z-40 px-3 md:px-5 pt-[calc(env(safe-area-inset-top,0px)+0.15rem)]">
+    <div className="relative z-40 px-3 md:px-5 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)]">
       <header className="min-h-14 w-full rounded-[24px] ios-liquid-glass flex items-center justify-between px-3.5 sm:px-5 py-2">
         {/* Mobile Brand Logo */}
         <div className="flex items-center gap-3 md:hidden">

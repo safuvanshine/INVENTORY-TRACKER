@@ -174,6 +174,7 @@ button:not(:disabled):active {
 .ios-glass-interface > div.bg-\[\#f7f9fb\],
 .ios-glass-interface .min-h-screen.bg-\[\#f7f9fb\] {
   background-color: transparent !important;
+  min-height: 100% !important;
 }
 
 /* White cards, filter bars, and table wrappers become iOS Liquid Glass with rounded squircle edges */
@@ -227,12 +228,26 @@ button:not(:disabled):active {
 /* Bottom safe area for iPhone home indicator */
 .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.25rem); }
 
-/* iPhone: prevent input zoom, comfortable tap targets, room for floating tab bar */
+/* iPhone: prevent input zoom, comfortable tap targets */
 @media (max-width: 767px) {
   input, select, textarea { font-size: 16px !important; }
-  body { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
   main { padding-left: 14px !important; padding-right: 14px !important; }
   table { font-size: 12px; }
+}
+
+/* Sleek scrollbar for dedicated lower workspace pane */
+#workspace-scroll-pane::-webkit-scrollbar {
+  width: 6px;
+}
+#workspace-scroll-pane::-webkit-scrollbar-track {
+  background: transparent;
+}
+#workspace-scroll-pane::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}
+#workspace-scroll-pane::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
 }
 
 /* Luxury Soft Bloom Shadow */

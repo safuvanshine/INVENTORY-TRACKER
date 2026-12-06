@@ -6,17 +6,21 @@ import { ArrowUpRight, ArrowDownRight, ArrowRight, Activity } from 'lucide-react
 
 interface LiveTickerProps {
   mode?: 'gold' | 'diamonds' | 'all';
+  pinned?: boolean;
 }
 
-export function LiveTicker({ mode: _mode = 'all' }: LiveTickerProps) {
+export function LiveTicker({ mode: _mode = 'all', pinned = false }: LiveTickerProps) {
   const { tickerMovements } = useInventory();
+
+  // Only render the frozen top-block instance so pages don't duplicate it inside the scroll pane
+  if (!pinned) return null;
 
   // Duplicate for seamless infinite scroll
   const repeatedMovements = [...tickerMovements, ...tickerMovements];
 
   return (
-    <div className="px-3 md:px-5 pt-2.5">
-      <div className="w-full rounded-[18px] bg-[#131b2e]/92 backdrop-blur-xl text-white border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_8px_22px_-6px_rgba(15,23,42,0.22)] h-10 flex items-center overflow-hidden select-none relative z-20">
+    <div className="px-3 md:px-5 pt-2 pb-2">
+      <div className="w-full rounded-[18px] bg-[#131b2e]/95 backdrop-blur-xl text-white border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_8px_22px_-6px_rgba(15,23,42,0.22)] h-10 flex items-center overflow-hidden select-none relative z-20">
         {/* Static Label on Left */}
         <div className="flex items-center gap-2 px-4 shrink-0 bg-[#131b2e] z-20 border-r border-[#3f465c]/40 h-full shadow-[4px_0_12px_rgba(19,27,46,0.8)]">
           <span className="w-2 h-2 rounded-full bg-[#fed65b] animate-pulse" />

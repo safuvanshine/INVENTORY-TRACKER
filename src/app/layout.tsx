@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { BottomTabBar } from '@/components/layout/BottomTabBar';
 import { LiquidPageTransition } from '@/components/layout/LiquidPageTransition';
+import { LiveTicker } from '@/components/layout/LiveTicker';
 import './globals.css';
 import { InventoryProvider } from '@/context/InventoryContext';
 import { AuthProvider } from '@/context/AuthContext';
@@ -38,7 +39,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="bg-[#f6f8ff] text-slate-900 min-h-screen antialiased flex selection:bg-[#fed65b] selection:text-[#0f172a] relative">
+      <body className="bg-[#f6f8ff] text-slate-900 h-[100dvh] overflow-hidden antialiased flex selection:bg-[#fed65b] selection:text-[#0f172a] relative">
         {/* User's Uploaded Image with Smooth Apple iOS-Level Gaussian Blur */}
         <div
           aria-hidden="true"
@@ -52,16 +53,22 @@ export default function RootLayout({
           <div className="absolute inset-0 bg-white/8 backdrop-blur-[14px]" />
         </div>
 
-        <div className="relative z-10 flex-1 flex min-h-screen w-full min-w-0">
+        <div className="relative z-10 flex-1 flex h-[100dvh] w-full min-w-0 overflow-hidden">
           <InventoryProvider>
             <AuthProvider>
               <LoginGate>
                 {/* Floating iOS Liquid Glass Sidebar on Desktop */}
                 <Sidebar />
 
-                {/* Main Layout Area offset by Floating Sidebar */}
-                <div className="flex-1 flex flex-col md:pl-[256px] min-w-0">
-                  <TopHeader />
+                {/* Main Column: Frozen Top Block (Header + LiveTicker) + Separate Scrollable Workspace Below */}
+                <div className="flex-1 flex flex-col md:pl-[256px] min-w-0 h-full overflow-hidden">
+                  {/* FROZEN TOP PANE (Excel Freeze-Row Style — Never Scrolls Away, Content Never Goes Behind It) */}
+                  <div className="shrink-0 relative z-40">
+                    <TopHeader />
+                    <LiveTicker pinned />
+                  </div>
+
+                  {/* SEPARATE SCROLLABLE WORKSPACE PANE */}
                   <LiquidPageTransition>{children}</LiquidPageTransition>
                 </div>
 
