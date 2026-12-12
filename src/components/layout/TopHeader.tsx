@@ -61,13 +61,25 @@ export function TopHeader() {
           >
             <Menu className="w-5 h-5" />
           </button>
-          <Link href="/gold" className="relative w-28 h-9 flex items-center">
-            <Image
-              src="/logo.png"
-              alt="Shine Gold & Diamonds"
-              fill
-              className="object-contain"
-            />
+          <Link href="/gold" className="flex items-center gap-2 shrink-0">
+            <div className="relative w-11 h-11 shrink-0">
+              <Image
+                src="/shine-brand-logo.png"
+                alt="Shine Gold & Diamonds"
+                fill
+                priority
+                sizes="44px"
+                className="object-contain"
+              />
+            </div>
+            <div className="flex flex-col leading-none">
+              <span className="text-[14px] font-extrabold tracking-[0.14em] text-[#7d1128] font-headline">
+                SHINE
+              </span>
+              <span className="text-[8px] font-bold tracking-[0.12em] text-[#9c7822] uppercase mt-0.5">
+                Gold &amp; Diamonds
+              </span>
+            </div>
           </Link>
         </div>
 

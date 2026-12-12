@@ -161,18 +161,19 @@ export function LoginGate({ children }: LoginGateProps) {
             <div className="w-full max-w-[305px] mx-auto">
               {/* Brand Logo */}
               <div className="flex justify-center mb-3">
-                <div className="relative w-28 h-14">
+                <div className="relative w-40 h-28">
                   <Image
-                    src="/logo.png"
+                    src="/shine-brand-logo.png"
                     alt="Shine Gold & Diamonds"
                     fill
                     priority
+                    sizes="160px"
                     className="object-contain"
                   />
                 </div>
               </div>
 
-              <h1 className="text-[26px] font-semibold text-[#181a1c] text-center tracking-tight mb-7 font-headline">
+              <h1 className="text-[24px] font-semibold text-[#181a1c] text-center tracking-tight mb-5 font-headline">
                 Log in
               </h1>
 
@@ -331,18 +332,19 @@ export function LoginGate({ children }: LoginGateProps) {
         >
           {/* Brand Logo */}
           <div className="flex justify-center mb-2">
-            <div className="relative w-24 h-11">
+            <div className="relative w-32 h-24">
               <Image
-                src="/logo.png"
+                src="/shine-brand-logo.png"
                 alt="Shine Gold & Diamonds"
                 fill
                 priority
+                sizes="128px"
                 className="object-contain"
               />
             </div>
           </div>
 
-          <h2 className="text-[22px] font-semibold text-[#181a1c] text-center tracking-tight mb-5 font-headline">
+          <h2 className="text-[21px] font-semibold text-[#181a1c] text-center tracking-tight mb-4 font-headline">
             Log in
           </h2>
 

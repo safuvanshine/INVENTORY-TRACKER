@@ -89,14 +89,15 @@ export function Sidebar() {
       <div className="p-3.5 pb-2.5 border-b border-white/70">
         <Link
           href="/gold"
-          className="flex flex-col items-center group rounded-2xl bg-white/85 backdrop-blur-xl px-4 py-2 border border-white shadow-[inset_0_1px_0_#fff,0_4px_12px_rgba(15,23,42,0.04)]"
+          className="flex flex-col items-center group rounded-2xl bg-white/95 backdrop-blur-xl px-4 py-3 border border-white shadow-[inset_0_1px_0_#fff,0_4px_12px_rgba(15,23,42,0.04)]"
         >
-          <div className="relative w-full h-14 flex items-center justify-center">
+          <div className="relative w-full h-24 flex items-center justify-center">
             <Image
-              src="/logo.png"
+              src="/shine-brand-logo.png"
               alt="Shine Gold & Diamonds Logo"
               fill
               priority
+              sizes="200px"
               className="object-contain transition-transform duration-300 group-hover:scale-105"
             />
           </div>
