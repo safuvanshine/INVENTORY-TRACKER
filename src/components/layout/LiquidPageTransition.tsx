@@ -11,7 +11,7 @@ export function LiquidPageTransition({ children }: { children: React.ReactNode }
   const contentRef = useRef<HTMLDivElement>(null);
   const lenisRef = useRef<Lenis | null>(null);
 
-  // Initialize Apple-like buttery inertia smooth scrolling strictly inside the lower workspace pane
+  // Initialize Apple-like smooth scrolling with visibility pause/resume (prevents wake lag after minimize)
   useEffect(() => {
     const wrapper = wrapperRef.current;
     const content = contentRef.current;
@@ -20,7 +20,7 @@ export function LiquidPageTransition({ children }: { children: React.ReactNode }
     const lenis = new Lenis({
       wrapper,
       content,
-      lerp: 0.11,
+      lerp: 0.12,
       smoothWheel: true,
       wheelMultiplier: 0.95,
       touchMultiplier: 1.2,
@@ -32,14 +32,55 @@ export function LiquidPageTransition({ children }: { children: React.ReactNode }
     lenisRef.current = lenis;
 
     let rafId = 0;
+    let isRunning = false;
+
     const raf = (time: number) => {
+      if (!isRunning) return;
       lenis.raf(time);
       rafId = window.requestAnimationFrame(raf);
     };
-    rafId = window.requestAnimationFrame(raf);
+
+    const startLoop = () => {
+      if (isRunning) return;
+      isRunning = true;
+      lenis.start();
+      rafId = window.requestAnimationFrame(raf);
+    };
+
+    const stopLoop = () => {
+      isRunning = false;
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lenis.stop();
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        document.documentElement.classList.add('app-paused');
+        stopLoop();
+      } else {
+        document.documentElement.classList.remove('app-paused');
+        // Resume cleanly on next frame so browser finishes painting before smooth scroll ticks
+        window.requestAnimationFrame(() => {
+          if (!document.hidden) startLoop();
+        });
+      }
+    };
+
+    if (!document.hidden) {
+      startLoop();
+    } else {
+      document.documentElement.classList.add('app-paused');
+    }
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      document.documentElement.classList.remove('app-paused');
+      stopLoop();
       lenis.destroy();
       lenisRef.current = null;
     };
@@ -63,18 +104,16 @@ export function LiquidPageTransition({ children }: { children: React.ReactNode }
       <div ref={contentRef} className="min-h-full flex flex-col">
         <motion.div
           key={pathname}
-          initial={{ opacity: 0, y: 16, filter: 'blur(10px)' }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{
             opacity: 1,
             y: 0,
-            filter: 'blur(0px)',
             transitionEnd: {
-              transform: 'none',
-              filter: 'none'
+              transform: 'none'
             }
           }}
           transition={{
-            duration: 0.62,
+            duration: 0.45,
             ease: [0.16, 1, 0.3, 1]
           }}
           className="ios-glass-interface apple-stagger-reveal flex-1 flex flex-col"

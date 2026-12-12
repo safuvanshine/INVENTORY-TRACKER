@@ -143,6 +143,8 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
   const isSyncingFromRemote = useRef(false);
+  const lastAppliedSyncRef = useRef<string>('');
+  const isLoadedRef = useRef(false);
 
   // Realtime multi-device sync via Firebase Firestore
   useEffect(() => {
@@ -156,6 +158,12 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
         async (snapshot) => {
           if (snapshot.exists()) {
             const serverData = snapshot.data();
+            const remoteStamp = typeof serverData.lastSynced === 'string' ? serverData.lastSynced : '';
+            // Skip redundant full re-render when Firestore reconnects after browser minimize with identical data
+            if (remoteStamp && remoteStamp === lastAppliedSyncRef.current && isLoadedRef.current) {
+              return;
+            }
+            lastAppliedSyncRef.current = remoteStamp;
             isSyncingFromRemote.current = true;
             if (serverData.goldItems) setGoldItems(serverData.goldItems);
             if (serverData.diamondItems) setDiamondItems(serverData.diamondItems);
@@ -165,6 +173,7 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
             if (serverData.verificationReports) setVerificationReports(serverData.verificationReports);
             if (serverData.soldGoldItems) setSoldGoldItems(serverData.soldGoldItems);
             if (serverData.goldSpotPrice) setGoldSpotPrice(serverData.goldSpotPrice);
+            isLoadedRef.current = true;
             setIsLoaded(true);
 
             setTimeout(() => {

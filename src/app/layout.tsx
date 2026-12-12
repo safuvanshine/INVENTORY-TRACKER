@@ -40,18 +40,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="bg-[#f6f8ff] text-slate-900 h-[100dvh] overflow-hidden antialiased flex selection:bg-[#fed65b] selection:text-[#0f172a] relative">
-        {/* User's Uploaded Image with Soft, Light Apple iOS Pastel Blur */}
+        {/* Pre-baked Soft iOS Blur Wallpaper (Zero runtime GPU blur = instant resume from minimize) */}
         <div
           aria-hidden="true"
-          className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none bg-[#f9faff]"
-        >
-          <div
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-50 scale-[1.12] blur-[56px] saturate-[0.85] brightness-[1.06] will-change-transform animate-ios-wallpaper"
-            style={{ backgroundImage: "url('/ios-bg.jpg')" }}
-          />
-          {/* Soft white iOS silk veil so colors stay light, airy & pastel */}
-          <div className="absolute inset-0 bg-white/40 backdrop-blur-[18px]" />
-        </div>
+          className="fixed inset-0 z-0 pointer-events-none select-none bg-[#f9faff] bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url('/ios-bg-soft.jpg')" }}
+        />
 
         <div className="relative z-10 flex-1 flex h-[100dvh] w-full min-w-0 overflow-hidden">
           <InventoryProvider>
