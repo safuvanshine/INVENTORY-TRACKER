@@ -239,7 +239,7 @@ export default function DiamondsPage() {
       {/* Live Market Ticker */}
       <LiveTicker mode="diamonds" />
 
-      <main className="p-6 md:p-8 max-w-7xl mx-auto w-full flex-1 flex flex-col gap-6">
+      <main className="p-4 sm:p-5 md:p-6 w-full flex-1 flex flex-col gap-6">
         {/* Page Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
@@ -631,23 +631,23 @@ export default function DiamondsPage() {
         {/* High-Density Data Table (10 Exact User Columns with Fixed Right Column Visibility) */}
         <div className="bg-white border border-slate-200 rounded-xl shadow-[0px_4px_24px_rgba(15,23,42,0.03)] overflow-hidden flex flex-col flex-1">
           <div className="overflow-x-auto custom-scrollbar w-full">
-            <table className="w-full text-left border-collapse min-w-[1050px] whitespace-nowrap">
+            <table className="w-full text-left border-collapse whitespace-nowrap">
               <thead>
                 <tr className="bg-slate-50/90 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500 font-mono sticky top-0 z-10">
-                  <th className="px-4 py-3.5 w-[130px]">1. TAG NUMBER</th>
-                  <th className="px-4 py-3.5 w-[170px]">2. ITEM</th>
-                  <th className="px-4 py-3.5 w-[150px]">3. CERTIFICATE NO</th>
-                  <th className="px-4 py-3.5 w-[180px]">4. DESCRIPTION</th>
-                  <th className="px-4 py-3.5 w-[130px]">5. BRANCH</th>
-                  <th className="px-4 py-3.5 text-right w-[100px]">6. CARAT</th>
-                  <th className="px-4 py-3.5 text-center w-[90px]">7. CLARITY</th>
-                  <th className="px-4 py-3.5 w-[120px]">8. SHAPE</th>
-                  <th className="px-4 py-3.5 text-center w-[80px]">9. COLOUR</th>
-                  <th className="px-5 py-3.5 text-right w-[130px] bg-slate-100/60 font-bold text-emerald-900">
-                    10. TAG PRICE
+                  <th className="px-3 py-3">TAG NUMBER</th>
+                  <th className="px-3 py-3">ITEM</th>
+                  <th className="px-3 py-3">CERTIFICATE NO</th>
+                  <th className="px-3 py-3">DESCRIPTION</th>
+                  <th className="px-2.5 py-3">BRANCH</th>
+                  <th className="px-2.5 py-3 text-right">CARAT</th>
+                  <th className="px-2.5 py-3 text-center">CLARITY</th>
+                  <th className="px-2.5 py-3">SHAPE</th>
+                  <th className="px-2 py-3 text-center">COLOUR</th>
+                  <th className="px-3 py-3 text-right bg-slate-100/60 font-bold text-emerald-900">
+                    TAG PRICE
                   </th>
-                  <th className="px-5 py-3.5 text-right w-[160px]">
-                    11. HOLD / STATUS
+                  <th className="px-3 py-3 text-right">
+                    HOLD / STATUS
                   </th>
                 </tr>
               </thead>
@@ -668,7 +668,7 @@ export default function DiamondsPage() {
                       }`}
                     >
                       {/* 1. Tag Number */}
-                      <td className="px-4 py-3.5 font-mono font-bold text-[#0f172a]">
+                      <td className="px-2.5 py-3 font-mono font-bold text-[#0f172a]">
                         <div className="flex items-center gap-1.5">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#065f46]"></span>
                           {item.tagNo}
@@ -676,58 +676,58 @@ export default function DiamondsPage() {
                       </td>
 
                       {/* 2. Item */}
-                      <td className="px-4 py-3.5 font-semibold text-slate-900 max-w-[170px] truncate">
+                      <td className="px-2.5 py-3 font-semibold text-slate-900 max-w-[135px] truncate">
                         {item.item}
                       </td>
 
                       {/* 3. Certificate Number */}
-                      <td className="px-4 py-3.5 font-mono text-slate-600 font-medium">
+                      <td className="px-2.5 py-3 font-mono text-slate-600 font-medium">
                         {item.certificateNo}
                       </td>
 
                       {/* 4. Description */}
-                      <td className="px-4 py-3.5 text-slate-600 max-w-[180px] truncate font-sans">
+                      <td className="px-2.5 py-3 text-slate-600 max-w-[135px] truncate font-sans">
                         {item.description}
                       </td>
 
                       {/* 5. Branch */}
-                      <td className="px-4 py-3.5">
+                      <td className="px-2.5 py-3">
                         <Badge variant="emerald">
                           {item.branch}
                         </Badge>
                       </td>
 
                       {/* 6. Carat */}
-                      <td className="px-4 py-3.5 font-mono font-bold text-right text-slate-900">
+                      <td className="px-2.5 py-3 font-mono font-bold text-right text-slate-900">
                         {formatNumber(item.carat, 2)} <span className="text-[10px] font-normal text-slate-400">ct</span>
                       </td>
 
                       {/* 7. Clarity */}
-                      <td className="px-4 py-3.5 text-center font-mono font-bold text-slate-700">
+                      <td className="px-2.5 py-3 text-center font-mono font-bold text-slate-700">
                         <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[11px]">
                           {item.clarity}
                         </span>
                       </td>
 
                       {/* 8. Shape */}
-                      <td className="px-4 py-3.5 font-medium text-slate-800">
+                      <td className="px-2.5 py-3 font-medium text-slate-800">
                         {item.shape}
                       </td>
 
                       {/* 9. Colour */}
-                      <td className="px-4 py-3.5 text-center font-mono font-bold text-[#065f46]">
+                      <td className="px-2.5 py-3 text-center font-mono font-bold text-[#065f46]">
                         {item.colour}
                       </td>
 
                       {/* 10. Tag Price (Distinct, Prominent, Never Cut Off) */}
-                      <td className="px-5 py-3.5 font-mono font-bold text-right text-emerald-800 bg-emerald-50/20">
+                      <td className="px-3 py-3 font-mono font-bold text-right text-emerald-800 bg-emerald-50/20">
                         <span className="px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-xs shadow-xs">
                           {formatUsd(item.tagPrice)}
                         </span>
                       </td>
 
                       {/* 11. Hold & Transfer Action / Status */}
-                      <td className="px-5 py-3.5 text-right">
+                      <td className="px-3 py-3 text-right">
                         {item.transferInfo ? (
                           <div className="inline-flex items-center justify-end gap-1.5 flex-wrap">
                             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-900 text-[11px] font-mono font-bold">

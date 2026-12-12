@@ -160,7 +160,7 @@ export default function GoldInventoryPage() {
       <LiveTicker mode="gold" />
 
       {/* Main Container */}
-      <main className="p-6 md:p-8 max-w-7xl mx-auto w-full flex-1 flex flex-col gap-6">
+      <main className="p-4 sm:p-5 md:p-6 w-full flex-1 flex flex-col gap-6">
         {/* Page Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
@@ -402,14 +402,14 @@ export default function GoldInventoryPage() {
             <table className="w-full text-left border-collapse min-w-[950px]">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50/90 sticky top-0 z-10 text-[11px] font-bold uppercase tracking-wider text-slate-500 font-mono">
-                  <th className="px-6 py-3.5 w-[140px]">1. TAG NUMBER</th>
-                  <th className="px-6 py-3.5">2. ITEM</th>
-                  <th className="px-6 py-3.5 w-[160px]">3. CERTIFICATE NUMBER</th>
-                  <th className="px-6 py-3.5">4. DESCRIPTION</th>
-                  <th className="px-6 py-3.5 w-[130px]">5. BRAND</th>
-                  <th className="px-6 py-3.5 text-right w-[120px]">6. WEIGHT</th>
-                  <th className="px-6 py-3.5 w-[140px]">7. BRANCH</th>
-                  <th className="px-6 py-3.5 text-right w-[180px]">8. HOLD / STATUS</th>
+                  <th className="px-6 py-3.5 w-[140px]">TAG NUMBER</th>
+                  <th className="px-6 py-3.5">ITEM</th>
+                  <th className="px-6 py-3.5 w-[160px]">CERTIFICATE NUMBER</th>
+                  <th className="px-6 py-3.5">DESCRIPTION</th>
+                  <th className="px-6 py-3.5 w-[130px]">BRAND</th>
+                  <th className="px-6 py-3.5 text-right w-[120px]">WEIGHT</th>
+                  <th className="px-6 py-3.5 w-[140px]">BRANCH</th>
+                  <th className="px-6 py-3.5 text-right w-[180px]">HOLD / STATUS</th>
                 </tr>
               </thead>
 
