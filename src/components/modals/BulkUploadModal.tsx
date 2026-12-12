@@ -351,12 +351,12 @@ export function BulkUploadModal({ isOpen, onClose, targetCategory = 'gold' }: Bu
           const rawTagPrice = getRowField(
             row,
             [
-              'tag price', 'tagprice', 'tag_price', 'tag price ($)', 'tag price(usd)', 'tag price (aed)',
+              'tag price bc', 'tagpricebc', 'tag_price_bc', 'price bc', 'tag price', 'tagprice', 'tag_price', 'tag price ($)', 'tag price(usd)', 'tag price (aed)',
               'price', 'tag amount', 'tag amt', 'tagamount', 'tagamt',
               'selling price', 'sale price', 'retail price', 'total price',
               'msrp', 'rate', 'tag rate', 'amount', 'total amount', 'value', 'tag value', 'cost'
             ],
-            /(?:tag.*price|tag.*amt|tag.*amount|selling.*price|retail.*price|price|amount|msrp|rate|value)/i
+            /(?:tag.*price.*bc|tag.*price|tag.*amt|tag.*amount|selling.*price|retail.*price|price|amount|msrp|rate|value)/i
           );
 
           let tagPrice = parseNumericValue(rawTagPrice, 0);
@@ -707,15 +707,16 @@ export function BulkUploadModal({ isOpen, onClose, targetCategory = 'gold' }: Bu
                           </>
                         ) : (
                           <>
-                            <th className="px-3 py-2">TAG NUMBER</th>
+                            <th className="px-3 py-2">TAG NO</th>
                             <th className="px-3 py-2">ITEM</th>
-                            <th className="px-3 py-2">CERTIFICATE</th>
+                            <th className="px-3 py-2">DESCRIPTION</th>
+                            <th className="px-3 py-2">BRANCH</th>
+                            <th className="px-3 py-2">CERTIFICATE NO</th>
+                            <th className="px-3 py-2 text-right bg-emerald-100/50 text-emerald-950 font-bold">WEIGHT</th>
                             <th className="px-3 py-2">SHAPE</th>
-                            <th className="px-3 py-2 text-right bg-emerald-100/50 text-emerald-950 font-bold">CARAT</th>
                             <th className="px-3 py-2">CLARITY</th>
                             <th className="px-3 py-2">COLOUR</th>
-                            <th className="px-3 py-2 text-right bg-emerald-100/50 text-emerald-950 font-bold">TAG PRICE</th>
-                            <th className="px-3 py-2">BRANCH</th>
+                            <th className="px-3 py-2 text-right bg-emerald-100/50 text-emerald-950 font-bold">TAG PRICE BC</th>
                           </>
                         )}
                       </tr>
@@ -735,18 +736,19 @@ export function BulkUploadModal({ isOpen, onClose, targetCategory = 'gold' }: Bu
                         : parsedDiamondRows.slice(0, 5).map((r, i) => (
                             <tr key={i} className="hover:bg-slate-50">
                               <td className="px-3 py-2 font-bold text-[#0f172a]">{r.tagNo}</td>
-                              <td className="px-3 py-2 text-slate-900 font-sans max-w-[150px] truncate">{r.item}</td>
+                              <td className="px-3 py-2 text-slate-900 font-sans">{r.item}</td>
+                              <td className="px-3 py-2 text-slate-500 font-sans max-w-[140px] truncate">{r.description}</td>
+                              <td className="px-3 py-2 text-slate-600">{r.branch}</td>
                               <td className="px-3 py-2 text-slate-500">{r.certificateNo}</td>
-                              <td className="px-3 py-2 text-slate-700">{r.shape}</td>
                               <td className="px-3 py-2 text-right font-bold text-emerald-900 bg-emerald-50/40">
                                 {formatNumber(r.carat, 2)} ct
                               </td>
-                              <td className="px-3 py-2 text-slate-700">{r.clarity}</td>
-                              <td className="px-3 py-2 text-slate-700">{r.colour}</td>
-                              <td className="px-3 py-2 text-right font-bold text-emerald-800 bg-emerald-50/40">
+                              <td className="px-3 py-2 text-slate-700">{r.shape}</td>
+                              <td className="px-3 py-2 font-bold text-slate-700">{r.clarity}</td>
+                              <td className="px-3 py-2 font-bold text-emerald-700">{r.colour}</td>
+                              <td className="px-3 py-2 text-right font-bold text-emerald-900 bg-emerald-50/40">
                                 {formatUsd(r.tagPrice)}
                               </td>
-                              <td className="px-3 py-2 text-slate-600">{r.branch}</td>
                             </tr>
                           ))}
                     </tbody>

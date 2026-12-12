@@ -59,6 +59,7 @@ export default function DiamondsPage() {
   } | null>(null);
 
   // Filters State
+  const [selectedItemFilter, setSelectedItemFilter] = useState<string>('ALL');
   const [selectedShape, setSelectedShape] = useState<string>('ALL');
   const [selectedClarity, setSelectedClarity] = useState<string>('ALL');
   const [selectedColour, setSelectedColour] = useState<string>('ALL');
@@ -66,11 +67,18 @@ export default function DiamondsPage() {
   const [selectedBranchFilter, setSelectedBranchFilter] = useState<string>('ALL');
   const [minWeight, setMinWeight] = useState<string>('');
   const [maxWeight, setMaxWeight] = useState<string>('');
+  const [minPrice, setMinPrice] = useState<string>('');
+  const [maxPrice, setMaxPrice] = useState<string>('');
   const [localSearch, setLocalSearch] = useState<string>('');
   const [currentPage, setCurrentPage] = useState<number>(1);
   const itemsPerPage = 8;
 
   // Dynamic unique filter options extracted from loaded diamondItems (Excel / live data)
+  const uniqueItems = useMemo(() => {
+    const list = diamondItems.map(i => i.item?.trim()).filter(Boolean);
+    return Array.from(new Set(list)).sort((a, b) => a.localeCompare(b));
+  }, [diamondItems]);
+
   const uniqueShapes = useMemo(() => {
     const list = diamondItems.map(i => i.shape?.trim()).filter(Boolean);
     return Array.from(new Set(list)).sort((a, b) => a.localeCompare(b));
@@ -152,6 +160,11 @@ export default function DiamondsPage() {
         }
       }
 
+      // Item Filter
+      if (selectedItemFilter !== 'ALL' && item.item?.trim() !== selectedItemFilter) {
+        return false;
+      }
+
       // Page Branch Filter
       if (selectedBranchFilter !== 'ALL' && item.branch !== selectedBranchFilter) {
         return false;
@@ -183,6 +196,10 @@ export default function DiamondsPage() {
       if (minWeight && (item.carat || 0) < parseFloat(minWeight)) return false;
       if (maxWeight && (item.carat || 0) > parseFloat(maxWeight)) return false;
 
+      // Tag Price BC range
+      if (minPrice && (item.tagPrice || 0) < parseFloat(minPrice)) return false;
+      if (maxPrice && (item.tagPrice || 0) > parseFloat(maxPrice)) return false;
+
       return true;
     });
   }, [
@@ -190,13 +207,16 @@ export default function DiamondsPage() {
     globalSearch,
     localSearch,
     selectedBranch,
+    selectedItemFilter,
     selectedBranchFilter,
     selectedShape,
     selectedClarity,
     selectedColour,
     selectedStoneType,
     minWeight,
-    maxWeight
+    maxWeight,
+    minPrice,
+    maxPrice
   ]);
 
   // Aggregated totals of filtered items
@@ -209,16 +229,19 @@ export default function DiamondsPage() {
 
   // Active filters count
   const activeFiltersCount = [
+    selectedItemFilter !== 'ALL',
     selectedShape !== 'ALL',
     selectedClarity !== 'ALL',
     selectedColour !== 'ALL',
     selectedBranchFilter !== 'ALL',
     selectedStoneType !== 'ALL',
     minWeight !== '' || maxWeight !== '',
+    minPrice !== '' || maxPrice !== '',
     localSearch.trim() !== ''
   ].filter(Boolean).length;
 
   const clearAllFilters = () => {
+    setSelectedItemFilter('ALL');
     setSelectedShape('ALL');
     setSelectedClarity('ALL');
     setSelectedColour('ALL');
@@ -226,6 +249,8 @@ export default function DiamondsPage() {
     setSelectedStoneType('ALL');
     setMinWeight('');
     setMaxWeight('');
+    setMinPrice('');
+    setMaxPrice('');
     setLocalSearch('');
     setCurrentPage(1);
   };
@@ -423,65 +448,31 @@ export default function DiamondsPage() {
                   setLocalSearch(e.target.value);
                   setCurrentPage(1);
                 }}
-                placeholder="Search Tag, Cert, Shape..."
+                placeholder="Search Tag No, Item, Desc, Cert No..."
                 className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-1 focus:ring-slate-900 transition-all"
               />
             </div>
 
-            {/* Dynamic Filter Dropdowns */}
+            {/* Dynamic Filter Dropdowns (Matching New 10-Column Diamond Format) */}
             <div className="flex flex-wrap items-center gap-2">
-              {/* Dynamic Shape Filter */}
+              {/* Item Filter */}
               <select
-                value={selectedShape}
+                value={selectedItemFilter}
                 onChange={e => {
-                  setSelectedShape(e.target.value);
+                  setSelectedItemFilter(e.target.value);
                   setCurrentPage(1);
                 }}
                 className="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-100 focus:outline-none cursor-pointer"
               >
-                <option value="ALL">All Shapes ({uniqueShapes.length})</option>
-                {uniqueShapes.map(shape => (
-                  <option key={shape} value={shape}>
-                    {shape}
+                <option value="ALL">All Items ({uniqueItems.length})</option>
+                {uniqueItems.map(it => (
+                  <option key={it} value={it}>
+                    {it}
                   </option>
                 ))}
               </select>
 
-              {/* Dynamic Clarity Filter */}
-              <select
-                value={selectedClarity}
-                onChange={e => {
-                  setSelectedClarity(e.target.value);
-                  setCurrentPage(1);
-                }}
-                className="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-100 focus:outline-none cursor-pointer"
-              >
-                <option value="ALL">All Clarity ({uniqueClarities.length})</option>
-                {uniqueClarities.map(clarity => (
-                  <option key={clarity} value={clarity}>
-                    {clarity}
-                  </option>
-                ))}
-              </select>
-
-              {/* Dynamic Colour Filter */}
-              <select
-                value={selectedColour}
-                onChange={e => {
-                  setSelectedColour(e.target.value);
-                  setCurrentPage(1);
-                }}
-                className="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-100 focus:outline-none cursor-pointer"
-              >
-                <option value="ALL">All Colours ({uniqueColours.length})</option>
-                {uniqueColours.map(colour => (
-                  <option key={colour} value={colour}>
-                    Color {colour}
-                  </option>
-                ))}
-              </select>
-
-              {/* Dynamic Branch Filter */}
+              {/* Branch Filter */}
               <select
                 value={selectedBranchFilter}
                 onChange={e => {
@@ -498,49 +489,117 @@ export default function DiamondsPage() {
                 ))}
               </select>
 
-              {/* Stone Type Filter */}
+              {/* Shape Filter */}
               <select
-                value={selectedStoneType}
+                value={selectedShape}
                 onChange={e => {
-                  setSelectedStoneType(e.target.value);
+                  setSelectedShape(e.target.value);
                   setCurrentPage(1);
                 }}
                 className="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-100 focus:outline-none cursor-pointer"
               >
-                <option value="ALL">All Stone Types</option>
-                <option value="Natural">Natural Diamond</option>
-                <option value="Lab Grown">Lab Grown</option>
+                <option value="ALL">All Shapes ({uniqueShapes.length})</option>
+                {uniqueShapes.map(shape => (
+                  <option key={shape} value={shape}>
+                    {shape}
+                  </option>
+                ))}
+              </select>
+
+              {/* Clarity Filter */}
+              <select
+                value={selectedClarity}
+                onChange={e => {
+                  setSelectedClarity(e.target.value);
+                  setCurrentPage(1);
+                }}
+                className="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-100 focus:outline-none cursor-pointer"
+              >
+                <option value="ALL">All Clarity ({uniqueClarities.length})</option>
+                {uniqueClarities.map(clarity => (
+                  <option key={clarity} value={clarity}>
+                    {clarity}
+                  </option>
+                ))}
+              </select>
+
+              {/* Colour Filter */}
+              <select
+                value={selectedColour}
+                onChange={e => {
+                  setSelectedColour(e.target.value);
+                  setCurrentPage(1);
+                }}
+                className="px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-100 focus:outline-none cursor-pointer"
+              >
+                <option value="ALL">All Colours ({uniqueColours.length})</option>
+                {uniqueColours.map(colour => (
+                  <option key={colour} value={colour}>
+                    Color {colour}
+                  </option>
+                ))}
               </select>
             </div>
 
-            {/* Quick Carat Range Inputs */}
-            <div className="flex items-center gap-1.5 text-xs font-mono">
-              <span className="text-slate-500 font-bold uppercase tracking-wider text-[10px]">Carat:</span>
-              <div className="flex items-center bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1">
-                <input
-                  type="number"
-                  step="0.1"
-                  placeholder="Min"
-                  value={minWeight}
-                  onChange={e => {
-                    setMinWeight(e.target.value);
-                    setCurrentPage(1);
-                  }}
-                  className="w-10 bg-transparent text-right font-mono text-xs font-bold text-slate-800 focus:outline-none"
-                />
-                <span className="text-slate-400 mx-1">-</span>
-                <input
-                  type="number"
-                  step="0.1"
-                  placeholder="Max"
-                  value={maxWeight}
-                  onChange={e => {
-                    setMaxWeight(e.target.value);
-                    setCurrentPage(1);
-                  }}
-                  className="w-10 bg-transparent text-left font-mono text-xs font-bold text-slate-800 focus:outline-none"
-                />
-                <span className="text-slate-400 text-[10px] ml-1">ct</span>
+            {/* Weight & Tag Price BC Range Inputs */}
+            <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+              <div className="flex items-center gap-1.5">
+                <span className="text-slate-500 font-bold uppercase tracking-wider text-[10px]">Weight:</span>
+                <div className="flex items-center bg-slate-50 border border-slate-200 rounded-lg px-2 py-1">
+                  <input
+                    type="number"
+                    step="0.1"
+                    placeholder="Min"
+                    value={minWeight}
+                    onChange={e => {
+                      setMinWeight(e.target.value);
+                      setCurrentPage(1);
+                    }}
+                    className="w-10 bg-transparent text-right font-mono text-xs font-bold text-slate-800 focus:outline-none"
+                  />
+                  <span className="text-slate-400 mx-1">-</span>
+                  <input
+                    type="number"
+                    step="0.1"
+                    placeholder="Max"
+                    value={maxWeight}
+                    onChange={e => {
+                      setMaxWeight(e.target.value);
+                      setCurrentPage(1);
+                    }}
+                    className="w-10 bg-transparent text-left font-mono text-xs font-bold text-slate-800 focus:outline-none"
+                  />
+                  <span className="text-slate-400 text-[10px] ml-1">ct</span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1.5">
+                <span className="text-slate-500 font-bold uppercase tracking-wider text-[10px]">Price BC:</span>
+                <div className="flex items-center bg-slate-50 border border-slate-200 rounded-lg px-2 py-1">
+                  <input
+                    type="number"
+                    step="100"
+                    placeholder="Min"
+                    value={minPrice}
+                    onChange={e => {
+                      setMinPrice(e.target.value);
+                      setCurrentPage(1);
+                    }}
+                    className="w-14 bg-transparent text-right font-mono text-xs font-bold text-slate-800 focus:outline-none"
+                  />
+                  <span className="text-slate-400 mx-1">-</span>
+                  <input
+                    type="number"
+                    step="100"
+                    placeholder="Max"
+                    value={maxPrice}
+                    onChange={e => {
+                      setMaxPrice(e.target.value);
+                      setCurrentPage(1);
+                    }}
+                    className="w-14 bg-transparent text-left font-mono text-xs font-bold text-slate-800 focus:outline-none"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -551,6 +610,15 @@ export default function DiamondsPage() {
               <span className="text-slate-500 flex items-center gap-1">
                 <Filter className="w-3 h-3" /> Active:
               </span>
+
+              {selectedItemFilter !== 'ALL' && (
+                <button
+                  onClick={() => setSelectedItemFilter('ALL')}
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 border border-slate-200 font-bold"
+                >
+                  Item: {selectedItemFilter} <X className="w-3 h-3" />
+                </button>
+              )}
 
               {selectedShape !== 'ALL' && (
                 <button
@@ -605,7 +673,19 @@ export default function DiamondsPage() {
                   }}
                   className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 border border-slate-200 font-bold"
                 >
-                  Carat: {minWeight || '0'} - {maxWeight || '∞'} ct <X className="w-3 h-3" />
+                  Weight: {minWeight || '0'} - {maxWeight || '∞'} ct <X className="w-3 h-3" />
+                </button>
+              )}
+
+              {(minPrice || maxPrice) && (
+                <button
+                  onClick={() => {
+                    setMinPrice('');
+                    setMaxPrice('');
+                  }}
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold"
+                >
+                  Price BC: {minPrice || '0'} - {maxPrice || '∞'} <X className="w-3 h-3" />
                 </button>
               )}
 
@@ -634,17 +714,17 @@ export default function DiamondsPage() {
             <table className="w-full text-left border-collapse whitespace-nowrap">
               <thead>
                 <tr className="bg-slate-50/90 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500 font-mono sticky top-0 z-10">
-                  <th className="px-3 py-3">TAG NUMBER</th>
+                  <th className="px-3 py-3">TAG NO</th>
                   <th className="px-3 py-3">ITEM</th>
-                  <th className="px-3 py-3">CERTIFICATE NO</th>
                   <th className="px-3 py-3">DESCRIPTION</th>
                   <th className="px-2.5 py-3">BRANCH</th>
-                  <th className="px-2.5 py-3 text-right">CARAT</th>
-                  <th className="px-2.5 py-3 text-center">CLARITY</th>
+                  <th className="px-3 py-3">CERTIFICATE NO</th>
+                  <th className="px-2.5 py-3 text-right">WEIGHT</th>
                   <th className="px-2.5 py-3">SHAPE</th>
+                  <th className="px-2.5 py-3 text-center">CLARITY</th>
                   <th className="px-2 py-3 text-center">COLOUR</th>
                   <th className="px-3 py-3 text-right bg-slate-100/60 font-bold text-emerald-900">
-                    TAG PRICE
+                    TAG PRICE BC
                   </th>
                   <th className="px-3 py-3 text-right">
                     HOLD / STATUS
@@ -667,61 +747,61 @@ export default function DiamondsPage() {
                         item.holdInfo ? 'bg-amber-50/40 hover:bg-amber-50/70' : 'hover:bg-slate-50/80'
                       }`}
                     >
-                      {/* 1. Tag Number */}
-                      <td className="px-2.5 py-3 font-mono font-bold text-[#0f172a]">
+                      {/* 1. TAG NO */}
+                      <td className="px-3 py-3 font-mono font-bold text-[#0f172a]">
                         <div className="flex items-center gap-1.5">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#065f46]"></span>
                           {item.tagNo}
                         </div>
                       </td>
 
-                      {/* 2. Item */}
-                      <td className="px-2.5 py-3 font-semibold text-slate-900 max-w-[135px] truncate">
+                      {/* 2. ITEM */}
+                      <td className="px-3 py-3 font-semibold text-slate-900 max-w-[140px] truncate">
                         {item.item}
                       </td>
 
-                      {/* 3. Certificate Number */}
-                      <td className="px-2.5 py-3 font-mono text-slate-600 font-medium">
-                        {item.certificateNo}
-                      </td>
-
-                      {/* 4. Description */}
-                      <td className="px-2.5 py-3 text-slate-600 max-w-[135px] truncate font-sans">
+                      {/* 3. DESCRIPTION */}
+                      <td className="px-3 py-3 text-slate-600 max-w-[150px] truncate font-sans">
                         {item.description}
                       </td>
 
-                      {/* 5. Branch */}
+                      {/* 4. BRANCH */}
                       <td className="px-2.5 py-3">
                         <Badge variant="emerald">
                           {item.branch}
                         </Badge>
                       </td>
 
-                      {/* 6. Carat */}
+                      {/* 5. CERTIFICATE NO */}
+                      <td className="px-3 py-3 font-mono text-slate-600 font-medium">
+                        {item.certificateNo}
+                      </td>
+
+                      {/* 6. WEIGHT */}
                       <td className="px-2.5 py-3 font-mono font-bold text-right text-slate-900">
                         {formatNumber(item.carat, 2)} <span className="text-[10px] font-normal text-slate-400">ct</span>
                       </td>
 
-                      {/* 7. Clarity */}
+                      {/* 7. SHAPE */}
+                      <td className="px-2.5 py-3 font-medium text-slate-800">
+                        {item.shape}
+                      </td>
+
+                      {/* 8. CLARITY */}
                       <td className="px-2.5 py-3 text-center font-mono font-bold text-slate-700">
                         <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[11px]">
                           {item.clarity}
                         </span>
                       </td>
 
-                      {/* 8. Shape */}
-                      <td className="px-2.5 py-3 font-medium text-slate-800">
-                        {item.shape}
-                      </td>
-
-                      {/* 9. Colour */}
-                      <td className="px-2.5 py-3 text-center font-mono font-bold text-[#065f46]">
+                      {/* 9. COLOUR */}
+                      <td className="px-2 py-3 text-center font-mono font-bold text-[#065f46]">
                         {item.colour}
                       </td>
 
-                      {/* 10. Tag Price (Distinct, Prominent, Never Cut Off) */}
+                      {/* 10. TAG PRICE BC */}
                       <td className="px-3 py-3 font-mono font-bold text-right text-emerald-800 bg-emerald-50/20">
-                        <span className="px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-xs shadow-xs">
+                        <span className="px-2 py-1 rounded-md bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-xs shadow-xs">
                           {formatUsd(item.tagPrice)}
                         </span>
                       </td>

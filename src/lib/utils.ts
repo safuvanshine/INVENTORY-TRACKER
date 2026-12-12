@@ -135,69 +135,57 @@ export function downloadExcelGoldTemplate() {
 export function downloadExcelDiamondTemplate() {
   const data = [
     {
-      'TAG NUMBER': 'DIA-9124',
+      'TAG NO': 'DIA-9124',
       'ITEM': 'Diamond Solitaire Ring',
-      'CERTIFICATE NUMBER': 'GIA-64291882',
       'DESCRIPTION': 'Natural Round Brilliant Triple Ex Cut',
       'BRANCH': 'HO',
-      'CARAT': 3.20,
-      'CLARITY': 'VVS1',
+      'CERTIFICATE NO': 'GIA-64291882',
+      'WEIGHT': 3.20,
       'SHAPE': 'Round Brilliant',
+      'CLARITY': 'VVS1',
       'COLOUR': 'D',
-      'TAG PRICE': 124500
+      'Tag Price BC': 124500
     },
     {
-      'TAG NUMBER': 'DIA-8321',
+      'TAG NO': 'DIA-8321',
       'ITEM': 'Emerald Cut Diamond',
-      'CERTIFICATE NUMBER': 'IGI-LG5882910',
       'DESCRIPTION': 'Lab Grown CVD Certified Zero Fluorescence',
       'BRANCH': 'S1',
-      'CARAT': 5.05,
-      'CLARITY': 'VVS2',
+      'CERTIFICATE NO': 'IGI-LG5882910',
+      'WEIGHT': 5.05,
       'SHAPE': 'Emerald Cut',
+      'CLARITY': 'VVS2',
       'COLOUR': 'E',
-      'TAG PRICE': 22000
+      'Tag Price BC': 22000
     },
     {
-      'TAG NUMBER': 'DIA-7742',
-      'ITEM': 'Oval Diamond Pendant',
-      'CERTIFICATE NUMBER': 'GIA-22190844',
-      'DESCRIPTION': 'Internally Flawless Rare Natural Oval',
+      'TAG NO': 'DIA-7402',
+      'ITEM': 'Pear Shaped Solitaire',
+      'DESCRIPTION': 'Natural Investment Pear Shape Certified',
       'BRANCH': 'S2',
-      'CARAT': 1.50,
-      'CLARITY': 'IF',
-      'SHAPE': 'Oval',
-      'COLOUR': 'D',
-      'TAG PRICE': 18200
-    },
-    {
-      'TAG NUMBER': 'DIA-6511',
-      'ITEM': 'Pear Cut Diamond Specimen',
-      'CERTIFICATE NUMBER': 'GIA-11983021',
-      'DESCRIPTION': 'Flawless High Fire Collector Diamond',
-      'BRANCH': 'S3',
-      'CARAT': 4.12,
-      'CLARITY': 'FL',
+      'CERTIFICATE NO': 'GIA-99104218',
+      'WEIGHT': 2.15,
       'SHAPE': 'Pear',
+      'CLARITY': 'IF',
       'COLOUR': 'D',
-      'TAG PRICE': 210000
+      'Tag Price BC': 68400
     }
   ];
 
   const worksheet = XLSX.utils.json_to_sheet(data);
 
-  // Formatting exact column widths
+  // Formatting exact column widths matching user format
   worksheet['!cols'] = [
-    { wch: 16 }, // 1. TAG NUMBER
-    { wch: 26 }, // 2. ITEM
-    { wch: 22 }, // 3. CERTIFICATE NUMBER
-    { wch: 40 }, // 4. DESCRIPTION
-    { wch: 24 }, // 5. BRANCH
-    { wch: 12 }, // 6. CARAT
-    { wch: 12 }, // 7. CLARITY
-    { wch: 18 }, // 8. SHAPE
-    { wch: 12 }, // 9. COLOUR
-    { wch: 16 }  // 10. TAG PRICE
+    { wch: 15 }, // TAG NO
+    { wch: 24 }, // ITEM
+    { wch: 36 }, // DESCRIPTION
+    { wch: 12 }, // BRANCH
+    { wch: 20 }, // CERTIFICATE NO
+    { wch: 12 }, // WEIGHT
+    { wch: 16 }, // SHAPE
+    { wch: 12 }, // CLARITY
+    { wch: 12 }, // COLOUR
+    { wch: 16 }  // Tag Price BC
   ];
 
   const workbook = XLSX.utils.book_new();

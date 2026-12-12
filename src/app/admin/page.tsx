@@ -1159,7 +1159,7 @@ export default function AdminPage() {
                       Diamond Manifest Ingestion
                     </span>
                     <span className="text-[10px] text-slate-400 font-mono mt-0.5 block">
-                      10 Columns: TAG, ITEM, CERT, DESC, BRANCH, CARAT, CLARITY, SHAPE, COLOUR, PRICE
+                      10 Columns: TAG NO, ITEM, DESCRIPTION, BRANCH, CERTIFICATE NO, WEIGHT, SHAPE, CLARITY, COLOUR, Tag Price BC
                     </span>
                   </div>
                   <button
@@ -1904,16 +1904,16 @@ export default function AdminPage() {
                           )}
                         </button>
                       </th>
-                      <th className="px-4 py-3.5">1. TAG NUMBER</th>
-                      <th className="px-4 py-3.5">2. ITEM</th>
-                      <th className="px-4 py-3.5">3. CERT NO</th>
-                      <th className="px-4 py-3.5">4. DESCRIPTION</th>
-                      <th className="px-4 py-3.5">5. BRANCH</th>
-                      <th className="px-4 py-3.5 text-right">6. CARAT</th>
-                      <th className="px-4 py-3.5 text-center">7. CLARITY</th>
-                      <th className="px-4 py-3.5">8. SHAPE</th>
-                      <th className="px-4 py-3.5 text-center">9. COLOUR</th>
-                      <th className="px-4 py-3.5 text-right">10. TAG PRICE</th>
+                      <th className="px-3 py-3.5">TAG NO</th>
+                      <th className="px-3 py-3.5">ITEM</th>
+                      <th className="px-3 py-3.5">DESCRIPTION</th>
+                      <th className="px-3 py-3.5">BRANCH</th>
+                      <th className="px-3 py-3.5">CERTIFICATE NO</th>
+                      <th className="px-3 py-3.5 text-right">WEIGHT</th>
+                      <th className="px-3 py-3.5">SHAPE</th>
+                      <th className="px-3 py-3.5 text-center">CLARITY</th>
+                      <th className="px-3 py-3.5 text-center">COLOUR</th>
+                      <th className="px-3 py-3.5 text-right">TAG PRICE BC</th>
                       <th className="px-4 py-3.5 text-right">ACTIONS</th>
                     </tr>
                   </thead>
@@ -1952,28 +1952,28 @@ export default function AdminPage() {
                                 {item.tagNo}
                               </div>
                             </td>
-                            <td className="px-4 py-3 font-sans font-semibold text-slate-900 max-w-[160px] truncate">
+                            <td className="px-3 py-3 font-sans font-semibold text-slate-900 max-w-[150px] truncate">
                               {item.item}
                             </td>
-                            <td className="px-4 py-3 text-slate-500 text-[11px]">
-                              {item.certificateNo}
-                            </td>
-                            <td className="px-4 py-3 text-slate-500 max-w-[180px] truncate font-sans">
+                            <td className="px-3 py-3 text-slate-500 max-w-[170px] truncate font-sans">
                               {item.description}
                             </td>
-                            <td className="px-4 py-3 text-slate-600 max-w-[140px] truncate">
+                            <td className="px-3 py-3 text-slate-600 max-w-[120px] truncate">
                               {item.branch}
                             </td>
-                            <td className="px-4 py-3 text-right font-bold text-slate-900">
+                            <td className="px-3 py-3 text-slate-500 text-[11px]">
+                              {item.certificateNo}
+                            </td>
+                            <td className="px-3 py-3 text-right font-bold text-slate-900">
                               {formatNumber(item.carat, 2)} <span className="text-[10px] font-normal text-slate-400">ct</span>
                             </td>
-                            <td className="px-4 py-3 text-center">
+                            <td className="px-3 py-3 text-slate-700 font-medium">
+                              {item.shape}
+                            </td>
+                            <td className="px-3 py-3 text-center">
                               <span className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] font-bold text-slate-700">
                                 {item.clarity}
                               </span>
-                            </td>
-                            <td className="px-4 py-3 text-slate-700 font-medium">
-                              {item.shape}
                             </td>
                             <td className="px-4 py-3 text-center font-bold text-emerald-800">
                               {item.colour}
