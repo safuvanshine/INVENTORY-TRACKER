@@ -9,6 +9,7 @@ import { LoginGate } from '@/components/auth/LoginGate';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { TopHeader } from '@/components/layout/TopHeader';
 import { ToastContainer } from '@/components/ui/ToastContainer';
+import { MobileRotateHint } from '@/components/ui/MobileRotateHint';
 import { AIAssistantModal } from '@/components/ai/AIAssistantModal';
 
 export const metadata: Metadata = {
@@ -68,6 +69,9 @@ export default function RootLayout({
 
                 {/* iPhone iOS Liquid Glass Bottom Tab Pill (mobile only) */}
                 <BottomTabBar />
+
+                {/* Transient English Mobile Landscape Tip (appears briefly & auto-dismisses) */}
+                <MobileRotateHint />
 
                 {/* Built-in SHINE AI Copilot & Assistant */}
                 <AIAssistantModal />

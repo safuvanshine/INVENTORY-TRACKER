@@ -35,10 +35,10 @@ export function TopHeader() {
   return (
     <div className="relative z-40 px-2.5 sm:px-3 md:px-5 pt-[calc(env(safe-area-inset-top,0px)+0.5rem)] md:pt-[calc(env(safe-area-inset-top,0px)+0.75rem)]">
       <header className="min-h-12 md:min-h-14 w-full rounded-[20px] md:rounded-[24px] ios-liquid-glass flex items-center justify-between gap-1.5 sm:gap-2.5 px-2.5 sm:px-4 md:px-5 py-1.5 md:py-2">
-        {/* Mobile Brand Logo (Compact & Crystal Clear on 360px-430px screens) */}
+        {/* Mobile Brand Logo */}
         <div className="flex items-center md:hidden shrink-0">
           <Link href="/gold" className="flex items-center gap-1.5 shrink-0">
-            <div className="relative w-9 h-9 shrink-0">
+            <div className="relative w-8 h-8 sm:w-9 sm:h-9 shrink-0">
               <Image
                 src="/shine-brand-logo.png"
                 alt="Shine Gold & Diamonds"
@@ -49,10 +49,10 @@ export function TopHeader() {
               />
             </div>
             <div className="flex flex-col leading-none">
-              <span className="text-[13px] font-extrabold tracking-[0.12em] text-[#7d1128] font-headline">
+              <span className="text-[12.5px] sm:text-[13px] font-extrabold tracking-[0.11em] text-[#7d1128] font-headline">
                 SHINE
               </span>
-              <span className="text-[7px] font-bold tracking-[0.08em] text-[#9c7822] uppercase mt-0.5 hidden min-[370px]:block">
+              <span className="text-[6.5px] font-bold tracking-[0.06em] text-[#9c7822] uppercase mt-0.5 hidden min-[400px]:block">
                 Gold &amp; Diamonds
               </span>
             </div>
@@ -81,8 +81,8 @@ export function TopHeader() {
           </div>
         </div>
 
-        {/* Right Controls (Zero overflow on mobile!) */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 md:gap-3.5 ml-auto min-w-0">
+        {/* Right Controls */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 md:gap-3 ml-auto min-w-0">
           {/* Ask RUBY AI Assistant Quick Trigger */}
           <button
             type="button"
@@ -91,9 +91,9 @@ export function TopHeader() {
                 window.dispatchEvent(new CustomEvent('open-ai-assistant'));
               }
             }}
-            className="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full bg-[#0f172a] hover:bg-slate-800 text-[#fed65b] border border-rose-500/40 hover:border-rose-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_4px_12px_rgba(15,23,42,0.18)] text-[11px] sm:text-xs font-bold font-headline transition-all shrink-0 cursor-pointer"
+            className="flex items-center gap-1 px-2 sm:px-3.5 py-1.5 rounded-full bg-[#0f172a] hover:bg-slate-800 text-[#fed65b] border border-rose-500/40 hover:border-rose-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_4px_12px_rgba(15,23,42,0.18)] text-[10.5px] sm:text-xs font-bold font-headline transition-all shrink-0 cursor-pointer"
           >
-            <Gem className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+            <Gem className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-rose-400 shrink-0" />
             <span className="text-white">
               <span className="hidden sm:inline">Ask </span>
               <span className="text-rose-400">RUBY</span>
@@ -107,7 +107,7 @@ export function TopHeader() {
             <span className="font-bold font-mono">${goldSpotPrice.toFixed(2)}/g</span>
           </div>
 
-          {/* Global Branch Selector Dropdown (Compact on Mobile, Full on Desktop) */}
+          {/* Global Branch Selector Dropdown */}
           <div className="relative flex items-center shrink-0">
             <div className="flex items-center gap-1 pl-2 sm:pl-3 pr-1 sm:pr-2 py-1.5 rounded-full ios-liquid-pill hover:bg-white text-xs font-medium text-slate-800 transition-colors cursor-pointer">
               <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-600 shrink-0" />
@@ -115,9 +115,9 @@ export function TopHeader() {
                 value={selectedBranch}
                 onChange={e => setSelectedBranch(e.target.value)}
                 aria-label="Filter active vault location"
-                className="bg-transparent border-none text-[11px] sm:text-xs font-semibold text-slate-800 focus:outline-none cursor-pointer max-w-[68px] sm:max-w-[140px] md:max-w-none truncate"
+                className="bg-transparent border-none text-[11px] sm:text-xs font-semibold text-slate-800 focus:outline-none cursor-pointer max-w-[52px] sm:max-w-[140px] md:max-w-none truncate"
               >
-                <option value="All Branches">All (14)</option>
+                <option value="All Branches">All</option>
                 {branches.map(b => (
                   <option key={b.id} value={b.name}>
                     {b.name}
@@ -127,7 +127,7 @@ export function TopHeader() {
             </div>
           </div>
 
-          {/* Notification Bell with Mobile-Safe Full-Width Sheet & Desktop Popover */}
+          {/* Notification Bell */}
           <div className="relative shrink-0">
             <button
               onClick={() => setShowAlertMenu(!showAlertMenu)}
@@ -223,12 +223,12 @@ export function TopHeader() {
             )}
           </div>
 
-          {/* User Profile pill with Logout */}
+          {/* User Profile & Clearly Visible Logout Button on Both Mobile & Desktop */}
           {currentUser && (
-            <div className="flex items-center gap-1 sm:gap-2 pl-1.5 sm:pl-3 border-l border-slate-200/70 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 pl-1.5 sm:pl-3 border-l border-slate-200/70 shrink-0">
               <div
                 title={`${currentUser.name} (${currentUser.branch})`}
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#0f172a] text-[#fed65b] flex items-center justify-center text-[10px] sm:text-xs font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_2px_8px_rgba(15,23,42,0.18)] ring-2 ring-white"
+                className="hidden sm:flex w-8 h-8 rounded-full bg-[#0f172a] text-[#fed65b] items-center justify-center text-xs font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_2px_8px_rgba(15,23,42,0.18)] ring-2 ring-white"
               >
                 {currentUser.initials || currentUser.name.slice(0, 2).toUpperCase()}
               </div>
@@ -247,12 +247,15 @@ export function TopHeader() {
                 </p>
                 <p className="text-[10px] text-slate-500 font-mono">Branch: {currentUser.branch}</p>
               </div>
+
+              {/* Unmistakable Red Logout Pill on Mobile & Desktop */}
               <button
                 onClick={logout}
-                title="Sign Out / Lock Vault"
-                className="p-1.5 rounded-full text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                title="Logout / Lock Vault"
+                className="px-2.5 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 hover:text-rose-700 text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer shrink-0 shadow-2xs"
               >
-                <LogOut className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <LogOut className="w-3.5 h-3.5 shrink-0" />
+                <span>Logout</span>
               </button>
             </div>
           )}
