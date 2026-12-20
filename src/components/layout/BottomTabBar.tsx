@@ -38,7 +38,7 @@ export function BottomTabBar() {
       initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
       animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="md:hidden fixed bottom-3 inset-x-3.5 z-50 rounded-[30px] ios-liquid-glass pb-safe shadow-[0_14px_36px_rgba(15,23,42,0.14)]"
+      className="md:hidden fixed bottom-2.5 inset-x-3 z-50 rounded-[28px] ios-liquid-glass !bg-white/88 pb-safe shadow-[0_14px_36px_rgba(15,23,42,0.16)]"
       aria-label="Main navigation"
     >
       <div className="flex items-stretch justify-around px-1.5 pt-1.5 pb-1">

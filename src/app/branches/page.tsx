@@ -496,7 +496,7 @@ export default function BranchesPage() {
     <div className="flex flex-col min-h-screen bg-[#f7f9fb]">
       <LiveTicker mode="all" />
 
-      <main className="p-4 sm:p-6 md:p-8 max-w-[1600px] mx-auto w-full flex-1 flex flex-col gap-6">
+      <main className="p-3.5 sm:p-5 md:p-6 w-full flex-1 flex flex-col gap-4 md:gap-6">
         {/* ===== INCOMING STOCK TRANSFERS WAITING FOR ACCEPTANCE ===== */}
         {(() => {
           const branchCode = extractBranchCode(selectedBranchKey);
@@ -590,7 +590,7 @@ export default function BranchesPage() {
         })()}
 
         {/* Page Header & Synchronized Branch Filter Chips */}
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm flex flex-col gap-4">
+        <div className="bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 shadow-sm flex flex-col gap-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-1">
@@ -712,7 +712,7 @@ export default function BranchesPage() {
         </div>
 
         {/* ===== VERIFY MY STOCK MAIN SECTION ===== */}
-        <section className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-sm">
+        <section className="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-6 shadow-sm">
           {/* Header row with branch selector */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-6">
             <div>
@@ -794,19 +794,19 @@ export default function BranchesPage() {
             {/* GOLD CARD */}
             <div
               onClick={() => setActiveCategory('gold')}
-              className={`bg-white rounded-xl p-5 sm:p-6 flex items-center justify-between cursor-pointer transition-all duration-200 border-2 shadow-sm ${
+              className={`bg-white rounded-xl p-3.5 sm:p-6 flex items-center justify-between gap-2 cursor-pointer transition-all duration-200 border-2 shadow-sm ${
                 activeCategory === 'gold'
                   ? 'border-[#d4af37] border-l-8 ring-4 ring-[#fed65b]/20 shadow-md bg-amber-50/20'
                   : 'border-slate-200 hover:border-slate-300 opacity-85 hover:opacity-100'
               }`}
             >
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-xl bg-[#fed65b] text-[#735c00] flex items-center justify-center shadow-sm">
-                  <Layers className="w-7 h-7" />
+                <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl shrink-0 bg-[#fed65b] text-[#735c00] flex items-center justify-center shadow-sm">
+                  <Layers className="w-5 h-5 sm:w-7 sm:h-7" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h4 className="font-headline font-bold text-xl text-slate-900">GOLD</h4>
+                    <h4 className="font-headline font-bold text-base sm:text-xl text-slate-900">GOLD</h4>
                     {activeCategory === 'gold' && (
                       <span className="px-2 py-0.5 rounded-full bg-[#d4af37] text-slate-950 text-[10px] font-mono font-bold">
                         SELECTED
@@ -823,7 +823,7 @@ export default function BranchesPage() {
                 <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#735c00]">
                   Total Gold Stock
                 </p>
-                <p className="text-2xl sm:text-3xl font-bold font-headline text-slate-900">
+                <p className="text-lg sm:text-3xl font-bold font-headline text-slate-900">
                   {formatNumber(branchGoldTotalKg, 2)}{' '}
                   <span className="text-xs font-normal text-slate-400 font-mono">g</span>
                 </p>
@@ -836,19 +836,19 @@ export default function BranchesPage() {
             {/* DIAMOND CARD */}
             <div
               onClick={() => setActiveCategory('diamonds')}
-              className={`bg-white rounded-xl p-5 sm:p-6 flex items-center justify-between cursor-pointer transition-all duration-200 border-2 shadow-sm ${
+              className={`bg-white rounded-xl p-3.5 sm:p-6 flex items-center justify-between gap-2 cursor-pointer transition-all duration-200 border-2 shadow-sm ${
                 activeCategory === 'diamonds'
                   ? 'border-emerald-600 border-l-8 ring-4 ring-emerald-500/20 shadow-md bg-emerald-50/20'
                   : 'border-slate-200 hover:border-slate-300 opacity-85 hover:opacity-100'
               }`}
             >
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-xl bg-[#065f46] text-white flex items-center justify-center shadow-sm">
-                  <Gem className="w-7 h-7" />
+                <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl shrink-0 bg-[#065f46] text-white flex items-center justify-center shadow-sm">
+                  <Gem className="w-5 h-5 sm:w-7 sm:h-7" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h4 className="font-headline font-bold text-xl text-slate-900">Diamond</h4>
+                    <h4 className="font-headline font-bold text-base sm:text-xl text-slate-900">Diamond</h4>
                     {activeCategory === 'diamonds' && (
                       <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-mono font-bold">
                         SELECTED
@@ -865,7 +865,7 @@ export default function BranchesPage() {
                 <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-700">
                   Total Diamond Stock
                 </p>
-                <p className="text-2xl sm:text-3xl font-bold font-headline text-slate-900">
+                <p className="text-lg sm:text-3xl font-bold font-headline text-slate-900">
                   {formatNumber(branchDiamondTotalCt, 2)}{' '}
                   <span className="text-xs font-normal text-slate-400 font-mono">ct</span>
                 </p>
@@ -944,7 +944,7 @@ export default function BranchesPage() {
                 {/* ======================================================== */}
                 {/* LEFT BOX: PENDING STOCK (Criteria-based from Excel/Data) */}
                 {/* ======================================================== */}
-                <div className="bg-white rounded-xl border-2 border-slate-200 overflow-hidden shadow-sm flex flex-col h-[680px]">
+                <div className="order-2 lg:order-1 bg-white rounded-xl border-2 border-slate-200 overflow-hidden shadow-sm flex flex-col h-[460px] lg:h-[680px]">
                   {/* Left Box Header */}
                   <div className="flex-shrink-0 p-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
@@ -1117,7 +1117,7 @@ export default function BranchesPage() {
                 {/* ======================================================== */}
                 {/* RIGHT BOX: SCANNING / TYPING & SCANNED STOCK (EQUAL SIZE)*/}
                 {/* ======================================================== */}
-                <div className="bg-white rounded-xl border-2 border-slate-200 overflow-hidden shadow-sm flex flex-col h-[680px]">
+                <div className="order-1 lg:order-2 bg-white rounded-xl border-2 border-slate-200 overflow-hidden shadow-sm flex flex-col h-[460px] lg:h-[680px]">
                   {/* Right Box Header */}
                   <div className="flex-shrink-0 p-4 bg-slate-50 border-b border-slate-200">
                     <div className="flex items-center justify-between">
@@ -1148,7 +1148,7 @@ export default function BranchesPage() {
                         value={verifierName}
                         onChange={e => handleVerifierChange(e.target.value)}
                         placeholder="Enter auditor name..."
-                        className="bg-white border border-slate-300 rounded-md px-3 py-1 text-xs font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 w-48 shadow-sm"
+                        className="bg-white border border-slate-300 rounded-md px-3 py-1 text-xs font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 flex-1 sm:flex-initial sm:w-48 min-w-0 shadow-sm"
                       />
                     </div>
 
@@ -1163,7 +1163,6 @@ export default function BranchesPage() {
                           onChange={e => setScanInput(e.target.value)}
                           placeholder="Scan Barcode or Type Tag No (e.g. SWGBR000082)..."
                           className="w-full bg-white border-2 border-slate-900 rounded-lg pl-10 pr-24 py-2.5 text-xs font-mono font-bold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#d4af37] shadow-inner"
-                          autoFocus
                         />
                         <button
                           type="submit"

@@ -436,7 +436,7 @@ export default function AdminPage() {
     <div className="flex flex-col min-h-screen bg-[#f7f9fb]">
       <LiveTicker mode="all" />
 
-      <main className="p-6 md:p-8 max-w-7xl mx-auto w-full flex-1 flex flex-col gap-8">
+      <main className="p-3.5 sm:p-5 md:p-6 w-full flex-1 flex flex-col gap-4 md:gap-6">
         {/* Page Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200/80 pb-6">
           <div>
@@ -490,11 +490,11 @@ export default function AdminPage() {
         </div>
 
         {/* ===== 6 ORGANIZED ADMIN NAVIGATION TABS ===== */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-1.5 shadow-xs grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5">
+        <div className="bg-white border border-slate-200 rounded-2xl p-1.5 shadow-xs grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1 sm:gap-1.5">
           <button
             type="button"
             onClick={() => setAdminSectionTab('inventory')}
-            className={`py-3 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+            className={`py-2.5 px-2 sm:py-3 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 sm:gap-1.5 transition-all cursor-pointer ${
               adminSectionTab === 'inventory'
                 ? 'bg-[#0f172a] text-[#fed65b] shadow-sm'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -514,7 +514,7 @@ export default function AdminPage() {
           <button
             type="button"
             onClick={() => setAdminSectionTab('sold')}
-            className={`py-3 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+            className={`py-2.5 px-2 sm:py-3 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 sm:gap-1.5 transition-all cursor-pointer ${
               adminSectionTab === 'sold'
                 ? 'bg-[#0f172a] text-[#fed65b] shadow-sm'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -538,7 +538,7 @@ export default function AdminPage() {
           <button
             type="button"
             onClick={() => setAdminSectionTab('holds')}
-            className={`py-3 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+            className={`py-2.5 px-2 sm:py-3 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 sm:gap-1.5 transition-all cursor-pointer ${
               adminSectionTab === 'holds'
                 ? 'bg-[#0f172a] text-[#fed65b] shadow-sm'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -562,7 +562,7 @@ export default function AdminPage() {
           <button
             type="button"
             onClick={() => setAdminSectionTab('verifications')}
-            className={`py-3 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+            className={`py-2.5 px-2 sm:py-3 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 sm:gap-1.5 transition-all cursor-pointer ${
               adminSectionTab === 'verifications'
                 ? 'bg-[#0f172a] text-[#fed65b] shadow-sm'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -586,7 +586,7 @@ export default function AdminPage() {
           <button
             type="button"
             onClick={() => setAdminSectionTab('users')}
-            className={`py-3 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+            className={`py-2.5 px-2 sm:py-3 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 sm:gap-1.5 transition-all cursor-pointer ${
               adminSectionTab === 'users'
                 ? 'bg-[#0f172a] text-[#fed65b] shadow-sm'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -606,7 +606,7 @@ export default function AdminPage() {
           <button
             type="button"
             onClick={() => setAdminSectionTab('alerts')}
-            className={`py-3 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+            className={`py-2.5 px-2 sm:py-3 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 sm:gap-1.5 transition-all cursor-pointer ${
               adminSectionTab === 'alerts'
                 ? 'bg-[#0f172a] text-[#fed65b] shadow-sm'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'

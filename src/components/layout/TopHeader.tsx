@@ -7,7 +7,6 @@ import {
   MapPin,
   Sparkles,
   X,
-  Menu,
   Gem,
   LogOut
 } from 'lucide-react';
@@ -25,65 +24,42 @@ export function TopHeader() {
     branches,
     alerts,
     dismissAlert,
-    goldSpotPrice,
-    goldItems,
-    diamondItems
+    goldSpotPrice
   } = useInventory();
   const { currentUser, logout, isAdmin } = useAuth();
 
   const [showAlertMenu, setShowAlertMenu] = useState(false);
-  const [showMobileMenu, setShowMobileMenu] = useState(false);
 
   const unreadAlertsCount = alerts.filter(a => !a.read).length;
 
-  const incomingTransfersCount = React.useMemo(() => {
-    const userBranch = (currentUser?.branch || '').trim().toUpperCase();
-    const matchTransfer = (toBranch?: string) => {
-      if (!toBranch) return false;
-      if (isAdmin) return true;
-      return toBranch.trim().toUpperCase() === userBranch;
-    };
-    const g = goldItems.filter(i => i.transferInfo && matchTransfer(i.transferInfo.toBranch)).length;
-    const d = diamondItems.filter(i => i.transferInfo && matchTransfer(i.transferInfo.toBranch)).length;
-    return g + d;
-  }, [goldItems, diamondItems, currentUser, isAdmin]);
-
   return (
-    <div className="relative z-40 px-3 md:px-5 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)]">
-      <header className="min-h-14 w-full rounded-[24px] ios-liquid-glass flex items-center justify-between px-3.5 sm:px-5 py-2">
-        {/* Mobile Brand Logo */}
-        <div className="flex items-center gap-3 md:hidden">
-          <button
-            onClick={() => setShowMobileMenu(!showMobileMenu)}
-            className={`hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 relative ${
-              incomingTransfersCount > 0 ? 'ring-2 ring-red-500 bg-red-50 text-red-700' : ''
-            }`}
-          >
-            <Menu className="w-5 h-5" />
-          </button>
-          <Link href="/gold" className="flex items-center gap-2 shrink-0">
-            <div className="relative w-11 h-11 shrink-0">
+    <div className="relative z-40 px-2.5 sm:px-3 md:px-5 pt-[calc(env(safe-area-inset-top,0px)+0.5rem)] md:pt-[calc(env(safe-area-inset-top,0px)+0.75rem)]">
+      <header className="min-h-12 md:min-h-14 w-full rounded-[20px] md:rounded-[24px] ios-liquid-glass flex items-center justify-between gap-1.5 sm:gap-2.5 px-2.5 sm:px-4 md:px-5 py-1.5 md:py-2">
+        {/* Mobile Brand Logo (Compact & Crystal Clear on 360px-430px screens) */}
+        <div className="flex items-center md:hidden shrink-0">
+          <Link href="/gold" className="flex items-center gap-1.5 shrink-0">
+            <div className="relative w-9 h-9 shrink-0">
               <Image
                 src="/shine-brand-logo.png"
                 alt="Shine Gold & Diamonds"
                 fill
                 priority
-                sizes="44px"
+                sizes="36px"
                 className="object-contain"
               />
             </div>
             <div className="flex flex-col leading-none">
-              <span className="text-[14px] font-extrabold tracking-[0.14em] text-[#7d1128] font-headline">
+              <span className="text-[13px] font-extrabold tracking-[0.12em] text-[#7d1128] font-headline">
                 SHINE
               </span>
-              <span className="text-[8px] font-bold tracking-[0.12em] text-[#9c7822] uppercase mt-0.5">
+              <span className="text-[7px] font-bold tracking-[0.08em] text-[#9c7822] uppercase mt-0.5 hidden min-[370px]:block">
                 Gold &amp; Diamonds
               </span>
             </div>
           </Link>
         </div>
 
-        {/* Global Search Bar (iOS Liquid Glass Capsule) */}
+        {/* Global Search Bar (Desktop) */}
         <div className="hidden md:flex flex-1 items-center max-w-md">
           <div className="relative w-full group">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#0f172a] transition-colors" />
@@ -105,8 +81,8 @@ export function TopHeader() {
           </div>
         </div>
 
-        {/* Center / Right controls */}
-        <div className="flex items-center gap-2.5 md:gap-3.5 ml-auto">
+        {/* Right Controls (Zero overflow on mobile!) */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 md:gap-3.5 ml-auto min-w-0">
           {/* Ask RUBY AI Assistant Quick Trigger */}
           <button
             type="button"
@@ -115,60 +91,61 @@ export function TopHeader() {
                 window.dispatchEvent(new CustomEvent('open-ai-assistant'));
               }
             }}
-            className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0f172a] hover:bg-slate-800 text-[#fed65b] border border-rose-500/40 hover:border-rose-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_4px_12px_rgba(15,23,42,0.18)] text-xs font-bold font-headline transition-all hover:scale-105 cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full bg-[#0f172a] hover:bg-slate-800 text-[#fed65b] border border-rose-500/40 hover:border-rose-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_4px_12px_rgba(15,23,42,0.18)] text-[11px] sm:text-xs font-bold font-headline transition-all shrink-0 cursor-pointer"
           >
-            <Gem className="w-3.5 h-3.5 text-rose-400" />
+            <Gem className="w-3.5 h-3.5 text-rose-400 shrink-0" />
             <span className="text-white">
-              Ask <span className="text-rose-400">RUBY</span>
+              <span className="hidden sm:inline">Ask </span>
+              <span className="text-rose-400">RUBY</span>
             </span>
           </button>
 
-          {/* Spot Gold Badge */}
-          <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#fed65b]/25 backdrop-blur-md border border-[#fed65b]/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] text-[#735c00] text-xs font-mono font-medium">
+          {/* Spot Gold Badge (Desktop) */}
+          <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#fed65b]/25 backdrop-blur-md border border-[#fed65b]/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] text-[#735c00] text-xs font-mono font-medium shrink-0">
             <Sparkles className="w-3.5 h-3.5 text-[#d4af37]" />
             <span>Spot AU:</span>
             <span className="font-bold font-mono">${goldSpotPrice.toFixed(2)}/g</span>
           </div>
 
-          {/* Global Branch Selector Dropdown */}
-          <div className="relative flex items-center">
-            <div className="flex items-center gap-1.5 pl-3 pr-2 py-1.5 rounded-full ios-liquid-pill hover:bg-white text-xs font-medium text-slate-800 transition-colors cursor-pointer">
-              <MapPin className="w-3.5 h-3.5 text-slate-600" />
+          {/* Global Branch Selector Dropdown (Compact on Mobile, Full on Desktop) */}
+          <div className="relative flex items-center shrink-0">
+            <div className="flex items-center gap-1 pl-2 sm:pl-3 pr-1 sm:pr-2 py-1.5 rounded-full ios-liquid-pill hover:bg-white text-xs font-medium text-slate-800 transition-colors cursor-pointer">
+              <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-600 shrink-0" />
               <select
                 value={selectedBranch}
                 onChange={e => setSelectedBranch(e.target.value)}
                 aria-label="Filter active vault location"
-                className="bg-transparent border-none text-xs font-semibold text-slate-800 focus:outline-none cursor-pointer pr-1"
+                className="bg-transparent border-none text-[11px] sm:text-xs font-semibold text-slate-800 focus:outline-none cursor-pointer max-w-[68px] sm:max-w-[140px] md:max-w-none truncate"
               >
-                <option value="All Branches">All Branches (14)</option>
+                <option value="All Branches">All (14)</option>
                 {branches.map(b => (
                   <option key={b.id} value={b.name}>
-                    {b.name} ({b.code})
+                    {b.name}
                   </option>
                 ))}
               </select>
             </div>
           </div>
 
-          {/* Notification Bell with iOS Liquid Glass Dropdown */}
-          <div className="relative">
+          {/* Notification Bell with Mobile-Safe Full-Width Sheet & Desktop Popover */}
+          <div className="relative shrink-0">
             <button
               onClick={() => setShowAlertMenu(!showAlertMenu)}
-              className="p-2 rounded-full ios-liquid-pill text-slate-600 hover:bg-white hover:text-slate-900 transition-colors relative cursor-pointer"
+              className="p-1.5 sm:p-2 rounded-full ios-liquid-pill text-slate-600 hover:bg-white hover:text-slate-900 transition-colors relative cursor-pointer"
               title="System Alerts"
             >
-              <Bell className="w-4 h-4" />
+              <Bell className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               {unreadAlertsCount > 0 && (
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full ring-2 ring-white" />
+                <span className="absolute top-1 right-1 w-2 h-2 bg-rose-500 rounded-full ring-2 ring-white" />
               )}
             </button>
 
             {showAlertMenu && (
-              <div className="absolute right-0 mt-3 w-80 sm:w-96 ios-liquid-modal rounded-3xl p-4 z-50 animate-in fade-in zoom-in-95">
+              <div className="fixed inset-x-3 top-[68px] sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-3 sm:w-96 ios-liquid-modal rounded-3xl p-4 z-50 animate-in fade-in zoom-in-95">
                 <div className="flex items-center justify-between border-b border-slate-200/60 pb-3 mb-3">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-900 font-headline">
-                      System Alerts & Tasks
+                      System Alerts &amp; Tasks
                     </span>
                     <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold">
                       {alerts.length}
@@ -176,7 +153,7 @@ export function TopHeader() {
                   </div>
                   <button
                     onClick={() => setShowAlertMenu(false)}
-                    className="text-slate-400 hover:text-slate-600 text-xs"
+                    className="text-slate-400 hover:text-slate-600 text-xs p-1"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -248,8 +225,11 @@ export function TopHeader() {
 
           {/* User Profile pill with Logout */}
           {currentUser && (
-            <div className="flex items-center gap-2 pl-3 border-l border-slate-200/70">
-              <div className="w-8 h-8 rounded-full bg-[#0f172a] text-[#fed65b] flex items-center justify-center text-xs font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_2px_8px_rgba(15,23,42,0.18)] ring-2 ring-white">
+            <div className="flex items-center gap-1 sm:gap-2 pl-1.5 sm:pl-3 border-l border-slate-200/70 shrink-0">
+              <div
+                title={`${currentUser.name} (${currentUser.branch})`}
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#0f172a] text-[#fed65b] flex items-center justify-center text-[10px] sm:text-xs font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_2px_8px_rgba(15,23,42,0.18)] ring-2 ring-white"
+              >
                 {currentUser.initials || currentUser.name.slice(0, 2).toUpperCase()}
               </div>
               <div className="hidden xl:block text-left">
@@ -270,9 +250,9 @@ export function TopHeader() {
               <button
                 onClick={logout}
                 title="Sign Out / Lock Vault"
-                className="p-1.5 rounded-full text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors ml-0.5 cursor-pointer"
+                className="p-1.5 rounded-full text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
               >
-                <LogOut className="w-4 h-4" />
+                <LogOut className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </button>
             </div>
           )}

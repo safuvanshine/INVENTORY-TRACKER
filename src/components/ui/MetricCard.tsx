@@ -33,14 +33,13 @@ function useAnimatedValue(raw: string | number): string | number {
     const target = parseFloat(cleaned);
     const decimals = cleaned.includes('.') ? cleaned.split('.')[1].length : 0;
     const hasCommas = str.includes(',');
-    const duration = 780;
+    const duration = 700;
     const start = performance.now();
     let rafId = 0;
 
     const tick = (now: number) => {
       const elapsed = now - start;
       const t = Math.min(elapsed / duration, 1);
-      // Apple-style quintic ease-out
       const eased = 1 - Math.pow(1 - t, 5);
       const current = target * eased;
 
@@ -93,29 +92,29 @@ export function MetricCard({
 
   return (
     <motion.div
-      whileHover={{ y: -3, scale: 1.006 }}
+      whileHover={{ y: -2, scale: 1.005 }}
       whileTap={{ scale: 0.992 }}
       transition={{ type: 'spring', stiffness: 400, damping: 28, mass: 0.8 }}
       className={cn(
-        'ios-liquid-glass rounded-[22px] p-6 relative overflow-hidden group will-change-transform',
+        'ios-liquid-glass rounded-[18px] sm:rounded-[22px] p-3.5 sm:p-6 relative overflow-hidden group',
         className
       )}
     >
       {/* Decorative ambient bloom */}
       <div
         className={cn(
-          'absolute right-0 top-0 w-36 h-36 rounded-bl-full -mr-10 -mt-10 transition-transform duration-500 pointer-events-none',
+          'absolute right-0 top-0 w-24 h-24 sm:w-36 sm:h-36 rounded-bl-full -mr-8 -mt-8 sm:-mr-10 sm:-mt-10 transition-transform duration-500 pointer-events-none',
           accentBgs[accentColor]
         )}
       />
 
-      <div className="flex justify-between items-start mb-3 relative z-10">
-        <h3 className="text-[11px] font-bold text-slate-500 uppercase tracking-wider font-mono">
+      <div className="flex justify-between items-start gap-2 mb-1.5 sm:mb-3 relative z-10">
+        <h3 className="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wider font-mono leading-tight">
           {title}
         </h3>
         <div
           className={cn(
-            'p-2.5 rounded-xl bg-white/80 border border-white shadow-[inset_0_1px_0_#fff,0_2px_8px_rgba(15,23,42,0.04)] transition-colors',
+            'p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl bg-white/80 border border-white shadow-[inset_0_1px_0_#fff,0_2px_8px_rgba(15,23,42,0.04)] transition-colors shrink-0 [&>svg]:w-4 [&>svg]:h-4 sm:[&>svg]:w-5 sm:[&>svg]:h-5',
             iconColors[accentColor]
           )}
         >
@@ -123,26 +122,30 @@ export function MetricCard({
         </div>
       </div>
 
-      <div className="relative z-10 flex items-baseline gap-2 mt-1">
-        <span className="text-3xl font-bold tracking-tight text-slate-900 font-headline font-tabular">
+      <div className="relative z-10 flex items-baseline gap-1.5 sm:gap-2 mt-0.5 sm:mt-1 flex-wrap">
+        <span className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 font-headline font-tabular">
           {animatedValue}
         </span>
-        {unit && <span className="text-base text-slate-500 font-medium">{unit}</span>}
+        {unit && <span className="text-xs sm:text-base text-slate-500 font-medium">{unit}</span>}
       </div>
 
       {trend && (
-        <div className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-emerald-700 relative z-10">
+        <div className="mt-1.5 sm:mt-3 flex items-center gap-1 text-[10px] sm:text-xs font-semibold text-emerald-700 relative z-10 truncate">
           <span className="inline-block">↑</span>
-          <span>{trend.value}</span>
+          <span className="truncate">{trend.value}</span>
         </div>
       )}
 
       {subtext && !trend && (
-        <div className="mt-3 text-xs text-slate-500 font-medium relative z-10">{subtext}</div>
+        <div className="mt-1.5 sm:mt-3 text-[10px] sm:text-xs text-slate-500 font-medium relative z-10 truncate">
+          {subtext}
+        </div>
       )}
 
       {extraContent && (
-        <div className="mt-3 pt-3 border-t border-slate-200/60 relative z-10">{extraContent}</div>
+        <div className="hidden sm:block mt-3 pt-3 border-t border-slate-200/60 relative z-10">
+          {extraContent}
+        </div>
       )}
     </motion.div>
   );

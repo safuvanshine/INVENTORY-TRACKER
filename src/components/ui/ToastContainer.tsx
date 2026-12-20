@@ -11,12 +11,12 @@ export function ToastContainer() {
   if (!toasts.length) return null;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-md w-full pointer-events-none">
+    <div className="fixed bottom-24 inset-x-3 sm:inset-x-auto sm:bottom-6 sm:right-6 z-50 flex flex-col gap-2 sm:max-w-md sm:w-full pointer-events-none">
       {toasts.map(toast => (
         <div
           key={toast.id}
           className={cn(
-            'pointer-events-auto p-4 rounded-2xl ios-liquid-modal flex items-start gap-3 transform transition-all duration-300 animate-in slide-in-from-right',
+            'pointer-events-auto p-3.5 sm:p-4 rounded-2xl ios-liquid-modal flex items-start gap-3 transform transition-all duration-300 animate-in slide-in-from-bottom sm:slide-in-from-right',
             toast.type === 'success' && 'border-emerald-200 text-slate-800',
             toast.type === 'error' && 'border-rose-200 text-slate-800',
             toast.type === 'info' && 'border-blue-200 text-slate-800'
@@ -27,8 +27,8 @@ export function ToastContainer() {
           {toast.type === 'info' && <Info className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />}
 
           <div className="flex-1 min-w-0">
-            <h4 className="text-sm font-semibold text-slate-900">{toast.title}</h4>
-            <p className="text-xs text-slate-600 mt-0.5">{toast.message}</p>
+            <h4 className="text-xs sm:text-sm font-semibold text-slate-900">{toast.title}</h4>
+            <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5">{toast.message}</p>
           </div>
 
           <button
