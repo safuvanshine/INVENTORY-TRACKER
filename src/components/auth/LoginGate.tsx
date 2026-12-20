@@ -1,10 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useAuth } from '@/context/AuthContext';
 import { Eye, EyeOff, AlertCircle, ShieldCheck, Gem } from 'lucide-react';
-import Image from 'next/image';
 
 interface LoginGateProps {
   children: React.ReactNode;
@@ -17,6 +16,27 @@ export function LoginGate({ children }: LoginGateProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Preload login artwork & brand logo into browser cache while logged in
+  // so logging out renders the login screen image instantaneously with zero flicker.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const preloadUrls = ['/login-hero.jpg', '/shine-brand-logo.png'];
+    preloadUrls.forEach(src => {
+      const img = new window.Image();
+      img.decoding = 'async';
+      img.src = src;
+    });
+  }, []);
+
+  // Clear any previous error or password state when returning to login screen
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setPassword('');
+      setError(null);
+      setIsSubmitting(false);
+    }
+  }, [isAuthenticated]);
 
   if (isLoading) {
     return (
@@ -74,20 +94,24 @@ export function LoginGate({ children }: LoginGateProps) {
 
         {/* Main PC Rounded White Card */}
         <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.98, filter: 'blur(10px)' }}
-          animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, y: 18, scale: 0.985 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           className="relative w-full max-w-[1020px] h-[630px] bg-white rounded-[38px] shadow-[0_32px_90px_rgba(15,23,42,0.18),0_6px_24px_rgba(15,23,42,0.08)] overflow-hidden flex"
         >
           {/* Right Side Hero Photograph (LOGIN PAGE IMAGE.jpg — Glowing 999.9 Gold Cube) */}
-          <div className="absolute inset-y-0 right-0 w-[62%] bg-[#040507] overflow-hidden">
-            <Image
+          <div
+            className="absolute inset-y-0 right-0 w-[62%] bg-[#040507] bg-cover bg-[position:56%_48%] bg-no-repeat overflow-hidden"
+            style={{ backgroundImage: "url('/login-hero.jpg')" }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src="/login-hero.jpg"
               alt="Shine Fine Gold Vault Specimen"
-              fill
-              priority
-              sizes="650px"
-              className="object-cover object-[56%_48%] scale-[1.03]"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
+              className="w-full h-full object-cover object-[56%_48%] scale-[1.03] block"
             />
             {/* Subtle vignette so paper-cut edges cast rich depth onto the black & gold photo */}
             <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-transparent to-black/15 pointer-events-none" />
@@ -161,14 +185,15 @@ export function LoginGate({ children }: LoginGateProps) {
             <div className="w-full max-w-[305px] mx-auto">
               {/* Brand Logo */}
               <div className="flex justify-center mb-3">
-                <div className="relative w-40 h-28">
-                  <Image
+                <div className="relative w-40 h-28 flex items-center justify-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
                     src="/shine-brand-logo.png"
                     alt="Shine Gold & Diamonds"
-                    fill
-                    priority
-                    sizes="160px"
-                    className="object-contain"
+                    loading="eager"
+                    decoding="sync"
+                    fetchPriority="high"
+                    className="w-full h-full object-contain block"
                   />
                 </div>
               </div>
@@ -274,14 +299,18 @@ export function LoginGate({ children }: LoginGateProps) {
          ===================================================================== */}
       <div className="flex md:hidden min-h-[100dvh] w-full items-center justify-center px-5 py-8 bg-white relative overflow-hidden">
         {/* Top-Right Gold Cube Hero Photograph */}
-        <div className="absolute top-0 right-0 w-[88%] h-[78%] bg-[#040507] overflow-hidden">
-          <Image
+        <div
+          className="absolute top-0 right-0 w-[88%] h-[78%] bg-[#040507] bg-cover bg-[position:54%_42%] bg-no-repeat overflow-hidden"
+          style={{ backgroundImage: "url('/login-hero.jpg')" }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
             src="/login-hero.jpg"
             alt="Shine Fine Gold Vault Specimen"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[54%_42%]"
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
+            className="w-full h-full object-cover object-[54%_42%] block"
           />
         </div>
 
@@ -325,21 +354,22 @@ export function LoginGate({ children }: LoginGateProps) {
 
         {/* Centered Floating Translucent Frosted Glass Mobile Card (matching right side of LOGIN PAGE STYLE.jpg) */}
         <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.96, filter: 'blur(10px)' }}
-          animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, y: 18, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           className="relative z-20 w-full max-w-[330px] rounded-[34px] px-6 py-7 bg-gradient-to-br from-white/80 via-slate-200/72 to-white/82 backdrop-blur-xl border border-white/85 shadow-[0_24px_54px_rgba(0,0,0,0.32),inset_0_1.5px_0_rgba(255,255,255,0.95)]"
         >
           {/* Brand Logo */}
           <div className="flex justify-center mb-2">
-            <div className="relative w-32 h-24">
-              <Image
+            <div className="relative w-32 h-24 flex items-center justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src="/shine-brand-logo.png"
                 alt="Shine Gold & Diamonds"
-                fill
-                priority
-                sizes="128px"
-                className="object-contain"
+                loading="eager"
+                decoding="sync"
+                fetchPriority="high"
+                className="w-full h-full object-contain block"
               />
             </div>
           </div>
